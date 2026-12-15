@@ -174,3 +174,24 @@ export type ProjectCard = ReturnType<typeof projectCard>
 // The panel that stands for the pilot on its card (café scene: both leads in one frame).
 const COVER_PANEL: Record<string, string> = { "margin-notes-ep01": "p26" }
 const STAGE_LABEL: Record<string, string> = { story: "Story", characters: "Characters", places: "Places and props", panels: "Panels", lettering: "Lettering", test: "Test", decide: "Decide" }
+
+/** The episode as readers see it: art, size and text layer only (no script, no provenance). */
+export function readerEpisode({ episode }: Pilot) {
+  return {
+    id: episode.id,
+    title: episode.title,
+    series: episode.series,
+    episodeNumber: episode.episodeNumber,
+    label: episode.label,
+    panels: episode.panels.map((p) => ({
+      id: p.id,
+      number: p.number,
+      alt: p.script.action,
+      size: p.size,
+      gapBefore: p.gapBefore,
+      currentVersionId: p.currentVersionId,
+      images: Object.fromEntries(p.versions.map((v) => [v.id, v.image])),
+      items: p.lettering,
+    })),
+  }
+}

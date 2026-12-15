@@ -1,0 +1,217 @@
+/*
+ * The reader page. Matches the published preview (story/margin-notes/preview/index.html):
+ * this is the episode's own paper-and-ink look, not app chrome, so it uses fixed colours
+ * rather than the dark/light UI tokens. Readers always see the same page.
+ */
+.reader {
+  --ink: #23211f;
+  --paper: #fffdf8;
+  --muted: #8b857c;
+  min-height: 100%;
+  background: #efe9de;
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+.head {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 28px 20px 12px;
+}
+.head h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+}
+.head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.badge {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 8px;
+  border: 1px solid #cfc6b6;
+  border-radius: 99px;
+  background: #fffaf0;
+  color: #6d675d;
+  font-size: 11px;
+}
+.controls {
+  margin-top: 10px;
+  color: #6d675d;
+  font-size: 12px;
+}
+.controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  cursor: pointer;
+}
+.strip {
+  max-width: 480px;
+  margin: 0 auto;
+  padding-bottom: 8px;
+  background: var(--paper);
+}
+.panel {
+  position: relative;
+  margin: 0;
+  scroll-margin-top: 44px; /* clear the phone frame notch */
+  /* Lettering sizes are px at an 800-px strip; --u scales them to this width. */
+  container-type: inline-size;
+  --u: calc(100cqw / 800);
+}
+.panel + .panel {
+  margin-top: 40px;
+}
+.panel.gap {
+  margin-top: 140px;
+}
+.panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hit {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.hit:focus-visible {
+  outline: 3px solid #1d1d1f;
+  outline-offset: -3px;
+}
+.selected::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 3px #1d1d1f, inset 0 0 0 5px #fff;
+  pointer-events: none;
+}
+.num {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-size: 10px;
+}
+.end {
+  padding: 48px 20px 8px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+.foot {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ---------- reader test (matches the published page) ---------- */
+.testNote {
+  margin: 12px 0 0;
+  padding: 8px 10px;
+  border: 1px solid #e3d9c6;
+  border-radius: 8px;
+  background: #f7f1e5;
+  color: #6d675d;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.ask {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 28px 20px 8px;
+  background: var(--paper);
+}
+.ask h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  text-align: center;
+}
+.choices {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+.choices button {
+  min-width: 84px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #cfc6b6;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.choices button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+.choices button:focus-visible,
+.send:focus-visible,
+.ask textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.ask label {
+  display: block;
+  margin: 16px 0 6px;
+  color: #6d675d;
+  font-size: 13px;
+}
+.ask textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 72px;
+  padding: 8px 10px;
+  border: 1px solid #cfc6b6;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+.send {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.send:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.status {
+  color: #6d675d;
+  font-size: 12px;
+}

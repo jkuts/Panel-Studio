@@ -19,7 +19,10 @@ export function TopBar({ pilots }: { pilots: PilotSummary[] }) {
 }
 
 function LiveBar({ pilots }: { pilots: PilotSummary[] }) {
-  return <Bar pathname={usePathname()} pilots={pilots} />
+  const pathname = usePathname()
+  // The reader page is the episode as readers see it: no app chrome.
+  if (pathname.startsWith("/share/")) return null
+  return <Bar pathname={pathname} pilots={pilots} />
 }
 
 function Bar({ pathname, pilots }: { pathname: string; pilots: PilotSummary[] }) {

@@ -294,9 +294,11 @@ function Reader({
         </span>
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button variant="outline" aria-disabled className="text-muted-foreground">View on your phone</Button>
+            <Button variant="outline" asChild>
+              <a href={`/share/${episodeId}`} target="_blank" rel="noreferrer">View on your phone</a>
+            </Button>
           </TooltipTrigger>
-          <TooltipContent className="max-w-[260px]">Opening the episode on a phone comes with the share page in Test.</TooltipContent>
+          <TooltipContent className="max-w-[280px]">Opens the reader page. On a phone on the same Wi-Fi, use this computer's address instead of localhost.</TooltipContent>
         </Tooltip>
         <Button variant="outline" onClick={() => onBack()}>Back to Lettering</Button>
       </div>
