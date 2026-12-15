@@ -24,7 +24,7 @@ const NO_PANEL_EDITS: { current?: Record<string, string> } = {}
 const noop = () => {}
 
 /**
- * The episode as a reader sees it (ported from app-v1): paper strip, AI-prototype label, text layer
+ * The episode as a reader sees it (ported from the first app, M0–M8): paper strip, AI-prototype label, text layer
  * over the art. This copy shows the edits saved in this browser and records nothing; readers answer
  * on the published test page.
  */

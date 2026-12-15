@@ -1,6 +1,6 @@
 # Panel Studio app rebuild: plan
 
-Status: **built** (2026-12-15). R0–R12 are done and committed; each was shown and approved in turn. Still open: deleting `app-v1/` (needs approval), the example pilot card, the rail "More" menu, and the "Later" list below.
+Status: **built** (2026-12-15). R0–R12 are done and committed; each was shown and approved in turn. `app-v1/` was deleted after approval (it stays in git history). Still open: the example pilot card, the rail "More" menu, and the "Later" list below.
 
 ## Why rebuild
 The current app (`app/`, about 4,200 lines, milestones M0–M8 in `app-mvp.md`) was built before the redesign. It follows the old tab layout, uses custom components with dark-first tokens, and has no screens for most of the new journey. The redesign is now finished in Pencil (`Documents/Panel Studio X.pen`):

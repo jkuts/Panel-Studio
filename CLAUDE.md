@@ -59,7 +59,6 @@ People commit months of art, or a studio team for 100+ episodes, **before knowin
 
 ## Layout
 - `app/`: the rebuilt web app (Next.js + TypeScript + Tailwind + shadcn/ui, Classic theme), built in milestones R0–R12 (`docs/case-study/app-rebuild.md`); every stage runs on Margin Notes demo data, edits are saved in the browser
-- `app-v1/`: the previous app (M0–M8), kept for reference until its deletion is approved; runs on port 3001
 - `comfy/workflows/`: ComfyUI workflows (`*.json` UI format, `*_api.json` API format)
 - `story/`: demo stories, character bibles, scripts (`story/margin-notes/` is the only pilot; `story/dungeon-delivery/` is archived, unused)
 - `docs/`: research, case studies, decisions
