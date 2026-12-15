@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google"
+import { letteringFontVars } from "@/fonts/lettering";
 import { cn } from "@/lib/utils";
 import { Providers } from "@/components/shell/providers";
 import { TopBar } from "@/components/shell/top-bar";
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={cn("font-sans", inter.variable, mono.variable)}>
+    <html lang="en" className={cn("font-sans", inter.variable, mono.variable, letteringFontVars)}>
       <body className="flex min-h-screen flex-col">
         <Providers>
           <TopBar pilots={pilotSummaries()} />
