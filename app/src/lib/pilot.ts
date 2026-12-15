@@ -166,7 +166,6 @@ export function projectCard(p: Pilot) {
     status: `${STAGE_LABEL[step.slug]} · ${step.status}`,
     meta: `${p.episode.panels.length} panels · ${real} ${real === 1 ? "reader" : "readers"}`,
     filter: (step.slug === "test" ? "in-test" : "in-progress") as "in-test" | "in-progress" | "decided",
-    action: { label: step.action, slug: step.slug },
     cover: { src: panelImage(cover), width: cover.size.width, height: cover.size.height },
   }
 }

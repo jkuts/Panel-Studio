@@ -3,9 +3,8 @@
 import Image from "next/image"
 import Link from "next/link"
 import { useState } from "react"
-import { ArrowRight, FileText, Plus } from "lucide-react"
+import { FileText, Plus } from "lucide-react"
 import type { ProjectCard } from "@/lib/pilot"
-import { stageHref } from "@/lib/stages"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { NewPilotDialog } from "./new-pilot-dialog"
@@ -41,35 +40,31 @@ export function ProjectBrowser({ cards }: { cards: ProjectCard[] }) {
         </Button>
       </div>
 
-      <div className="grid grid-cols-3 items-start gap-6 px-[76px] pt-4 pb-12">
+      {/* Cards stay at the design size (280 × 262); the grid wraps instead of stretching them. */}
+      <div className="flex flex-wrap items-start gap-6 px-[76px] pt-4 pb-12">
         {shown.map((c) => (
           <article
             key={c.id}
-            className="group relative overflow-hidden rounded-lg border border-border bg-card transition-colors focus-within:border-primary hover:border-primary"
+            className="group relative h-[262px] w-[280px] overflow-hidden rounded-lg border border-border bg-card transition-colors focus-within:border-primary hover:border-primary"
           >
             <Image
               src={c.cover.src}
               alt=""
               width={c.cover.width}
               height={c.cover.height}
-              sizes="400px"
-              className="h-[208px] w-full border-b border-border object-cover"
+              sizes="280px"
+              className="h-[180px] w-full border-b border-border object-cover"
             />
             <div className="flex flex-col items-center gap-2 px-4 py-[11px]">
               <h2 className="flex w-full items-center gap-[7px] text-[13px] font-semibold">
                 <FileText className="size-3.5 shrink-0 text-muted-foreground" />
-                {/* The whole card opens the pilot; the action button below sits above this link. */}
+                {/* The whole card opens the pilot. */}
                 <Link href={`/episodes/${c.id}`} className="outline-none after:absolute after:inset-0">
                   {c.title}
                 </Link>
               </h2>
               <p className="w-full text-xs text-muted-foreground">{c.status}</p>
               <p className="w-full text-[11px] text-muted-foreground">{c.meta}</p>
-              <Button variant="outline" size="xs" className="relative z-10" asChild>
-                <Link href={stageHref(c.id, c.action.slug)}>
-                  <ArrowRight /> {c.action.label}
-                </Link>
-              </Button>
             </div>
           </article>
         ))}
@@ -78,14 +73,14 @@ export function ProjectBrowser({ cards }: { cards: ProjectCard[] }) {
           <button
             type="button"
             onClick={() => setCreating(true)}
-            className="flex h-[324px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border text-sm font-medium transition-colors outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex h-[262px] w-[280px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border text-sm font-medium transition-colors outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Plus className="size-5 text-muted-foreground" />
             New pilot
           </button>
         ) : (
           shown.length === 0 && (
-            <p className="col-span-3 py-16 text-center text-xs text-muted-foreground">
+            <p className="w-full py-16 text-center text-xs text-muted-foreground">
               No pilots {FILTERS.find((f) => f.value === filter)!.label.toLowerCase()}.
             </p>
           )
