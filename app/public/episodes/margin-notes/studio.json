@@ -9,59 +9,387 @@
       "label": "Demo source text, drafted by Claude from the approved script",
       "reviewed": true,
       "sentences": [
-        { "text": "Juniper Park at half past noon: the lawn, the lamp post, the bench under the big tree, and the wooden crate of free books beside it.", "panels": ["p01"] },
-        { "text": "Across the street, someone sits at the café's window table.", "panels": ["p01"] },
-        { "text": "Mira walks the path to her bench, lunch bag in hand, the way she does every day.", "panels": ["p02"] },
-        { "text": "She crouches by the crate and runs a finger along the spines, already deciding which one.", "panels": ["p03"] },
-        { "text": "She pulls out a worn paperback with a faded blue cover: The Lighthouse Keeper's Almanac.", "panels": ["p04"] },
-        { "text": "On the bench, sandwich in one hand, she opens it with the other.", "panels": ["p05"] },
-        { "text": "Someone has written in the margin in loose pencil, next to a coffee ring: skip chapter 3, trust me.", "panels": ["p06"] },
-        { "text": "Mira raises an eyebrow. Who writes in a book?", "panels": ["p07"] },
-        { "text": "She skips ahead anyway, and at the top of chapter 4 an arrow is waiting: THIS is where it gets good.", "panels": ["p08"] },
-        { "text": "She hides a smile behind the back of her hand.", "panels": ["p09"] },
-        { "text": "In the margin, a sleepy cat in a tiny lighthouse hat is labelled very important.", "panels": ["p10"] },
-        { "text": "Inside the back cover is a longer note, addressed to whoever reads the book next.", "panels": ["p11"] },
-        { "text": "Do you read the last page first? I always do. Write back, and leave it in the crate.", "panels": ["p11"] },
-        { "text": "Mira stares at it. You don't write in other people's books.", "panels": ["p12"] },
-        { "text": "Her pencil is already in her hand.", "panels": ["p12"] },
-        { "text": "In small, neat letters she writes: Never. That's cheating.", "panels": ["p13"] },
-        { "text": "She slips the book back into the crate and looks around, as if someone saw.", "panels": ["p14"] },
-        { "text": "Across the street, the café window catches the light.", "panels": ["p14"] },
-        { "text": "The next day she takes the same path to the same bench, a little faster.", "panels": ["p15"] },
-        { "text": "The blue book is on top of the crate, a scrap of paper sticking out like a bookmark, and she pretends not to care.", "panels": ["p16"] },
-        { "text": "Under her neat note there is a new line, and a fresh coffee ring: Cheating?? How else do you know it's worth it?", "panels": ["p17"] },
-        { "text": "She snaps the book half shut and looks away. She has a point.", "panels": ["p18"] },
-        { "text": "This time she writes faster: you find out by reading it, that's the whole point.", "panels": ["p19"] },
-        { "text": "Before she puts it back, she flips to the end out of habit, and stops.", "panels": ["p20"] },
-        { "text": "On the last page, in darker pencil, one fresh line: Look up.", "panels": ["p21"] },
-        { "text": "Mira lifts her head.", "panels": ["p22"] },
-        { "text": "Across the lawn and the street, at the café's window table, a girl holds up a matching blue paperback and waves a pencil.", "panels": ["p23"] },
-        { "text": "She grins, taps the pencil on the glass, and points at the empty chair across from her.", "panels": ["p24"] },
-        { "text": "Mira stops at the café door with the book held to her chest, her hand on the handle under the OPEN sign.", "panels": ["p25"] },
-        { "text": "Inside, sunlight fills the window, two cups are already on the table, and the girl nudges the empty chair out with her foot.", "panels": ["p26"] },
-        { "text": "I ordered you tea. You looked like a tea person.", "panels": ["p26"] },
-        { "text": "Mira finally sits and sets the blue book on the table between them.", "panels": ["p27"] },
-        { "text": "You really do read the last page first. Always.", "panels": ["p27"] }
+        {
+          "text": "Juniper Park at half past noon: the lawn, the lamp post, the bench under the big tree, and the wooden crate of free books beside it.",
+          "panels": [
+            "p01"
+          ]
+        },
+        {
+          "text": "Across the street, someone sits at the café's window table.",
+          "panels": [
+            "p01"
+          ]
+        },
+        {
+          "text": "Mira walks the path to her bench, lunch bag in hand, the way she does every day.",
+          "panels": [
+            "p02"
+          ]
+        },
+        {
+          "text": "She crouches by the crate and runs a finger along the spines, already deciding which one.",
+          "panels": [
+            "p03"
+          ]
+        },
+        {
+          "text": "She pulls out a worn paperback with a faded blue cover: The Lighthouse Keeper's Almanac.",
+          "panels": [
+            "p04"
+          ]
+        },
+        {
+          "text": "On the bench, sandwich in one hand, she opens it with the other.",
+          "panels": [
+            "p05"
+          ]
+        },
+        {
+          "text": "Someone has written in the margin in loose pencil, next to a coffee ring: skip chapter 3, trust me.",
+          "panels": [
+            "p06"
+          ]
+        },
+        {
+          "text": "Mira raises an eyebrow. Who writes in a book?",
+          "panels": [
+            "p07"
+          ]
+        },
+        {
+          "text": "She skips ahead anyway, and at the top of chapter 4 an arrow is waiting: THIS is where it gets good.",
+          "panels": [
+            "p08"
+          ]
+        },
+        {
+          "text": "She hides a smile behind the back of her hand.",
+          "panels": [
+            "p09"
+          ]
+        },
+        {
+          "text": "In the margin, a sleepy cat in a tiny lighthouse hat is labelled very important.",
+          "panels": [
+            "p10"
+          ]
+        },
+        {
+          "text": "Inside the back cover is a longer note, addressed to whoever reads the book next.",
+          "panels": [
+            "p11"
+          ]
+        },
+        {
+          "text": "Do you read the last page first? I always do. Write back, and leave it in the crate.",
+          "panels": [
+            "p11"
+          ]
+        },
+        {
+          "text": "Mira stares at it. You don't write in other people's books.",
+          "panels": [
+            "p12"
+          ]
+        },
+        {
+          "text": "Her pencil is already in her hand.",
+          "panels": [
+            "p12"
+          ]
+        },
+        {
+          "text": "In small, neat letters she writes: Never. That's cheating.",
+          "panels": [
+            "p13"
+          ]
+        },
+        {
+          "text": "She slips the book back into the crate and looks around, as if someone saw.",
+          "panels": [
+            "p14"
+          ]
+        },
+        {
+          "text": "Across the street, the café window catches the light.",
+          "panels": [
+            "p14"
+          ]
+        },
+        {
+          "text": "The next day she takes the same path to the same bench, a little faster.",
+          "panels": [
+            "p15"
+          ]
+        },
+        {
+          "text": "The blue book is on top of the crate, a scrap of paper sticking out like a bookmark, and she pretends not to care.",
+          "panels": [
+            "p16"
+          ]
+        },
+        {
+          "text": "Under her neat note there is a new line, and a fresh coffee ring: Cheating?? How else do you know it's worth it?",
+          "panels": [
+            "p17"
+          ]
+        },
+        {
+          "text": "She snaps the book half shut and looks away. She has a point.",
+          "panels": [
+            "p18"
+          ]
+        },
+        {
+          "text": "This time she writes faster: you find out by reading it, that's the whole point.",
+          "panels": [
+            "p19"
+          ]
+        },
+        {
+          "text": "Before she puts it back, she flips to the end out of habit, and stops.",
+          "panels": [
+            "p20"
+          ]
+        },
+        {
+          "text": "On the last page, in darker pencil, one fresh line: Look up.",
+          "panels": [
+            "p21"
+          ]
+        },
+        {
+          "text": "Mira lifts her head.",
+          "panels": [
+            "p22"
+          ]
+        },
+        {
+          "text": "Across the lawn and the street, at the café's window table, a girl holds up a matching blue paperback and waves a pencil.",
+          "panels": [
+            "p23"
+          ]
+        },
+        {
+          "text": "She grins, taps the pencil on the glass, and points at the empty chair across from her.",
+          "panels": [
+            "p24"
+          ]
+        },
+        {
+          "text": "Mira stops at the café door with the book held to her chest, her hand on the handle under the OPEN sign.",
+          "panels": [
+            "p25"
+          ]
+        },
+        {
+          "text": "Inside, sunlight fills the window, two cups are already on the table, and the girl nudges the empty chair out with her foot.",
+          "panels": [
+            "p26"
+          ]
+        },
+        {
+          "text": "I ordered you tea. You looked like a tea person.",
+          "panels": [
+            "p26"
+          ]
+        },
+        {
+          "text": "Mira finally sits and sets the blue book on the table between them.",
+          "panels": [
+            "p27"
+          ]
+        },
+        {
+          "text": "You really do read the last page first. Always.",
+          "panels": [
+            "p27"
+          ]
+        }
       ]
     },
     "reviewNotes": [
-      { "id": "rn-1", "kind": "pacing", "panels": ["p02", "p15"], "title": "Panel 15 repeats panel 2's framing", "body": "Same path, same bench, same shot. A tighter framing would move the scene along.", "status": "dismissed", "dismissedBecause": "The echo is on purpose: the same walk, the next day." },
-      { "id": "rn-2", "kind": "unclear", "panels": ["p14"], "title": "The café window in panel 14 is easy to miss", "body": "It's the first hint that someone is watching. At phone width the glint is a few pixels; readers may not connect it to panel 23.", "status": "open" },
-      { "id": "rn-3", "kind": "unclear", "panels": ["p11"], "title": "Panel 11 holds the longest note in the episode", "body": "Four sentences of handwriting in one close-up. Splitting it across two panels would keep it readable on a phone.", "status": "open" },
-      { "id": "rn-4", "kind": "hook", "panels": ["p27"], "title": "The last panel answers its own question", "body": "Hana's \"Always.\" closes the argument. Ending on a new note tucked into the book gives readers a reason to open episode 2.", "status": "open" }
+      {
+        "id": "rn-1",
+        "kind": "pacing",
+        "panels": [
+          "p02",
+          "p15"
+        ],
+        "title": "Panel 15 repeats panel 2's framing",
+        "body": "Same path, same bench, same shot. A tighter framing would move the scene along.",
+        "status": "dismissed",
+        "dismissedBecause": "The echo is on purpose: the same walk, the next day."
+      },
+      {
+        "id": "rn-2",
+        "kind": "unclear",
+        "panels": [
+          "p14"
+        ],
+        "title": "The café window in panel 14 is easy to miss",
+        "body": "It's the first hint that someone is watching. At phone width the glint is a few pixels; readers may not connect it to panel 23.",
+        "status": "open"
+      },
+      {
+        "id": "rn-3",
+        "kind": "unclear",
+        "panels": [
+          "p11"
+        ],
+        "title": "Panel 11 holds the longest note in the episode",
+        "body": "Four sentences of handwriting in one close-up. Splitting it across two panels would keep it readable on a phone.",
+        "status": "open"
+      },
+      {
+        "id": "rn-4",
+        "kind": "hook",
+        "panels": [
+          "p27"
+        ],
+        "title": "The last panel answers its own question",
+        "body": "Hana's \"Always.\" closes the argument. Ending on a new note tucked into the book gives readers a reason to open episode 2.",
+        "status": "open"
+      }
     ]
   },
   "characters": {
-    "char-mira": { "status": "approved", "addedBy": "creator", "role": "Lead · park bench regular", "age": null, "hair": "Black bob, blunt bangs", "outfit": "Oversized dark green hoodie, black pants", "summary": "Quiet, guarded, never reads the last page first · speaks in short lines" },
-    "char-hana": { "status": "approved", "addedBy": "creator", "role": "Lead · writes in the margins", "age": null, "hair": "Long wavy dark brown, swept bangs", "outfit": "Cream ribbed turtleneck, long beige skirt", "summary": "Warm, playful, impatient, reads the last page first · writes in loose pencil" }
+    "char-mira": {
+      "status": "approved",
+      "addedBy": "creator",
+      "role": "Lead · park bench regular",
+      "age": null,
+      "hair": "Black bob, blunt bangs",
+      "outfit": "Oversized dark green hoodie, black pants",
+      "summary": "Quiet, guarded, never reads the last page first · speaks in short lines",
+      "sheet": [
+        {
+          "id": "mira-v1",
+          "label": "Version 1",
+          "image": "/episodes/margin-notes/chars/mira-turnaround-v1.jpg",
+          "made": "Prefect Pony, character_turnaround workflow, seed 3101",
+          "date": "2026-11-30",
+          "status": "superseded",
+          "note": "First art style. Replaced when the pilot moved to the manhwa look."
+        },
+        {
+          "id": "mira-v2",
+          "label": "Version 2",
+          "image": "/episodes/margin-notes/refs/ref-mira.jpg",
+          "made": "Redraw of version 1 in the soft manhwa style (GPT Image)",
+          "date": "2026-12-07",
+          "status": "current",
+          "note": "Current reference for every panel."
+        }
+      ]
+    },
+    "char-hana": {
+      "status": "approved",
+      "addedBy": "creator",
+      "role": "Lead · writes in the margins",
+      "age": null,
+      "hair": "Long wavy dark brown, swept bangs",
+      "outfit": "Cream ribbed turtleneck, long beige skirt",
+      "summary": "Warm, playful, impatient, reads the last page first · writes in loose pencil",
+      "sheet": [
+        {
+          "id": "hana-v1",
+          "label": "Version 1",
+          "image": "/episodes/margin-notes/chars/hana-turnaround-v1.jpg",
+          "made": "Prefect Pony, character_turnaround workflow, seed 3302",
+          "date": "2026-12-01",
+          "status": "superseded",
+          "note": "First art style. Replaced when the pilot moved to the manhwa look."
+        },
+        {
+          "id": "hana-v2",
+          "label": "Version 2",
+          "image": "/episodes/margin-notes/refs/ref-hana.jpg",
+          "made": "Redraw of version 1 in the soft manhwa style (GPT Image)",
+          "date": "2026-12-07",
+          "status": "current",
+          "note": "Current reference for every panel."
+        }
+      ]
+    }
   },
   "characterSuggestions": [
-    { "id": "sug-cat", "name": "The lighthouse cat", "panels": ["p10"], "why": "Named in a note (\"the lighthouse cat. very important.\"). It is a doodle in the margin, not a character on screen." }
+    {
+      "id": "sug-cat",
+      "name": "The lighthouse cat",
+      "panels": [
+        "p10"
+      ],
+      "why": "Named in a note (\"the lighthouse cat. very important.\"). It is a doodle in the margin, not a character on screen."
+    }
   ],
   "places": [
-    { "id": "place-park", "kind": "place", "name": "Juniper Park", "description": "Small city park: a bench under a big tree, an iron lamp post, the crate of free books. Late spring, noon, dappled light.", "imageBy": "ai", "referenceId": "ref-park", "scenes": ["s1", "s2", "s3", "s4", "s5"], "panels": [], "options": [] },
-    { "id": "place-cafe", "kind": "place", "name": "The café", "description": "Narrow and warm, across the street from the park. Counter on the left, the big window and the window table on the right.", "imageBy": "ai", "referenceId": "ref-cafe", "scenes": ["s6"], "panels": ["p01", "p23", "p24"], "options": [] },
-    { "id": "prop-blue-book", "kind": "prop", "name": "The blue book", "description": "A worn paperback with a faded blue cover: The Lighthouse Keeper's Almanac.", "imageBy": "ai", "referenceId": "ref-blue-book", "scenes": [], "panels": ["p04", "p05", "p06", "p07", "p08", "p10", "p11", "p12", "p13", "p14", "p16", "p17", "p18", "p19", "p20", "p21", "p23", "p25", "p27"], "options": [] },
+    {
+      "id": "place-park",
+      "kind": "place",
+      "name": "Juniper Park",
+      "description": "Small city park: a bench under a big tree, an iron lamp post, the crate of free books. Late spring, noon, dappled light.",
+      "imageBy": "ai",
+      "referenceId": "ref-park",
+      "scenes": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "panels": [],
+      "options": []
+    },
+    {
+      "id": "place-cafe",
+      "kind": "place",
+      "name": "The café",
+      "description": "Narrow and warm, across the street from the park. Counter on the left, the big window and the window table on the right.",
+      "imageBy": "ai",
+      "referenceId": "ref-cafe",
+      "scenes": [
+        "s6"
+      ],
+      "panels": [
+        "p01",
+        "p23",
+        "p24"
+      ],
+      "options": []
+    },
+    {
+      "id": "prop-blue-book",
+      "kind": "prop",
+      "name": "The blue book",
+      "description": "A worn paperback with a faded blue cover: The Lighthouse Keeper's Almanac.",
+      "imageBy": "ai",
+      "referenceId": "ref-blue-book",
+      "scenes": [],
+      "panels": [
+        "p04",
+        "p05",
+        "p06",
+        "p07",
+        "p08",
+        "p10",
+        "p11",
+        "p12",
+        "p13",
+        "p14",
+        "p16",
+        "p17",
+        "p18",
+        "p19",
+        "p20",
+        "p21",
+        "p23",
+        "p25",
+        "p27"
+      ],
+      "options": []
+    },
     {
       "id": "place-bookshop",
       "kind": "place",
@@ -74,18 +402,78 @@
       "panels": [],
       "note": "Not used in episode 1. Made to try the Create with AI flow, for a later episode.",
       "options": [
-        { "id": "bookshop-day-1", "image": "/episodes/margin-notes/places/bookshop-day-1.jpg", "view": "Wide", "time": "Day" },
-        { "id": "bookshop-day-2", "image": "/episodes/margin-notes/places/bookshop-day-2.jpg", "view": "Wide", "time": "Day" },
-        { "id": "bookshop-day-3", "image": "/episodes/margin-notes/places/bookshop-day-3.jpg", "view": "Wide", "time": "Day" },
-        { "id": "bookshop-day-4", "image": "/episodes/margin-notes/places/bookshop-day-4.jpg", "view": "Wide", "time": "Day" },
-        { "id": "bookshop-evening-1", "image": "/episodes/margin-notes/places/bookshop-evening-1.jpg", "view": "Wide", "time": "Evening" },
-        { "id": "bookshop-evening-2", "image": "/episodes/margin-notes/places/bookshop-evening-2.jpg", "view": "Wide", "time": "Evening" },
-        { "id": "bookshop-evening-3", "image": "/episodes/margin-notes/places/bookshop-evening-3.jpg", "view": "Wide", "time": "Evening" },
-        { "id": "bookshop-evening-4", "image": "/episodes/margin-notes/places/bookshop-evening-4.jpg", "view": "Wide", "time": "Evening" },
-        { "id": "bookshop-night-1", "image": "/episodes/margin-notes/places/bookshop-night-1.jpg", "view": "Wide", "time": "Night" },
-        { "id": "bookshop-night-2", "image": "/episodes/margin-notes/places/bookshop-night-2.jpg", "view": "Wide", "time": "Night" },
-        { "id": "bookshop-night-3", "image": "/episodes/margin-notes/places/bookshop-night-3.jpg", "view": "Wide", "time": "Night" },
-        { "id": "bookshop-night-4", "image": "/episodes/margin-notes/places/bookshop-night-4.jpg", "view": "Wide", "time": "Night" }
+        {
+          "id": "bookshop-day-1",
+          "image": "/episodes/margin-notes/places/bookshop-day-1.jpg",
+          "view": "Wide",
+          "time": "Day"
+        },
+        {
+          "id": "bookshop-day-2",
+          "image": "/episodes/margin-notes/places/bookshop-day-2.jpg",
+          "view": "Wide",
+          "time": "Day"
+        },
+        {
+          "id": "bookshop-day-3",
+          "image": "/episodes/margin-notes/places/bookshop-day-3.jpg",
+          "view": "Wide",
+          "time": "Day"
+        },
+        {
+          "id": "bookshop-day-4",
+          "image": "/episodes/margin-notes/places/bookshop-day-4.jpg",
+          "view": "Wide",
+          "time": "Day"
+        },
+        {
+          "id": "bookshop-evening-1",
+          "image": "/episodes/margin-notes/places/bookshop-evening-1.jpg",
+          "view": "Wide",
+          "time": "Evening"
+        },
+        {
+          "id": "bookshop-evening-2",
+          "image": "/episodes/margin-notes/places/bookshop-evening-2.jpg",
+          "view": "Wide",
+          "time": "Evening"
+        },
+        {
+          "id": "bookshop-evening-3",
+          "image": "/episodes/margin-notes/places/bookshop-evening-3.jpg",
+          "view": "Wide",
+          "time": "Evening"
+        },
+        {
+          "id": "bookshop-evening-4",
+          "image": "/episodes/margin-notes/places/bookshop-evening-4.jpg",
+          "view": "Wide",
+          "time": "Evening"
+        },
+        {
+          "id": "bookshop-night-1",
+          "image": "/episodes/margin-notes/places/bookshop-night-1.jpg",
+          "view": "Wide",
+          "time": "Night"
+        },
+        {
+          "id": "bookshop-night-2",
+          "image": "/episodes/margin-notes/places/bookshop-night-2.jpg",
+          "view": "Wide",
+          "time": "Night"
+        },
+        {
+          "id": "bookshop-night-3",
+          "image": "/episodes/margin-notes/places/bookshop-night-3.jpg",
+          "view": "Wide",
+          "time": "Night"
+        },
+        {
+          "id": "bookshop-night-4",
+          "image": "/episodes/margin-notes/places/bookshop-night-4.jpg",
+          "view": "Wide",
+          "time": "Night"
+        }
       ]
     }
   ],
@@ -93,8 +481,17 @@
   "sketches": [],
   "sketchesNote": "Not imported yet: story/pilot/ep01/sketches has pose sketches for panels 1-4 of the earlier 24-panel draft (same scene 1 beats). Decide in R8.",
   "activity": [
-    { "at": "2026-12-09", "text": "Reader test published" },
-    { "at": "2026-12-08", "text": "Panel 26 swapped to its quality fix" },
-    { "at": "2026-12-07", "text": "Script approved, 27 panels in 6 scenes" }
+    {
+      "at": "2026-12-09",
+      "text": "Reader test published"
+    },
+    {
+      "at": "2026-12-08",
+      "text": "Panel 26 swapped to its quality fix"
+    },
+    {
+      "at": "2026-12-07",
+      "text": "Script approved, 27 panels in 6 scenes"
+    }
   ]
 }

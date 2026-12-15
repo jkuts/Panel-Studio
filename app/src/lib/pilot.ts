@@ -30,7 +30,10 @@ export type CharacterFacts = {
   hair: string
   outfit: string
   summary: string
+  /** Turnaround versions, oldest first; exactly one is current. */
+  sheet: SheetVersion[]
 }
+export type SheetVersion = { id: string; label: string; image: string; made: string; date: string; status: "current" | "superseded"; note: string }
 export type PlaceOption = { id: string; image: string; view: string; time: string }
 export type PlaceOrProp = {
   id: string
