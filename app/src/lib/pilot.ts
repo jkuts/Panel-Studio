@@ -1,3 +1,4 @@
+import "server-only"
 import type { Episode } from "./episode"
 import { getResults, type ReaderResponse, type TestResults } from "./results"
 import marginNotes from "../../public/episodes/margin-notes/episode.json"
@@ -22,6 +23,7 @@ export type ReviewNote = {
 }
 export type CharacterFacts = {
   status: ProposalStatus
+  /** Who put the character in the cast: the creator, or an accepted AI suggestion. */
   addedBy: "ai-accepted" | "creator"
   role: string
   age: string | null
@@ -35,7 +37,8 @@ export type PlaceOrProp = {
   kind: "place" | "prop"
   name: string
   description: string
-  source: "creator" | "ai"
+  /** How the reference image was made (all current ones are approved ComfyUI renders). */
+  imageBy: "creator" | "ai"
   /** A reference in episode.json, or null when the image is one of `options`. */
   referenceId: string | null
   attachedOptionId?: string
@@ -57,9 +60,11 @@ export type Studio = {
   characters: Record<string, CharacterFacts>
   characterSuggestions: { id: string; name: string; panels: string[]; why: string }[]
   places: PlaceOrProp[]
-  /** No style tests or storyboard sketches exist for this pilot yet; the screens show empty states. */
+  /** No style tests exist for this pilot; sketches are not imported yet (see sketchesNote). */
   styleLooks: unknown[]
   sketches: unknown[]
+  sketchesNote: string
+  /** `at` is a day (YYYY-MM-DD). */
   activity: { at: string; text: string }[]
 }
 
