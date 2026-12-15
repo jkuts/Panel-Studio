@@ -4,6 +4,7 @@ import { Suspense } from "react"
 import { notFound } from "next/navigation"
 import { ArrowUpRight, Check } from "lucide-react"
 import { DecisionLine } from "@/components/decide/decide-stage"
+import { PilotName } from "@/components/projects/pilot-name"
 import { doneStages, getPilot, nextStep, panelImage, stageSummaries } from "@/lib/pilot"
 import { STAGES, stageHref } from "@/lib/stages"
 import { cn } from "@/lib/utils"
@@ -62,7 +63,9 @@ async function Overview({ params }: { params: Promise<{ id: string }> }) {
 
       <div className="flex min-w-0 flex-1 flex-col gap-5">
         <header className="flex flex-col gap-1.5">
-          <h1 className="text-[28px] tracking-[-0.45px]">{episode.title}</h1>
+          <h1 className="text-[28px] tracking-[-0.45px]">
+            <PilotName id={episode.id} series={episode.series} /> · Episode {episode.episodeNumber}
+          </h1>
           <p className="text-sm text-muted-foreground">
             {studio.story.tagline} {studio.story.genre} · {episode.panels.length} panels · {episode.scenes.length} scenes
           </p>

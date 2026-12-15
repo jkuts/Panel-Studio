@@ -7,6 +7,7 @@ import { motion } from "motion/react"
 import { House, PanelsLeftBottom, PanelsTopLeft, Plus, UserRound } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { PilotSummary } from "@/lib/pilot"
+import { usePilotName } from "@/lib/pilot-name"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
 // Top bar measured on the Classic mockups: 60 px, studio mark left, document tabs centred.
@@ -45,7 +46,7 @@ function Bar({ pathname, pilots }: { pathname: string; pilots: PilotSummary[] })
             href={`/episodes/${episode.id}`}
             active={!!onEpisode}
             icon={<PanelsLeftBottom className="size-3.5" />}
-            label={episode.title}
+            label={<EpisodeLabel pilot={episode} />}
             dot
           />
         )}
@@ -66,7 +67,7 @@ function Bar({ pathname, pilots }: { pathname: string; pilots: PilotSummary[] })
   )
 }
 
-function DocTab({ href, active, icon, label, dot }: { href: string; active: boolean; icon: React.ReactNode; label: string; dot?: boolean }) {
+function DocTab({ href, active, icon, label, dot }: { href: string; active: boolean; icon: React.ReactNode; label: React.ReactNode; dot?: boolean }) {
   return (
     <Link
       href={href}
@@ -86,4 +87,9 @@ function DocTab({ href, active, icon, label, dot }: { href: string; active: bool
       </span>
     </Link>
   )
+}
+
+function EpisodeLabel({ pilot }: { pilot: PilotSummary }) {
+  const [name] = usePilotName(pilot.id, pilot.series)
+  return <>{name} · Episode {pilot.episodeNumber}</>
 }

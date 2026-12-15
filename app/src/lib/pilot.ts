@@ -116,8 +116,9 @@ export function doneStages({ episode, studio, results }: Pilot): string[] {
 }
 
 /** What the shell needs: small enough to pass to client components. */
-export type PilotSummary = { id: string; title: string }
-export const pilotSummaries = (): PilotSummary[] => PILOTS.map((p) => ({ id: p.episode.id, title: p.episode.title }))
+export type PilotSummary = { id: string; series: string; episodeNumber: number }
+export const pilotSummaries = (): PilotSummary[] =>
+  PILOTS.map((p) => ({ id: p.episode.id, series: p.episode.series, episodeNumber: p.episode.episodeNumber }))
 
 /** The first stage whose work isn't done, with what the overview and project card say about it. */
 const NEXT: Record<string, { status: string; title: string; body: string; action: string }> = {
@@ -162,7 +163,8 @@ export function projectCard(p: Pilot) {
   const real = p.results.example ? 0 : p.results.responses.length
   return {
     id: p.episode.id,
-    title: `${p.episode.series} · Ep. ${p.episode.episodeNumber}`,
+    series: p.episode.series,
+    episodeNumber: p.episode.episodeNumber,
     status: `${STAGE_LABEL[step.slug]} · ${step.status}`,
     meta: `${p.episode.panels.length} panels · ${real} ${real === 1 ? "reader" : "readers"}`,
     filter: (step.slug === "test" ? "in-test" : "in-progress") as "in-test" | "in-progress" | "decided",

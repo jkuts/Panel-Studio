@@ -171,3 +171,9 @@ The mockup 03.06 shows three fresh turnaround variants to pick from. The demo ca
 
 ## 2026-12-15: Contrast fixes in the Classic tokens (from the rebuild plan's recommendation)
 Grey text #65717E → #5A6572, blue text on light blue #0D75D9 → #0964BD, green #347D46 → #2D7040, red #C43D3D → #B33636. Each failed 4.5:1 on its usual surface (lowest 3.9:1); all now pass. The Pencil tokens still have the old values and should be updated to match.
+
+## 2026-12-15: Project card options menu (asked for by the user; details proposed by Claude, awaiting review)
+- **Card:** 280 × 262 per handover section 9; clicking anywhere on the card opens the project; the "•••" button opens Rename and Delete.
+- **Rename:** saved in this browser. Shows on the Projects card, the top-bar tab and the overview heading. The Decide headline, exports and the reader page keep the original name for now.
+- **Delete:** asks first, then hides the pilot from Projects and clears everything this browser saved for it. Because the pilot is demo data, a "Restore" link on Projects brings it back in its original state. The pilot's direct link still opens it.
+- **Design file:** the mockup shows the "•••" button but not the open menu or the two dialogs.
