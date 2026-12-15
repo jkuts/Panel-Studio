@@ -2,6 +2,11 @@
 
 Newest first. One entry per decision: what, why, who decided.
 
+## 2026-12-15: Rebuild demo data follows the real episode
+- **Decision:** The rebuilt app's demo data uses the real *Margin Notes* episode (Juniper Park, the free-book crate, the café; 27 rendered panels), not the bookshop wording in the hi-fi mockups. The mockups' layouts stay; only the words change. The secondhand bookshop remains the example of adding a new place with AI (its 4 rendered options exist). Claude drafts 30–40 sentences of prose source text from the approved script, labelled as demo source text and reviewed by the user before use. Test and Decide show example reader responses marked "Example data" until real answers are synced.
+- **Why:** Text and art must match on every screen. The real episode has only a one-paragraph summary, and the sentence-to-panel matching needs sentences. No real reader has answered yet (0 responses).
+- **Decided by:** user
+
 ## 2026-12-15: Rebuild the app from the hi-fi Classic designs
 - **Decision:** Start a new app in `app/`, built from the 42 hi-fi Classic mockups in `Panel Studio X.pen`. The old app is saved first and moved to `app-v1/`. Only the data model, the Margin Notes import, lettering and the reader test carry over. Classic is the only theme. Every screen runs on ready-made Margin Notes demo data; live ComfyUI and LLM come later. shadcn/ui + Tailwind + Lucide match the Pencil kit. Plan and milestones: `docs/case-study/app-rebuild.md`.
 - **Why:** The old app follows the pre-redesign tab layout and dark-first tokens and has no screens for most of the journey, so restyling it would replace most of it anyway. Demo data lets the whole flow be clicked through without the PC and the T7 drive.

@@ -6,24 +6,24 @@ import { usePathname } from "next/navigation"
 import { motion } from "motion/react"
 import { House, PanelsLeftBottom, PanelsTopLeft, Plus, UserRound } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { findEpisode } from "@/lib/demo"
+import type { PilotSummary } from "@/lib/pilot"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
 // Top bar measured on the Classic mockups: 60 px, studio mark left, document tabs centred.
-export function TopBar() {
+export function TopBar({ pilots }: { pilots: PilotSummary[] }) {
   return (
-    <Suspense fallback={<Bar pathname="" />}>
-      <LiveBar />
+    <Suspense fallback={<Bar pathname="" pilots={pilots} />}>
+      <LiveBar pilots={pilots} />
     </Suspense>
   )
 }
 
-function LiveBar() {
-  return <Bar pathname={usePathname()} />
+function LiveBar({ pilots }: { pilots: PilotSummary[] }) {
+  return <Bar pathname={usePathname()} pilots={pilots} />
 }
 
-function Bar({ pathname }: { pathname: string }) {
-  const episode = findEpisode(pathname.split("/")[2] ?? "")
+function Bar({ pathname, pilots }: { pathname: string; pilots: PilotSummary[] }) {
+  const episode = pilots.find((p) => p.id === pathname.split("/")[2])
   const onEpisode = pathname.startsWith("/episodes/") && episode
 
   return (
