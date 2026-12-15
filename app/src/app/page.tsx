@@ -1,20 +1,8 @@
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { pilotSummaries } from "@/lib/pilot"
+import { PILOT_IDS, getPilot, projectCard } from "@/lib/pilot"
+import { ProjectBrowser } from "@/components/projects/project-browser"
 
-// shortcut: placeholder Projects page, replaced by 01.01 in R4
+// 01.01 Projects · Browse pilots
 export default function Home() {
-  return (
-    <main className="flex flex-1 flex-col gap-4 px-[76px] pt-6">
-      <h1 className="text-lg">Projects</h1>
-      <div className="flex gap-2">
-        {pilotSummaries().map((e) => (
-          <Button key={e.id} variant="outline" asChild>
-            <Link href={`/episodes/${e.id}`}>{e.title}</Link>
-          </Button>
-        ))}
-        <Button variant="ghost" asChild><Link href="/components">Components</Link></Button>
-      </div>
-    </main>
-  )
+  const cards = PILOT_IDS.map((id) => projectCard(getPilot(id)!))
+  return <ProjectBrowser cards={cards} />
 }

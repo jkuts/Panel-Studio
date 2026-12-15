@@ -7,7 +7,7 @@
     "tagline": "Two strangers trade notes in the margins of a secondhand book.",
     "sourceText": {
       "label": "Demo source text, drafted by Claude from the approved script",
-      "reviewed": false,
+      "reviewed": true,
       "sentences": [
         { "text": "Juniper Park at half past noon: the lawn, the lamp post, the bench under the big tree, and the wooden crate of free books beside it.", "panels": ["p01"] },
         { "text": "Across the street, someone sits at the café's window table.", "panels": ["p01"] },

@@ -2,7 +2,6 @@ import { STAGES } from "@/lib/stages"
 
 // Mockup frames each stage will be built from (docs/case-study/app-rebuild.md).
 const FRAMES: Record<string, { frames: string; milestone: string }> = {
-  "": { frames: "01.03", milestone: "R4" },
   story: { frames: "02.01–02.06, 02.02a, 02.05a", milestone: "R5" },
   characters: { frames: "03.01–03.07b", milestone: "R6" },
   places: { frames: "04.01, 04A.01–04A.03, 04B.01–04B.04", milestone: "R7" },

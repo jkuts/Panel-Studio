@@ -114,3 +114,59 @@ export function doneStages({ episode, studio, results }: Pilot): string[] {
 /** What the shell needs: small enough to pass to client components. */
 export type PilotSummary = { id: string; title: string }
 export const pilotSummaries = (): PilotSummary[] => PILOTS.map((p) => ({ id: p.episode.id, title: p.episode.title }))
+
+/** The first stage whose work isn't done, with what the overview and project card say about it. */
+const NEXT: Record<string, { status: string; title: string; body: string; action: string }> = {
+  story: { status: "Writing the script", title: "Write the script", body: "Paste the story, then review the proposed panel breakdown.", action: "Go to Story" },
+  characters: { status: "Building the cast", title: "Approve the cast", body: "Each character needs an approved sheet before panels are rendered.", action: "Go to Characters" },
+  places: { status: "Adding places and props", title: "Add places and props", body: "Give every place in the script a reference image.", action: "Go to Places and props" },
+  panels: { status: "Rendering panels", title: "Render the panels", body: "Sketch each panel, then render and approve it.", action: "Go to Panels" },
+  lettering: { status: "Lettering", title: "Letter the episode", body: "Place the script's text on its own layer.", action: "Go to Lettering" },
+  test: { status: "Waiting for readers", title: "Share the reader test", body: "The pilot is lettered. Send the test link to a few readers.", action: "Open reader test" },
+  decide: { status: "Ready to decide", title: "Make the call", body: "Readers have answered. Review the results and decide.", action: "Go to Decide" },
+}
+export function nextStep(p: Pilot) {
+  const done = doneStages(p)
+  const slug = ["story", "characters", "places", "panels", "lettering", "test", "decide"].find((s) => !done.includes(s))!
+  return { slug, ...NEXT[slug] }
+}
+
+/** One line per stage for the overview list. */
+export function stageSummaries(p: Pilot): Record<string, string> {
+  const { episode, studio, results } = p
+  const approved = episode.panels.filter((x) => x.versions.some((v) => v.id === x.currentVersionId && v.status === "accepted")).length
+  const real = results.example ? 0 : results.responses.length
+  return {
+    story: studio.story.status === "approved" ? "Approved" : "Draft",
+    characters: `${episode.cast.filter((c) => studio.characters[c.id]?.status === "approved").length} in bible`,
+    places: `${studio.places.length} added`,
+    panels: `${approved}/${episode.panels.length} approved`,
+    lettering: `${episode.panels.reduce((n, x) => n + x.lettering.length, 0)} items`,
+    test: `${real} ${real === 1 ? "reader" : "readers"}`,
+    decide: "No decision",
+  }
+}
+
+/** The image shown for a panel: its current version. */
+export const panelImage = (panel: Episode["panels"][number]) =>
+  (panel.versions.find((v) => v.id === panel.currentVersionId) ?? panel.versions[0]).image
+
+/** What the Projects page shows for each pilot. */
+export function projectCard(p: Pilot) {
+  const step = nextStep(p)
+  const cover = p.episode.panels.find((x) => x.id === COVER_PANEL[p.episode.id]) ?? p.episode.panels[0]
+  const real = p.results.example ? 0 : p.results.responses.length
+  return {
+    id: p.episode.id,
+    title: `${p.episode.series} · Ep. ${p.episode.episodeNumber}`,
+    status: `${STAGE_LABEL[step.slug]} · ${step.status}`,
+    meta: `${p.episode.panels.length} panels · ${real} ${real === 1 ? "reader" : "readers"}`,
+    filter: (step.slug === "test" ? "in-test" : "in-progress") as "in-test" | "in-progress" | "decided",
+    action: { label: step.action, slug: step.slug },
+    cover: { src: panelImage(cover), width: cover.size.width, height: cover.size.height },
+  }
+}
+export type ProjectCard = ReturnType<typeof projectCard>
+// The panel that stands for the pilot on its card (café scene: both leads in one frame).
+const COVER_PANEL: Record<string, string> = { "margin-notes-ep01": "p26" }
+const STAGE_LABEL: Record<string, string> = { story: "Story", characters: "Characters", places: "Places and props", panels: "Panels", lettering: "Lettering", test: "Test", decide: "Decide" }
