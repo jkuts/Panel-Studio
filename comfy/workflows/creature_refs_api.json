@@ -1,0 +1,348 @@
+﻿{
+    "4":  {
+              "class_type":  "CheckpointLoaderSimple",
+              "inputs":  {
+                             "ckpt_name":  "ManhwaStyleSDXLillusrious_NSFW+_v2.safetensors"
+                         }
+          },
+    "21":  {
+               "class_type":  "CLIPSetLastLayer",
+               "inputs":  {
+                              "clip":  [
+                                           "4",
+                                           1
+                                       ],
+                              "stop_at_clip_layer":  -2
+                          }
+           },
+    "10":  {
+               "class_type":  "LoadImage",
+               "inputs":  {
+                              "image":  "stairback_sheet.png"
+                          }
+           },
+    "50":  {
+               "class_type":  "PrimitiveStringMultiline",
+               "inputs":  {
+                              "value":  "no humans, stone beast, quadruped, low-slung, back shaped like three flat stone stair steps, wedge-shaped head, small slit eyes, short thick legs, clawed feet, gray stone body, cracked stone, spiral fossil pattern on hip, moss patches, small grass tufts"
+                          }
+           },
+    "7":  {
+              "class_type":  "CLIPTextEncode",
+              "inputs":  {
+                             "clip":  [
+                                          "21",
+                                          0
+                                      ],
+                             "text":  "worst quality, low quality, 3d, realistic, photo, lowres, blurry, jpeg artifacts, text, watermark, signature, logo, humans, multiple views, scenery, nsfw, nude"
+                         }
+          },
+    "101":  {
+                "class_type":  "ImageCrop",
+                "inputs":  {
+                               "x":  12,
+                               "y":  0,
+                               "width":  688,
+                               "height":  576,
+                               "image":  [
+                                             "10",
+                                             0
+                                         ]
+                           }
+            },
+    "102":  {
+                "class_type":  "ImageScale",
+                "inputs":  {
+                               "crop":  "disabled",
+                               "upscale_method":  "lanczos",
+                               "width":  1024,
+                               "height":  856,
+                               "image":  [
+                                             "101",
+                                             0
+                                         ]
+                           }
+            },
+    "103":  {
+                "class_type":  "VAEEncode",
+                "inputs":  {
+                               "vae":  [
+                                           "4",
+                                           2
+                                       ],
+                               "pixels":  [
+                                              "102",
+                                              0
+                                          ]
+                           }
+            },
+    "104":  {
+                "class_type":  "StringConcatenate",
+                "inputs":  {
+                               "string_a":  "masterpiece, best quality, webtoon, creature design, standing, side view, full body, white background, simple background",
+                               "string_b":  [
+                                                "50",
+                                                0
+                                            ],
+                               "delimiter":  ", "
+                           }
+            },
+    "105":  {
+                "class_type":  "CLIPTextEncode",
+                "inputs":  {
+                               "clip":  [
+                                            "21",
+                                            0
+                                        ],
+                               "text":  [
+                                            "104",
+                                            0
+                                        ]
+                           }
+            },
+    "106":  {
+                "class_type":  "KSampler",
+                "inputs":  {
+                               "denoise":  0.22,
+                               "seed":  7101,
+                               "negative":  [
+                                                "7",
+                                                0
+                                            ],
+                               "cfg":  6,
+                               "sampler_name":  "euler_ancestral",
+                               "latent_image":  [
+                                                    "103",
+                                                    0
+                                                ],
+                               "scheduler":  "normal",
+                               "model":  [
+                                             "4",
+                                             0
+                                         ],
+                               "steps":  24,
+                               "positive":  [
+                                                "105",
+                                                0
+                                            ]
+                           }
+            },
+    "107":  {
+                "class_type":  "VAEDecode",
+                "inputs":  {
+                               "samples":  [
+                                               "106",
+                                               0
+                                           ],
+                               "vae":  [
+                                           "4",
+                                           2
+                                       ]
+                           }
+            },
+    "108":  {
+                "class_type":  "ColorTransfer",
+                "inputs":  {
+                               "method":  "reinhard_lab",
+                               "image_ref":  [
+                                                 "101",
+                                                 0
+                                             ],
+                               "source_stats":  "per_frame",
+                               "strength":  1,
+                               "image_target":  [
+                                                    "107",
+                                                    0
+                                                ]
+                           }
+            },
+    "109":  {
+                "class_type":  "EmptyImage",
+                "inputs":  {
+                               "batch_size":  1,
+                               "color":  15656668,
+                               "width":  1024,
+                               "height":  1024
+                           }
+            },
+    "110":  {
+                "class_type":  "ImageCompositeMasked",
+                "inputs":  {
+                               "destination":  [
+                                                   "109",
+                                                   0
+                                               ],
+                               "resize_source":  false,
+                               "source":  [
+                                              "108",
+                                              0
+                                          ],
+                               "y":  84,
+                               "x":  0
+                           }
+            },
+    "111":  {
+                "class_type":  "SaveImage",
+                "inputs":  {
+                               "images":  [
+                                              "110",
+                                              0
+                                          ],
+                               "filename_prefix":  "dungeon/characters/stairback_revealed"
+                           }
+            },
+    "201":  {
+                "class_type":  "ImageCrop",
+                "inputs":  {
+                               "x":  1156,
+                               "y":  0,
+                               "width":  636,
+                               "height":  576,
+                               "image":  [
+                                             "10",
+                                             0
+                                         ]
+                           }
+            },
+    "202":  {
+                "class_type":  "ImageScale",
+                "inputs":  {
+                               "crop":  "disabled",
+                               "upscale_method":  "lanczos",
+                               "width":  1024,
+                               "height":  928,
+                               "image":  [
+                                             "201",
+                                             0
+                                         ]
+                           }
+            },
+    "203":  {
+                "class_type":  "VAEEncode",
+                "inputs":  {
+                               "vae":  [
+                                           "4",
+                                           2
+                                       ],
+                               "pixels":  [
+                                              "202",
+                                              0
+                                          ]
+                           }
+            },
+    "204":  {
+                "class_type":  "StringConcatenate",
+                "inputs":  {
+                               "string_a":  "masterpiece, best quality, webtoon, creature design, crouching, lying flat, legs tucked, side view, full body, white background, simple background",
+                               "string_b":  [
+                                                "50",
+                                                0
+                                            ],
+                               "delimiter":  ", "
+                           }
+            },
+    "205":  {
+                "class_type":  "CLIPTextEncode",
+                "inputs":  {
+                               "clip":  [
+                                            "21",
+                                            0
+                                        ],
+                               "text":  [
+                                            "204",
+                                            0
+                                        ]
+                           }
+            },
+    "206":  {
+                "class_type":  "KSampler",
+                "inputs":  {
+                               "denoise":  0.25,
+                               "seed":  7101,
+                               "negative":  [
+                                                "7",
+                                                0
+                                            ],
+                               "cfg":  6,
+                               "sampler_name":  "euler_ancestral",
+                               "latent_image":  [
+                                                    "203",
+                                                    0
+                                                ],
+                               "scheduler":  "normal",
+                               "model":  [
+                                             "4",
+                                             0
+                                         ],
+                               "steps":  24,
+                               "positive":  [
+                                                "205",
+                                                0
+                                            ]
+                           }
+            },
+    "207":  {
+                "class_type":  "VAEDecode",
+                "inputs":  {
+                               "samples":  [
+                                               "206",
+                                               0
+                                           ],
+                               "vae":  [
+                                           "4",
+                                           2
+                                       ]
+                           }
+            },
+    "208":  {
+                "class_type":  "ColorTransfer",
+                "inputs":  {
+                               "method":  "reinhard_lab",
+                               "image_ref":  [
+                                                 "201",
+                                                 0
+                                             ],
+                               "source_stats":  "per_frame",
+                               "strength":  1,
+                               "image_target":  [
+                                                    "207",
+                                                    0
+                                                ]
+                           }
+            },
+    "209":  {
+                "class_type":  "EmptyImage",
+                "inputs":  {
+                               "batch_size":  1,
+                               "color":  15656668,
+                               "width":  1024,
+                               "height":  1024
+                           }
+            },
+    "210":  {
+                "class_type":  "ImageCompositeMasked",
+                "inputs":  {
+                               "destination":  [
+                                                   "209",
+                                                   0
+                                               ],
+                               "resize_source":  false,
+                               "source":  [
+                                              "208",
+                                              0
+                                          ],
+                               "y":  48,
+                               "x":  0
+                           }
+            },
+    "211":  {
+                "class_type":  "SaveImage",
+                "inputs":  {
+                               "images":  [
+                                              "210",
+                                              0
+                                          ],
+                               "filename_prefix":  "dungeon/characters/stairback_disguised"
+                           }
+            }
+}

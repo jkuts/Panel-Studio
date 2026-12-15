@@ -1,0 +1,32 @@
+﻿{
+    "2":  {
+              "inputs":  {
+                             "detect_body":  "enable",
+                             "scale_stick_for_xinsr_cn":  "enable",
+                             "resolution":  1024,
+                             "image":  [
+                                           "1",
+                                           0
+                                       ],
+                             "detect_hand":  "disable",
+                             "detect_face":  "disable"
+                         },
+              "class_type":  "OpenposePreprocessor"
+          },
+    "1":  {
+              "inputs":  {
+                             "image":  "turnaround_layout_src.png"
+                         },
+              "class_type":  "LoadImage"
+          },
+    "3":  {
+              "inputs":  {
+                             "images":  [
+                                            "2",
+                                            0
+                                        ],
+                             "filename_prefix":  "panelstudio/templates/turnaround_pose"
+                         },
+              "class_type":  "SaveImage"
+          }
+}

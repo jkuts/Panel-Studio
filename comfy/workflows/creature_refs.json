@@ -1,0 +1,1586 @@
+﻿{
+    "last_node_id":  211,
+    "last_link_id":  38,
+    "nodes":  [
+                  {
+                      "id":  4,
+                      "type":  "CheckpointLoaderSimple",
+                      "pos":  [
+                                  40,
+                                  40
+                              ],
+                      "size":  [
+                                   320,
+                                   164
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  0,
+                      "mode":  0,
+                      "inputs":  [
+
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "MODEL",
+                                          "type":  "MODEL",
+                                          "links":  [
+                                                        12,
+                                                        30
+                                                    ],
+                                          "slot_index":  0
+                                      },
+                                      {
+                                          "name":  "CLIP",
+                                          "type":  "CLIP",
+                                          "links":  [
+                                                        1
+                                                    ],
+                                          "slot_index":  1
+                                      },
+                                      {
+                                          "name":  "VAE",
+                                          "type":  "VAE",
+                                          "links":  [
+                                                        5,
+                                                        15,
+                                                        23,
+                                                        33
+                                                    ],
+                                          "slot_index":  2
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "CheckpointLoaderSimple"
+                                     },
+                      "widgets_values":  [
+                                             "ManhwaStyleSDXLillusrious_NSFW+_v2.safetensors"
+                                         ],
+                      "title":  "Model (art style)"
+                  },
+                  {
+                      "id":  10,
+                      "type":  "LoadImage",
+                      "pos":  [
+                                  40,
+                                  264
+                              ],
+                      "size":  [
+                                   320,
+                                   380
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  1,
+                      "mode":  0,
+                      "inputs":  [
+
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "IMAGE",
+                                          "type":  "IMAGE",
+                                          "links":  [
+                                                        3,
+                                                        21
+                                                    ],
+                                          "slot_index":  0
+                                      },
+                                      {
+                                          "name":  "MASK",
+                                          "type":  "MASK",
+                                          "links":  [
+
+                                                    ],
+                                          "slot_index":  1
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "LoadImage"
+                                     },
+                      "widgets_values":  [
+                                             "stairback_sheet.png",
+                                             "image"
+                                         ],
+                      "title":  "1. Approved creature sheet"
+                  },
+                  {
+                      "id":  50,
+                      "type":  "PrimitiveStringMultiline",
+                      "pos":  [
+                                  40,
+                                  704
+                              ],
+                      "size":  [
+                                   320,
+                                   112
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  2,
+                      "mode":  0,
+                      "inputs":  [
+
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "STRING",
+                                          "type":  "STRING",
+                                          "links":  [
+                                                        7,
+                                                        25
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "PrimitiveStringMultiline"
+                                     },
+                      "widgets_values":  [
+                                             "no humans, stone beast, quadruped, low-slung, back shaped like three flat stone stair steps, wedge-shaped head, small slit eyes, short thick legs, clawed feet, gray stone body, cracked stone, spiral fossil pattern on hip, moss patches, small grass tufts"
+                                         ],
+                      "title":  "2. Describe the creature"
+                  },
+                  {
+                      "id":  109,
+                      "type":  "EmptyImage",
+                      "pos":  [
+                                  40,
+                                  876
+                              ],
+                      "size":  [
+                                   320,
+                                   190
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  3,
+                      "mode":  0,
+                      "inputs":  [
+
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "IMAGE",
+                                          "type":  "IMAGE",
+                                          "links":  [
+                                                        18
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "EmptyImage"
+                                     },
+                      "widgets_values":  [
+                                             1024,
+                                             1024,
+                                             1,
+                                             15656668
+                                         ]
+                  },
+                  {
+                      "id":  209,
+                      "type":  "EmptyImage",
+                      "pos":  [
+                                  40,
+                                  1126
+                              ],
+                      "size":  [
+                                   320,
+                                   190
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  4,
+                      "mode":  0,
+                      "inputs":  [
+
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "IMAGE",
+                                          "type":  "IMAGE",
+                                          "links":  [
+                                                        36
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "EmptyImage"
+                                     },
+                      "widgets_values":  [
+                                             1024,
+                                             1024,
+                                             1,
+                                             15656668
+                                         ]
+                  },
+                  {
+                      "id":  21,
+                      "type":  "CLIPSetLastLayer",
+                      "pos":  [
+                                  500,
+                                  40
+                              ],
+                      "size":  [
+                                   320,
+                                   112
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  5,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "clip",
+                                         "type":  "CLIP",
+                                         "link":  1
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "CLIP",
+                                          "type":  "CLIP",
+                                          "links":  [
+                                                        2,
+                                                        8,
+                                                        26
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "CLIPSetLastLayer"
+                                     },
+                      "widgets_values":  [
+                                             -2
+                                         ]
+                  },
+                  {
+                      "id":  101,
+                      "type":  "ImageCrop",
+                      "pos":  [
+                                  500,
+                                  212
+                              ],
+                      "size":  [
+                                   320,
+                                   190
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  6,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "image",
+                                         "type":  "IMAGE",
+                                         "link":  3
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "IMAGE",
+                                          "type":  "IMAGE",
+                                          "links":  [
+                                                        4,
+                                                        16
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "ImageCrop"
+                                     },
+                      "widgets_values":  [
+                                             688,
+                                             576,
+                                             12,
+                                             0
+                                         ],
+                      "title":  "Revealed: cut the standing view"
+                  },
+                  {
+                      "id":  104,
+                      "type":  "StringConcatenate",
+                      "pos":  [
+                                  500,
+                                  462
+                              ],
+                      "size":  [
+                                   320,
+                                   164
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  7,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "string_b",
+                                         "type":  "STRING",
+                                         "link":  7,
+                                         "widget":  {
+                                                        "name":  "string_b"
+                                                    }
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "STRING",
+                                          "type":  "STRING",
+                                          "links":  [
+                                                        9
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "StringConcatenate"
+                                     },
+                      "widgets_values":  [
+                                             "masterpiece, best quality, webtoon, creature design, standing, side view, full body, white background, simple background",
+                                             0,
+                                             ", "
+                                         ]
+                  },
+                  {
+                      "id":  201,
+                      "type":  "ImageCrop",
+                      "pos":  [
+                                  500,
+                                  686
+                              ],
+                      "size":  [
+                                   320,
+                                   190
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  8,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "image",
+                                         "type":  "IMAGE",
+                                         "link":  21
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "IMAGE",
+                                          "type":  "IMAGE",
+                                          "links":  [
+                                                        22,
+                                                        34
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "ImageCrop"
+                                     },
+                      "widgets_values":  [
+                                             636,
+                                             576,
+                                             1156,
+                                             0
+                                         ],
+                      "title":  "Disguised: cut the crouched view"
+                  },
+                  {
+                      "id":  204,
+                      "type":  "StringConcatenate",
+                      "pos":  [
+                                  500,
+                                  936
+                              ],
+                      "size":  [
+                                   320,
+                                   164
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  9,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "string_b",
+                                         "type":  "STRING",
+                                         "link":  25,
+                                         "widget":  {
+                                                        "name":  "string_b"
+                                                    }
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "STRING",
+                                          "type":  "STRING",
+                                          "links":  [
+                                                        27
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "StringConcatenate"
+                                     },
+                      "widgets_values":  [
+                                             "masterpiece, best quality, webtoon, creature design, crouching, lying flat, legs tucked, side view, full body, white background, simple background",
+                                             0,
+                                             ", "
+                                         ]
+                  },
+                  {
+                      "id":  7,
+                      "type":  "CLIPTextEncode",
+                      "pos":  [
+                                  960,
+                                  40
+                              ],
+                      "size":  [
+                                   420,
+                                   180
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  10,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "clip",
+                                         "type":  "CLIP",
+                                         "link":  2
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "CONDITIONING",
+                                          "type":  "CONDITIONING",
+                                          "links":  [
+                                                        10,
+                                                        28
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "CLIPTextEncode"
+                                     },
+                      "widgets_values":  [
+                                             "worst quality, low quality, 3d, realistic, photo, lowres, blurry, jpeg artifacts, text, watermark, signature, logo, humans, multiple views, scenery, nsfw, nude"
+                                         ],
+                      "title":  "What to avoid"
+                  },
+                  {
+                      "id":  102,
+                      "type":  "ImageScale",
+                      "pos":  [
+                                  960,
+                                  280
+                              ],
+                      "size":  [
+                                   320,
+                                   190
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  11,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "image",
+                                         "type":  "IMAGE",
+                                         "link":  4
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "IMAGE",
+                                          "type":  "IMAGE",
+                                          "links":  [
+                                                        6
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "ImageScale"
+                                     },
+                      "widgets_values":  [
+                                             "lanczos",
+                                             1024,
+                                             856,
+                                             "disabled"
+                                         ]
+                  },
+                  {
+                      "id":  105,
+                      "type":  "CLIPTextEncode",
+                      "pos":  [
+                                  960,
+                                  530
+                              ],
+                      "size":  [
+                                   420,
+                                   180
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  12,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "clip",
+                                         "type":  "CLIP",
+                                         "link":  8
+                                     },
+                                     {
+                                         "name":  "text",
+                                         "type":  "STRING",
+                                         "link":  9,
+                                         "widget":  {
+                                                        "name":  "text"
+                                                    }
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "CONDITIONING",
+                                          "type":  "CONDITIONING",
+                                          "links":  [
+                                                        13
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "CLIPTextEncode"
+                                     },
+                      "widgets_values":  [
+                                             0
+                                         ]
+                  },
+                  {
+                      "id":  202,
+                      "type":  "ImageScale",
+                      "pos":  [
+                                  960,
+                                  770
+                              ],
+                      "size":  [
+                                   320,
+                                   190
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  13,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "image",
+                                         "type":  "IMAGE",
+                                         "link":  22
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "IMAGE",
+                                          "type":  "IMAGE",
+                                          "links":  [
+                                                        24
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "ImageScale"
+                                     },
+                      "widgets_values":  [
+                                             "lanczos",
+                                             1024,
+                                             928,
+                                             "disabled"
+                                         ]
+                  },
+                  {
+                      "id":  205,
+                      "type":  "CLIPTextEncode",
+                      "pos":  [
+                                  960,
+                                  1020
+                              ],
+                      "size":  [
+                                   420,
+                                   180
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  14,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "clip",
+                                         "type":  "CLIP",
+                                         "link":  26
+                                     },
+                                     {
+                                         "name":  "text",
+                                         "type":  "STRING",
+                                         "link":  27,
+                                         "widget":  {
+                                                        "name":  "text"
+                                                    }
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "CONDITIONING",
+                                          "type":  "CONDITIONING",
+                                          "links":  [
+                                                        31
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "CLIPTextEncode"
+                                     },
+                      "widgets_values":  [
+                                             0
+                                         ]
+                  },
+                  {
+                      "id":  103,
+                      "type":  "VAEEncode",
+                      "pos":  [
+                                  1420,
+                                  40
+                              ],
+                      "size":  [
+                                   320,
+                                   112
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  15,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "pixels",
+                                         "type":  "IMAGE",
+                                         "link":  6
+                                     },
+                                     {
+                                         "name":  "vae",
+                                         "type":  "VAE",
+                                         "link":  5
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "LATENT",
+                                          "type":  "LATENT",
+                                          "links":  [
+                                                        11
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "VAEEncode"
+                                     },
+                      "widgets_values":  [
+
+                                         ]
+                  },
+                  {
+                      "id":  203,
+                      "type":  "VAEEncode",
+                      "pos":  [
+                                  1420,
+                                  212
+                              ],
+                      "size":  [
+                                   320,
+                                   112
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  16,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "pixels",
+                                         "type":  "IMAGE",
+                                         "link":  24
+                                     },
+                                     {
+                                         "name":  "vae",
+                                         "type":  "VAE",
+                                         "link":  23
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "LATENT",
+                                          "type":  "LATENT",
+                                          "links":  [
+                                                        29
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "VAEEncode"
+                                     },
+                      "widgets_values":  [
+
+                                         ]
+                  },
+                  {
+                      "id":  106,
+                      "type":  "KSampler",
+                      "pos":  [
+                                  1880,
+                                  40
+                              ],
+                      "size":  [
+                                   320,
+                                   346
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  17,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "model",
+                                         "type":  "MODEL",
+                                         "link":  12
+                                     },
+                                     {
+                                         "name":  "positive",
+                                         "type":  "CONDITIONING",
+                                         "link":  13
+                                     },
+                                     {
+                                         "name":  "negative",
+                                         "type":  "CONDITIONING",
+                                         "link":  10
+                                     },
+                                     {
+                                         "name":  "latent_image",
+                                         "type":  "LATENT",
+                                         "link":  11
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "LATENT",
+                                          "type":  "LATENT",
+                                          "links":  [
+                                                        14
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "KSampler"
+                                     },
+                      "widgets_values":  [
+                                             7101,
+                                             "fixed",
+                                             24,
+                                             6,
+                                             "euler_ancestral",
+                                             "normal",
+                                             0.22
+                                         ],
+                      "title":  "Revealed: re-render sharp (light touch 0.22)"
+                  },
+                  {
+                      "id":  206,
+                      "type":  "KSampler",
+                      "pos":  [
+                                  1880,
+                                  446
+                              ],
+                      "size":  [
+                                   320,
+                                   346
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  18,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "model",
+                                         "type":  "MODEL",
+                                         "link":  30
+                                     },
+                                     {
+                                         "name":  "positive",
+                                         "type":  "CONDITIONING",
+                                         "link":  31
+                                     },
+                                     {
+                                         "name":  "negative",
+                                         "type":  "CONDITIONING",
+                                         "link":  28
+                                     },
+                                     {
+                                         "name":  "latent_image",
+                                         "type":  "LATENT",
+                                         "link":  29
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "LATENT",
+                                          "type":  "LATENT",
+                                          "links":  [
+                                                        32
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "KSampler"
+                                     },
+                      "widgets_values":  [
+                                             7101,
+                                             "fixed",
+                                             24,
+                                             6,
+                                             "euler_ancestral",
+                                             "normal",
+                                             0.25
+                                         ],
+                      "title":  "Disguised: re-render sharp (0.25)"
+                  },
+                  {
+                      "id":  107,
+                      "type":  "VAEDecode",
+                      "pos":  [
+                                  2340,
+                                  40
+                              ],
+                      "size":  [
+                                   320,
+                                   112
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  19,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "samples",
+                                         "type":  "LATENT",
+                                         "link":  14
+                                     },
+                                     {
+                                         "name":  "vae",
+                                         "type":  "VAE",
+                                         "link":  15
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "IMAGE",
+                                          "type":  "IMAGE",
+                                          "links":  [
+                                                        17
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "VAEDecode"
+                                     },
+                      "widgets_values":  [
+
+                                         ]
+                  },
+                  {
+                      "id":  207,
+                      "type":  "VAEDecode",
+                      "pos":  [
+                                  2340,
+                                  212
+                              ],
+                      "size":  [
+                                   320,
+                                   112
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  20,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "samples",
+                                         "type":  "LATENT",
+                                         "link":  32
+                                     },
+                                     {
+                                         "name":  "vae",
+                                         "type":  "VAE",
+                                         "link":  33
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "IMAGE",
+                                          "type":  "IMAGE",
+                                          "links":  [
+                                                        35
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "VAEDecode"
+                                     },
+                      "widgets_values":  [
+
+                                         ]
+                  },
+                  {
+                      "id":  108,
+                      "type":  "ColorTransfer",
+                      "pos":  [
+                                  2800,
+                                  40
+                              ],
+                      "size":  [
+                                   320,
+                                   190
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  21,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "image_target",
+                                         "type":  "IMAGE",
+                                         "link":  17
+                                     },
+                                     {
+                                         "name":  "image_ref",
+                                         "type":  "IMAGE",
+                                         "link":  16
+                                     },
+                                     {
+                                         "name":  "source_stats",
+                                         "type":  "*",
+                                         "link":  null
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "image",
+                                          "type":  "IMAGE",
+                                          "links":  [
+                                                        19
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "ColorTransfer"
+                                     },
+                      "widgets_values":  [
+                                             "reinhard_lab",
+                                             "per_frame",
+                                             1
+                                         ],
+                      "title":  "Revealed: match colours"
+                  },
+                  {
+                      "id":  208,
+                      "type":  "ColorTransfer",
+                      "pos":  [
+                                  2800,
+                                  290
+                              ],
+                      "size":  [
+                                   320,
+                                   190
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  22,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "image_target",
+                                         "type":  "IMAGE",
+                                         "link":  35
+                                     },
+                                     {
+                                         "name":  "image_ref",
+                                         "type":  "IMAGE",
+                                         "link":  34
+                                     },
+                                     {
+                                         "name":  "source_stats",
+                                         "type":  "*",
+                                         "link":  null
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "image",
+                                          "type":  "IMAGE",
+                                          "links":  [
+                                                        37
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "ColorTransfer"
+                                     },
+                      "widgets_values":  [
+                                             "reinhard_lab",
+                                             "per_frame",
+                                             1
+                                         ],
+                      "title":  "Disguised: match colours"
+                  },
+                  {
+                      "id":  110,
+                      "type":  "ImageCompositeMasked",
+                      "pos":  [
+                                  3260,
+                                  40
+                              ],
+                      "size":  [
+                                   320,
+                                   216
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  23,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "destination",
+                                         "type":  "IMAGE",
+                                         "link":  18
+                                     },
+                                     {
+                                         "name":  "source",
+                                         "type":  "IMAGE",
+                                         "link":  19
+                                     },
+                                     {
+                                         "name":  "mask",
+                                         "type":  "MASK",
+                                         "link":  null
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "IMAGE",
+                                          "type":  "IMAGE",
+                                          "links":  [
+                                                        20
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "ImageCompositeMasked"
+                                     },
+                      "widgets_values":  [
+                                             0,
+                                             84,
+                                             false
+                                         ],
+                      "title":  "Revealed: centre on a square"
+                  },
+                  {
+                      "id":  210,
+                      "type":  "ImageCompositeMasked",
+                      "pos":  [
+                                  3260,
+                                  316
+                              ],
+                      "size":  [
+                                   320,
+                                   216
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  24,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "destination",
+                                         "type":  "IMAGE",
+                                         "link":  36
+                                     },
+                                     {
+                                         "name":  "source",
+                                         "type":  "IMAGE",
+                                         "link":  37
+                                     },
+                                     {
+                                         "name":  "mask",
+                                         "type":  "MASK",
+                                         "link":  null
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "IMAGE",
+                                          "type":  "IMAGE",
+                                          "links":  [
+                                                        38
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "ImageCompositeMasked"
+                                     },
+                      "widgets_values":  [
+                                             0,
+                                             48,
+                                             false
+                                         ],
+                      "title":  "Disguised: centre on a square"
+                  },
+                  {
+                      "id":  111,
+                      "type":  "SaveImage",
+                      "pos":  [
+                                  3720,
+                                  40
+                              ],
+                      "size":  [
+                                   320,
+                                   380
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  25,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "images",
+                                         "type":  "IMAGE",
+                                         "link":  20
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "images",
+                                          "type":  "IMAGE",
+                                          "links":  [
+
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "SaveImage"
+                                     },
+                      "widgets_values":  [
+                                             "dungeon/characters/stairback_revealed"
+                                         ],
+                      "title":  "3. Save revealed reference"
+                  },
+                  {
+                      "id":  211,
+                      "type":  "SaveImage",
+                      "pos":  [
+                                  3720,
+                                  480
+                              ],
+                      "size":  [
+                                   320,
+                                   380
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  26,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "images",
+                                         "type":  "IMAGE",
+                                         "link":  38
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "images",
+                                          "type":  "IMAGE",
+                                          "links":  [
+
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "SaveImage"
+                                     },
+                      "widgets_values":  [
+                                             "dungeon/characters/stairback_disguised"
+                                         ],
+                      "title":  "4. Save disguised reference"
+                  }
+              ],
+    "links":  [
+                  [
+                      1,
+                      4,
+                      1,
+                      21,
+                      0,
+                      "CLIP"
+                  ],
+                  [
+                      2,
+                      21,
+                      0,
+                      7,
+                      0,
+                      "CLIP"
+                  ],
+                  [
+                      3,
+                      10,
+                      0,
+                      101,
+                      0,
+                      "IMAGE"
+                  ],
+                  [
+                      4,
+                      101,
+                      0,
+                      102,
+                      0,
+                      "IMAGE"
+                  ],
+                  [
+                      5,
+                      4,
+                      2,
+                      103,
+                      1,
+                      "VAE"
+                  ],
+                  [
+                      6,
+                      102,
+                      0,
+                      103,
+                      0,
+                      "IMAGE"
+                  ],
+                  [
+                      7,
+                      50,
+                      0,
+                      104,
+                      0,
+                      "STRING"
+                  ],
+                  [
+                      8,
+                      21,
+                      0,
+                      105,
+                      0,
+                      "CLIP"
+                  ],
+                  [
+                      9,
+                      104,
+                      0,
+                      105,
+                      1,
+                      "STRING"
+                  ],
+                  [
+                      10,
+                      7,
+                      0,
+                      106,
+                      2,
+                      "CONDITIONING"
+                  ],
+                  [
+                      11,
+                      103,
+                      0,
+                      106,
+                      3,
+                      "LATENT"
+                  ],
+                  [
+                      12,
+                      4,
+                      0,
+                      106,
+                      0,
+                      "MODEL"
+                  ],
+                  [
+                      13,
+                      105,
+                      0,
+                      106,
+                      1,
+                      "CONDITIONING"
+                  ],
+                  [
+                      14,
+                      106,
+                      0,
+                      107,
+                      0,
+                      "LATENT"
+                  ],
+                  [
+                      15,
+                      4,
+                      2,
+                      107,
+                      1,
+                      "VAE"
+                  ],
+                  [
+                      16,
+                      101,
+                      0,
+                      108,
+                      1,
+                      "IMAGE"
+                  ],
+                  [
+                      17,
+                      107,
+                      0,
+                      108,
+                      0,
+                      "IMAGE"
+                  ],
+                  [
+                      18,
+                      109,
+                      0,
+                      110,
+                      0,
+                      "IMAGE"
+                  ],
+                  [
+                      19,
+                      108,
+                      0,
+                      110,
+                      1,
+                      "IMAGE"
+                  ],
+                  [
+                      20,
+                      110,
+                      0,
+                      111,
+                      0,
+                      "IMAGE"
+                  ],
+                  [
+                      21,
+                      10,
+                      0,
+                      201,
+                      0,
+                      "IMAGE"
+                  ],
+                  [
+                      22,
+                      201,
+                      0,
+                      202,
+                      0,
+                      "IMAGE"
+                  ],
+                  [
+                      23,
+                      4,
+                      2,
+                      203,
+                      1,
+                      "VAE"
+                  ],
+                  [
+                      24,
+                      202,
+                      0,
+                      203,
+                      0,
+                      "IMAGE"
+                  ],
+                  [
+                      25,
+                      50,
+                      0,
+                      204,
+                      0,
+                      "STRING"
+                  ],
+                  [
+                      26,
+                      21,
+                      0,
+                      205,
+                      0,
+                      "CLIP"
+                  ],
+                  [
+                      27,
+                      204,
+                      0,
+                      205,
+                      1,
+                      "STRING"
+                  ],
+                  [
+                      28,
+                      7,
+                      0,
+                      206,
+                      2,
+                      "CONDITIONING"
+                  ],
+                  [
+                      29,
+                      203,
+                      0,
+                      206,
+                      3,
+                      "LATENT"
+                  ],
+                  [
+                      30,
+                      4,
+                      0,
+                      206,
+                      0,
+                      "MODEL"
+                  ],
+                  [
+                      31,
+                      205,
+                      0,
+                      206,
+                      1,
+                      "CONDITIONING"
+                  ],
+                  [
+                      32,
+                      206,
+                      0,
+                      207,
+                      0,
+                      "LATENT"
+                  ],
+                  [
+                      33,
+                      4,
+                      2,
+                      207,
+                      1,
+                      "VAE"
+                  ],
+                  [
+                      34,
+                      201,
+                      0,
+                      208,
+                      1,
+                      "IMAGE"
+                  ],
+                  [
+                      35,
+                      207,
+                      0,
+                      208,
+                      0,
+                      "IMAGE"
+                  ],
+                  [
+                      36,
+                      209,
+                      0,
+                      210,
+                      0,
+                      "IMAGE"
+                  ],
+                  [
+                      37,
+                      208,
+                      0,
+                      210,
+                      1,
+                      "IMAGE"
+                  ],
+                  [
+                      38,
+                      210,
+                      0,
+                      211,
+                      0,
+                      "IMAGE"
+                  ]
+              ],
+    "groups":  [
+
+               ],
+    "config":  {
+
+               },
+    "extra":  {
+
+              },
+    "version":  0.4
+}

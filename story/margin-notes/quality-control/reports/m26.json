@@ -1,0 +1,79 @@
+{
+  "panel_id": "m26",
+  "inspected": "2026-12-08",
+  "inspector": "Claude (in session), full panel plus a gridded crop of the chair and boot; issue raised in ep01-script.md known slips and requested by the director",
+  "scene": "Wide, inside the café. Sunlight through the big window. Hana nudges the empty chair out with her foot; two cups on the table; Mira stays standing (\"I ordered you tea. You looked like a tea person.\").",
+  "status": "APPROVED",
+  "overall_score": 91,
+  "scores_note": "Scores are for the best candidate. The original scored 87 (perspective_composition 9) with a high composition issue.",
+  "scores": {
+    "anatomy_hands": 18,
+    "object_geometry": 17,
+    "character_consistency": 19,
+    "perspective_composition": 14,
+    "visual_artifacts": 8,
+    "lighting_colour": 10,
+    "text_cleanliness": 5
+  },
+  "attempt_log": [
+    {
+      "attempt": 1,
+      "date": "2026-12-08",
+      "fixes": "issue_001",
+      "engine": "GPT Image 2 (OpenAIGPTImage1), quality high, 1536x1024; prompt: slide and turn the empty chair toward Mira, Hana boot toe against its front leg, faint motion lines; seed 26001",
+      "mask": "quality-control/masks/m26_issue001_hard.png / _soft.png: chair, floor and Hana boot up to the skirt hem",
+      "result": "panels/candidates/m26_attempt1.png (raw: m26_attempt1_raw.png)",
+      "verdict": "Rejected. The chair turn reads well, but the redrawn boot is half see-through (table base shows through it), sits on the floor behind the pedestal and still does not touch the chair."
+    },
+    {
+      "attempt": 2,
+      "date": "2026-12-08",
+      "fixes": "issue_001",
+      "engine": "GPT Image 2 (OpenAIGPTImage1), quality high, 1536x1024; prompt: redraw only the chair, turned about 30 degrees toward Mira and slid out, its front leg touching the toe of the raised boot (kept outside the mask), faint motion lines; seed 26002",
+      "mask": "quality-control/masks/m26_issue001_v2_hard.png / _soft.png: chair and floor only; Hana boot and skirt left out",
+      "result": "panels/candidates/m26_attempt2.png (raw: m26_attempt2_raw.png)",
+      "outside_mask_changed": "0 of 1,494,249 pixels (every pixel checked)",
+      "verdict": "Improved. The chair is pulled out and angled toward Mira, Hana original boot overlaps its front leg so the push reads, and three faint motion lines show it sliding. Leftovers (low): a faint ghost of the old top rail just above the new one and a slightly soft left end of the rail at the mask edge."
+    }
+  ],
+  "requires_correction": false,
+  "issues": [
+    {
+      "id": "issue_001",
+      "category": "composition",
+      "severity": "high",
+      "confidence": 0.9,
+      "object": "empty chair and Hana's boot",
+      "location": {
+        "x": 0.54,
+        "y": 0.59,
+        "width": 0.19,
+        "height": 0.38
+      },
+      "description": "The story beat is Hana pushing the chair out for Mira with her foot, but the chair sits square and tucked at the table and Hana's boot floats in the air beside its leg without touching it. It reads as Hana crossing her legs, not as an invitation.",
+      "correction_instruction": "Slide the empty chair a little away from the table and angle its seat toward Mira; put Hana's boot toe against the chair's front leg; optionally add a few faint motion lines by the leg."
+    }
+  ],
+  "checked_ok": [
+    "Mira on model: black bob with blunt bangs, amber eyes, green hoodie, blue book",
+    "Hana on model: long wavy auburn hair, cream knit and skirt, brown boots",
+    "Café matches the location bible: counter left, window table right, two cups",
+    "Hands: five fingers, natural grips",
+    "No stray text, watermarks or bubbles"
+  ],
+  "preserve": [
+    "both characters' faces, hair and bodies",
+    "Mira's legs and shoes",
+    "the table top, cups and vase",
+    "Hana's chair",
+    "counter, window and lighting",
+    "Hana boot (kept outside the mask in attempt 2)"
+  ],
+  "recommendation": "Masked edit of the empty chair, the floor around it and Hana's boot (mask stops at her skirt hem and clear of Mira's legs).",
+  "correction_prompt": "See attempt_log.",
+  "attempts": 2,
+  "max_attempts": 3,
+  "best_candidate": "panels/candidates/m26_attempt2.png",
+  "approved_by": "director (user), 2026-12-08: \"Approve\"",
+  "approved_file": "panels/approved/m26.png (also now panels/m26.png; the original is in panels/originals/m26.png)"
+}

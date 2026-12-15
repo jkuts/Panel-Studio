@@ -1,0 +1,112 @@
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.thumbs {
+  display: flex;
+  gap: var(--s-1);
+  overflow-x: auto;
+  padding: 3px 3px var(--s-1);
+}
+.thumb {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  width: 84px;
+  padding: var(--s-1);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.thumb:hover {
+  background: var(--surface-2);
+}
+.thumb[aria-pressed="true"] {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+.thumbImg {
+  position: relative;
+  width: 74px;
+  height: 56px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+}
+.thumbImg img {
+  object-fit: cover;
+}
+.inEpisode {
+  outline: 2px solid var(--success);
+  outline-offset: 1px;
+}
+.thumbLabel {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+}
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+.preview {
+  position: relative;
+  width: 100%;
+  max-height: 340px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+}
+.preview img {
+  object-fit: contain;
+}
+.detailHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--text-sm);
+}
+.verdict {
+  padding-left: var(--s-2);
+  border-left: 2px solid var(--border-strong);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+.muted {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.discarded summary {
+  cursor: pointer;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+.discarded ul {
+  list-style: none;
+  margin: var(--s-2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.discarded li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-sm);
+}

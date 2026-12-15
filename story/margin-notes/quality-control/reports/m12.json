@@ -1,0 +1,70 @@
+{
+  "panel_id": "m12",
+  "inspected": "2026-12-08",
+  "inspector": "Claude (in session), full panel plus book crop, against references/objects/blue_book_cover_m04.png; issue raised by the director",
+  "scene": "Mira on the bench, pencil in hand, about to write back in the margin of the open book.",
+  "status": "APPROVED",
+  "approved_by": "director (user), 2026-12-08: \"Approve all three\"",
+  "approved_file": "panels/approved/m12.png (also now panels/m12.png; the original is in panels/originals/m12.png)",
+  "overall_score": 91,
+  "scores_note": "Scores are for the best candidate. The original scored 80 (character_consistency 12, lighting_colour 6).",
+  "scores": {
+    "anatomy_hands": 18,
+    "object_geometry": 17,
+    "character_consistency": 19,
+    "perspective_composition": 14,
+    "visual_artifacts": 9,
+    "lighting_colour": 10,
+    "text_cleanliness": 4
+  },
+  "best_candidate": "panels/candidates/m12_attempt1.png",
+  "attempt_log": [
+    {
+      "attempt": 1,
+      "date": "2026-12-08",
+      "fixes": "issue_001",
+      "engine": "GPT Image 2 (OpenAIGPTImage1), quality high, 1024x1024; prompt: recolour the boards and spine from plain beige to worn slate-blue cloth, keep pages, shape, outlines, hands, pencil, lighting, seed 12001",
+      "mask": "quality-control/masks/m12_issue001_hard.png / _soft.png: whole book plus the right hand to the cuff, feather 8",
+      "result": "panels/candidates/m12_attempt1.png (raw: m12_attempt1_raw.png)",
+      "outside_mask_changed": "0 of 983,556 pixels (every pixel checked)",
+      "verdict": "Improved. Worn blue cloth cover with texture, matching m07; pages, pencil and both hands intact (right hand redrawn by the editor, same grip). No regressions found.",
+      "comparison": "quality-control/comparisons/m12_attempt1_before_after.png"
+    }
+  ],
+  "requires_correction": true,
+  "issues": [
+    {
+      "id": "issue_001",
+      "category": "continuity",
+      "severity": "high",
+      "confidence": 0.98,
+      "object": "book cover colour",
+      "location": {
+        "x": 0.34,
+        "y": 0.42,
+        "width": 0.35,
+        "height": 0.27
+      },
+      "description": "The outside cover is plain beige, but the same book has a worn dusty-blue cloth cover in panels 4, 6, 7, 8 and others. Readers will think it is a different book.",
+      "correction_instruction": "Recolour the boards and spine to the worn slate-blue cloth of the reference, keeping the book shape, outlines, cream pages, hands and lighting."
+    }
+  ],
+  "checked_ok": [
+    "Mira on model: black bob with blunt bangs, amber eyes, green hoodie",
+    "Right hand: five fingers, natural grip under the board; left hand holds the pencil naturally",
+    "Book geometry: straight boards, believable spine and page block",
+    "No stray text, watermarks or bubbles"
+  ],
+  "preserve": [
+    "Mira face, hair and expression",
+    "hands and fingers (may be redrawn inside the mask, must keep the grip)",
+    "cream pages",
+    "hoodie",
+    "bench and background",
+    "lighting"
+  ],
+  "recommendation": "Masked recolour of the cover; the mask takes in the hands down to the cuffs so no seam crosses a hand (lesson from m07/m08).",
+  "correction_prompt": "See attempt_log.",
+  "attempts": 1,
+  "max_attempts": 3
+}

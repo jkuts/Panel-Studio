@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dungeon Delivery Service · Ep. 1 · prototype preview</title>
+<style>
+  :root { --ink: #1b1a1f; --paper: #fffdf8; --muted: #8c8794; --amber: #e7a531; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #1d1c21; color: #eee; font-family: "Segoe UI", system-ui, sans-serif; }
+  header { max-width: 480px; margin: 0 auto; padding: 28px 20px 12px; }
+  header h1 { font-size: 20px; margin: 0 0 4px; letter-spacing: .02em; }
+  header p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .badge { display: inline-block; margin-top: 10px; padding: 3px 8px; border: 1px solid #514d58; border-radius: 99px; font-size: 11px; color: #c9c4d1; }
+  .controls { margin-top: 10px; font-size: 12px; color: #c9c4d1; }
+  .strip { max-width: 480px; margin: 0 auto; background: var(--paper); }
+  .panel { position: relative; margin: 0; }
+  .panel + .panel { margin-top: 36px; }
+  .panel img { display: block; width: 100%; height: auto; }
+  .panel .num { position: absolute; top: 6px; left: 6px; font-size: 10px; color: #fff; background: rgba(0,0,0,.45); padding: 1px 6px; border-radius: 4px; }
+  .placeholder { aspect-ratio: 1 / 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 24px; background: repeating-linear-gradient(45deg, #ecebe6, #ecebe6 10px, #e4e2dc 10px, #e4e2dc 20px); color: #6c6872; }
+  .placeholder b { color: #3b3842; font-size: 13px; margin-bottom: 6px; }
+  .placeholder span { font-size: 12px; line-height: 1.5; max-width: 34ch; }
+  /* text layer: never part of the art */
+  .text-layer { position: absolute; inset: 0; pointer-events: none; }
+  body.hide-text .text-layer { display: none; }
+  .bubble { position: absolute; max-width: 62%; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 50% / 46%; padding: 14px 18px; font-size: 14px; line-height: 1.35; text-align: center; font-family: "Comic Sans MS", "Segoe Print", "Segoe UI", sans-serif; }
+  .caption { position: absolute; background: #fffbe8; color: var(--ink); border: 1.5px solid var(--ink); padding: 6px 10px; font-size: 12px; font-family: "Segoe UI", sans-serif; }
+  .sign { position: absolute; color: #3a2a17; font-weight: 800; letter-spacing: .06em; text-align: center; font-family: Georgia, serif; }
+  .sfx { position: absolute; font-family: Impact, "Arial Black", sans-serif; color: #fff; -webkit-text-stroke: 2px var(--ink); font-size: 46px; letter-spacing: .04em; transform: rotate(-8deg); }
+  .hand { position: absolute; font-family: "Segoe Print", "Comic Sans MS", cursive; color: #2b2b2b; font-size: 18px; }
+  footer { max-width: 480px; margin: 0 auto; padding: 24px 20px 48px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Dungeon Delivery Service · Episode 1</h1>
+  <p>Prototype preview, made to test whether the story reads as a webtoon. Art is AI-rendered from the creator's direction, character bibles and references; the published webtoon is drawn by artists.</p>
+  <span class="badge">AI prototype · not final art</span>
+  <div class="controls"><label><input type="checkbox" id="t" checked> Show text layer</label></div>
+</header>
+<main class="strip" id="strip"></main>
+<footer>
+  Text (dialogue, signs, SFX) lives on its own layer above the art, so it can be edited or translated without touching the images. All 25 panels are AI renders using the approved character, location and effect references. Panel 9 follows the creator’s sketch; the others follow the script.
+</footer>
+<script>
+// Each panel: image (or placeholder) + text items positioned in % of the panel.
+const P = (n, items = []) => ({ n, img: `web/p${String(n).padStart(2, '0')}.jpg`, items });
+const H = (n, note) => ({ n, hold: note });
+const panels = [
+  P(1, [{ k: 'sign', t: 'DUNGEON DELIVERY SERVICE', x: 51, y: 8, w: 38, s: 17 }, { k: 'sign', t: 'Lamp oil · O. Vale · 6th Landing', x: 43.5, y: 62.5, w: 7.5, s: 6 }]),
+  P(2), P(3, [{ k: 'sign', t: '6', x: 73.5, y: 21, w: 4, s: 14 }]),
+  P(4, [{ k: 'bubble', t: 'Stay for supper?', x: 52, y: 5 }]),
+  P(5, [{ k: 'bubble', t: 'I’ve got one more—', x: 4, y: 4 }]),
+  P(6),
+  P(7),
+  P(8),
+  P(9),
+  P(10),
+  P(11, [{ k: 'sfx', t: 'KRAK', x: 58, y: 8 }]),
+  P(12), P(13),
+  P(14, [{ k: 'bubble', t: 'That dent’s not coming out of my pay.', x: 6, y: 4 }]),
+  P(15), P(16), P(17),
+  P(18, [{ k: 'sfx', t: 'DONG', x: 60, y: 7 }]),
+  P(19),
+  P(20, [{ k: 'hand', t: 'LOWER DUNGEON FLOODING', x: 10, y: 25, w: 55, s: 20, bold: true }, { k: 'hand', t: 'FLOOD SHUTTER CLOSES AT DAWN', x: 10, y: 36, w: 55, s: 16, bold: true }, { k: 'hand', t: 'Head count at the street entrance, before dawn.', x: 10, y: 50, w: 40, s: 13 }]),
+  P(21, [{ k: 'hand', t: 'Still below', x: 40, y: 52, s: 22 }]),
+  P(22),
+  P(23, [{ k: 'bubble', t: 'Has anyone made it past?', x: 40, y: 4 }]),
+  P(24),
+  P(25, [{ k: 'bubble', t: 'You’re the first person I’ve seen on those stairs in two days.', x: 4, y: 4 }]),
+];
+const strip = document.getElementById('strip');
+for (const p of panels) {
+  const fig = document.createElement('figure'); fig.className = 'panel';
+  if (p.hold) {
+    fig.innerHTML = `<div class="placeholder"><b>Panel ${p.n} · action sequence (to sketch)</b><span>${p.hold}</span></div>`;
+  } else {
+    fig.innerHTML = `<img src="${p.img}" alt="Panel ${p.n}" loading="lazy"><span class="num">${p.n}</span><div class="text-layer"></div>`;
+    const layer = fig.querySelector('.text-layer');
+    for (const it of p.items) {
+      if (it.auto) continue;
+      const el = document.createElement('div'); el.className = it.k; el.textContent = it.t;
+      el.style.left = it.x + '%'; el.style.top = it.y + '%';
+      if (it.w) el.style.width = it.w + '%';
+      if (it.s) el.style.fontSize = `clamp(6px, ${it.s / 4.8}vw, ${it.s}px)`;
+      if (it.bold) el.style.fontWeight = '700';
+      layer.appendChild(el);
+    }
+  }
+  strip.appendChild(fig);
+}
+document.getElementById('t').addEventListener('change', e => document.body.classList.toggle('hide-text', !e.target.checked));
+</script>
+</body>
+</html>

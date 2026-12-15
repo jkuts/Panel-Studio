@@ -1,0 +1,138 @@
+﻿{
+    "4":  {
+              "class_type":  "CheckpointLoaderSimple",
+              "inputs":  {
+                             "ckpt_name":  "prefect_pony_v6.fp16.safetensors"
+                         }
+          },
+    "20":  {
+               "class_type":  "LoraLoader",
+               "inputs":  {
+                              "model":  [
+                                            "4",
+                                            0
+                                        ],
+                              "clip":  [
+                                           "4",
+                                           1
+                                       ],
+                              "lora_name":  "CakeStylePony.safetensors",
+                              "strength_model":  0.0,
+                              "strength_clip":  0.0
+                          }
+           },
+    "21":  {
+               "class_type":  "CLIPSetLastLayer",
+               "inputs":  {
+                              "clip":  [
+                                           "20",
+                                           1
+                                       ],
+                              "stop_at_clip_layer":  -2
+                          }
+           },
+    "6":  {
+              "class_type":  "CLIPTextEncode",
+              "inputs":  {
+                             "clip":  [
+                                          "21",
+                                          0
+                                      ],
+                             "text":  "score_9, score_8_up, score_7_up, source_anime, 1girl, solo, black hair, short hair, bob cut, blunt bangs, amber eyes, fair skin, oversized dark green hoodie, black pants, brown shoes, sitting on a park bench, reading a book, legs crossed, full body, park, trees, afternoon sunlight, clean lineart, cel shading"
+                         }
+          },
+    "7":  {
+              "class_type":  "CLIPTextEncode",
+              "inputs":  {
+                             "clip":  [
+                                          "21",
+                                          0
+                                      ],
+                             "text":  "score_6, score_5, score_4, source_pony, source_furry, source_cartoon, 3d, realistic, lowres, bad anatomy, bad hands, extra fingers, blurry, jpeg artifacts, grainy, sketch, monochrome, blue hair, brown hair, blush stickers, bare legs, text, speech bubble, watermark, signature, logo"
+                         }
+          },
+    "31":  {
+               "class_type":  "KSampler",
+               "inputs":  {
+                              "model":  [
+                                            "20",
+                                            0
+                                        ],
+                              "positive":  [
+                                               "6",
+                                               0
+                                           ],
+                              "negative":  [
+                                               "7",
+                                               0
+                                           ],
+                              "latent_image":  [
+                                                   "30",
+                                                   0
+                                               ],
+                              "seed":  6002,
+                              "steps":  18,
+                              "cfg":  6.5,
+                              "sampler_name":  "euler_ancestral",
+                              "scheduler":  "normal",
+                              "denoise":  0.45
+                          }
+           },
+    "8":  {
+              "class_type":  "VAEDecodeTiled",
+              "inputs":  {
+                             "samples":  [
+                                             "31",
+                                             0
+                                         ],
+                             "vae":  [
+                                         "4",
+                                         2
+                                     ],
+                             "tile_size":  768,
+                             "overlap":  64,
+                             "temporal_size":  64,
+                             "temporal_overlap":  8
+                         }
+          },
+    "9":  {
+              "class_type":  "SaveImage",
+              "inputs":  {
+                             "images":  [
+                                            "8",
+                                            0
+                                        ],
+                             "filename_prefix":  "panelstudio/finals/panel_final"
+                         }
+          },
+    "70":  {
+               "class_type":  "LoadImage",
+               "inputs":  {
+                              "image":  "panel_draft_00002_.png"
+                          }
+           },
+    "71":  {
+               "class_type":  "VAEEncode",
+               "inputs":  {
+                              "pixels":  [
+                                             "70",
+                                             0
+                                         ],
+                              "vae":  [
+                                          "4",
+                                          2
+                                      ]
+                          }
+           },
+    "30":  {
+               "class_type":  "LatentUpscaleBy",
+               "inputs":  {
+                              "samples":  [
+                                              "71",
+                                              0
+                                          ],
+                              "upscale_method":  "bislerp",
+                              "scale_by":  1.5
+                          }
+           }
+}

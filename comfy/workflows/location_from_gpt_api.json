@@ -1,0 +1,269 @@
+{
+ "3": {
+  "inputs": {
+   "seed": 8301,
+   "steps": 28,
+   "cfg": 6,
+   "sampler_name": "euler_ancestral",
+   "scheduler": "normal",
+   "denoise": 1,
+   "model": [
+    "4",
+    0
+   ],
+   "positive": [
+    "15",
+    0
+   ],
+   "negative": [
+    "15",
+    1
+   ],
+   "latent_image": [
+    "5",
+    0
+   ]
+  },
+  "class_type": "KSampler",
+  "_meta": {
+   "title": "3. Seed (manhwa variation)"
+  }
+ },
+ "4": {
+  "inputs": {
+   "ckpt_name": "ManhwaStyleSDXLillusrious_NSFW+_v2.safetensors"
+  },
+  "class_type": "CheckpointLoaderSimple",
+  "_meta": {
+   "title": "Model (art style)"
+  }
+ },
+ "5": {
+  "inputs": {
+   "width": [
+    "17",
+    0
+   ],
+   "height": [
+    "17",
+    1
+   ],
+   "batch_size": 1
+  },
+  "class_type": "EmptyLatentImage",
+  "_meta": {
+   "title": "Empty Latent Image"
+  }
+ },
+ "6": {
+  "inputs": {
+   "text": "masterpiece, best quality, webtoon, background art, scenery, no humans, underground stone stairwell, from above, stairs winding down around a square open shaft, iron railings, landings with wooden doors, doormats, shoes by doors, warm light under doors, dim wall lamps, faint daylight from the top, clean lineart, flat colors",
+   "clip": [
+    "21",
+    0
+   ]
+  },
+  "class_type": "CLIPTextEncode",
+  "_meta": {
+   "title": "2. Describe the place (for the manhwa redraw)"
+  }
+ },
+ "7": {
+  "inputs": {
+   "text": "worst quality, low quality, 3d, realistic, photo, lowres, blurry, jpeg artifacts, text, watermark, signature, logo, humans, 1girl, 1boy, people, character, monster, nsfw, nude",
+   "clip": [
+    "21",
+    0
+   ]
+  },
+  "class_type": "CLIPTextEncode",
+  "_meta": {
+   "title": "What to avoid"
+  }
+ },
+ "8": {
+  "inputs": {
+   "samples": [
+    "3",
+    0
+   ],
+   "vae": [
+    "4",
+    2
+   ]
+  },
+  "class_type": "VAEDecode",
+  "_meta": {
+   "title": "VAE Decode"
+  }
+ },
+ "9": {
+  "inputs": {
+   "filename_prefix": "dungeon/locations/stairwell_manhwa",
+   "images": [
+    "92",
+    0
+   ]
+  },
+  "class_type": "SaveImage",
+  "_meta": {
+   "title": "5. Save the manhwa version"
+  }
+ },
+ "11": {
+  "inputs": {
+   "upscale_method": "lanczos",
+   "megapixels": 1,
+   "resolution_steps": 64,
+   "image": [
+    "91",
+    0
+   ]
+  },
+  "class_type": "ImageScaleToTotalPixels",
+  "_meta": {
+   "title": "Resize to ~1 megapixel"
+  }
+ },
+ "12": {
+  "inputs": {
+   "coarse": "disable",
+   "resolution": 1024,
+   "image": [
+    "11",
+    0
+   ]
+  },
+  "class_type": "LineArtPreprocessor",
+  "_meta": {
+   "title": "Turn ChatGPT's image into line art"
+  }
+ },
+ "13": {
+  "inputs": {
+   "control_net_name": "controlnetxlCNXL_xinsirCnUnionPromax.safetensors"
+  },
+  "class_type": "ControlNetLoader",
+  "_meta": {
+   "title": "Load ControlNet Model"
+  }
+ },
+ "14": {
+  "inputs": {
+   "type": "canny/lineart/anime_lineart/mlsd",
+   "control_net": [
+    "13",
+    0
+   ]
+  },
+  "class_type": "SetUnionControlNetType",
+  "_meta": {
+   "title": "ControlNet mode: line art"
+  }
+ },
+ "15": {
+  "inputs": {
+   "strength": 0.7,
+   "start_percent": 0,
+   "end_percent": 0.8,
+   "positive": [
+    "6",
+    0
+   ],
+   "negative": [
+    "7",
+    0
+   ],
+   "control_net": [
+    "14",
+    0
+   ],
+   "image": [
+    "12",
+    0
+   ],
+   "vae": [
+    "4",
+    2
+   ]
+  },
+  "class_type": "ControlNetApplyAdvanced",
+  "_meta": {
+   "title": "Follow the layout's lines (strength 0.7)"
+  }
+ },
+ "17": {
+  "inputs": {
+   "image": [
+    "11",
+    0
+   ]
+  },
+  "class_type": "GetImageSize",
+  "_meta": {
+   "title": "Read the size"
+  }
+ },
+ "21": {
+  "inputs": {
+   "stop_at_clip_layer": -2,
+   "clip": [
+    "4",
+    1
+   ]
+  },
+  "class_type": "CLIPSetLastLayer",
+  "_meta": {
+   "title": "CLIP Set Last Layer"
+  }
+ },
+ "90": {
+  "inputs": {
+   "filename_prefix": "dungeon/locations/stairwell_gpt",
+   "images": [
+    "91",
+    0
+   ]
+  },
+  "class_type": "SaveImage",
+  "_meta": {
+   "title": "4. Save ChatGPT's original"
+  }
+ },
+ "91": {
+  "inputs": {
+   "model": "gpt-image-2.6-flare",
+   "model.prompt": "Background art for an original webtoon, no people, no text.\n\nAn old underground stone stairwell seen from a high angle, looking down. Stone stairs wind down around a square open shaft in the middle, with an iron railing on the inner edge of every flight. The shaft drops several floors into darkness. On each landing there is a wooden door with a doormat and a pair of shoes outside; warm light glows under some doors. Dim wall lamps. A faint gray daylight falls from the top.\n\nTall vertical composition. Clean Korean webtoon line art with flat colors, muted gray stone with warm lamp light.",
+   "model.size": "1024x1536",
+   "model.custom_width": 1024,
+   "model.custom_height": 1024,
+   "model.background": "opaque",
+   "model.quality": "medium",
+   "model.complexity": "high",
+   "model.seed": 42
+  },
+  "class_type": "OpenAIGPTImageNodeV3",
+  "_meta": {
+   "title": "1. ChatGPT image (describe the place; costs credits)"
+  }
+ },
+ "92": {
+  "inputs": {
+   "method": "reinhard_lab",
+   "source_stats": "per_frame",
+   "strength": 1,
+   "image_target": [
+    "8",
+    0
+   ],
+   "image_ref": [
+    "11",
+    0
+   ]
+  },
+  "class_type": "ColorTransfer",
+  "_meta": {
+   "title": "Match colours to ChatGPT's (keeps the dark mood)"
+  }
+ }
+}

@@ -1,0 +1,361 @@
+﻿{
+    "4":  {
+              "class_type":  "CheckpointLoaderSimple",
+              "inputs":  {
+                             "ckpt_name":  "prefect_pony_v6.fp16.safetensors"
+                         }
+          },
+    "20":  {
+               "class_type":  "LoraLoader",
+               "inputs":  {
+                              "model":  [
+                                            "4",
+                                            0
+                                        ],
+                              "clip":  [
+                                           "4",
+                                           1
+                                       ],
+                              "lora_name":  "CakeStylePony.safetensors",
+                              "strength_model":  0.0,
+                              "strength_clip":  0.0
+                          }
+           },
+    "21":  {
+               "class_type":  "CLIPSetLastLayer",
+               "inputs":  {
+                              "clip":  [
+                                           "20",
+                                           1
+                                       ],
+                              "stop_at_clip_layer":  -2
+                          }
+           },
+    "10":  {
+               "class_type":  "LoadImage",
+               "inputs":  {
+                              "image":  "bench_rough_00001_.png"
+                          }
+           },
+    "11":  {
+               "class_type":  "ImageScaleToTotalPixels",
+               "inputs":  {
+                              "image":  [
+                                            "10",
+                                            0
+                                        ],
+                              "upscale_method":  "lanczos",
+                              "megapixels":  1.0,
+                              "resolution_steps":  64
+                          }
+           },
+    "17":  {
+               "class_type":  "GetImageSize",
+               "inputs":  {
+                              "image":  [
+                                            "11",
+                                            0
+                                        ]
+                          }
+           },
+    "50":  {
+               "class_type":  "PrimitiveBoolean",
+               "inputs":  {
+                              "value":  false
+                          }
+           },
+    "12":  {
+               "class_type":  "LineArtPreprocessor",
+               "inputs":  {
+                              "image":  [
+                                            "11",
+                                            0
+                                        ],
+                              "coarse":  "disable",
+                              "resolution":  1024
+                          }
+           },
+    "18":  {
+               "class_type":  "ImageInvert",
+               "inputs":  {
+                              "image":  [
+                                            "11",
+                                            0
+                                        ]
+                          }
+           },
+    "51":  {
+               "class_type":  "ComfySwitchNode",
+               "inputs":  {
+                              "switch":  [
+                                             "50",
+                                             0
+                                         ],
+                              "on_false":  [
+                                               "18",
+                                               0
+                                           ],
+                              "on_true":  [
+                                              "12",
+                                              0
+                                          ]
+                          }
+           },
+    "16":  {
+               "class_type":  "PreviewImage",
+               "inputs":  {
+                              "images":  [
+                                             "51",
+                                             0
+                                         ]
+                          }
+           },
+    "41":  {
+               "class_type":  "IPAdapterModelLoader",
+               "inputs":  {
+                              "ipadapter_file":  "ip-adapter-plus_sdxl_vit-h.safetensors"
+                          }
+           },
+    "44":  {
+               "class_type":  "LoadImageMask",
+               "inputs":  {
+                              "image":  "bench_charmask.png",
+                              "channel":  "red"
+                          }
+           },
+    "45":  {
+               "class_type":  "MaskToImage",
+               "inputs":  {
+                              "mask":  [
+                                           "44",
+                                           0
+                                       ]
+                          }
+           },
+    "46":  {
+               "class_type":  "ImageScale",
+               "inputs":  {
+                              "image":  [
+                                            "45",
+                                            0
+                                        ],
+                              "upscale_method":  "bilinear",
+                              "width":  [
+                                            "17",
+                                            0
+                                        ],
+                              "height":  [
+                                             "17",
+                                             1
+                                         ],
+                              "crop":  "disabled"
+                          }
+           },
+    "47":  {
+               "class_type":  "ImageToMask",
+               "inputs":  {
+                              "image":  [
+                                            "46",
+                                            0
+                                        ],
+                              "channel":  "red"
+                          }
+           },
+    "6":  {
+              "class_type":  "CLIPTextEncode",
+              "inputs":  {
+                             "clip":  [
+                                          "21",
+                                          0
+                                      ],
+                             "text":  "score_9, score_8_up, score_7_up, source_anime, 1girl, solo, black hair, short hair, bob cut, blunt bangs, amber eyes, fair skin, oversized dark green hoodie, black pants, brown shoes, sitting on a park bench, reading a book, legs crossed, full body, park, trees, afternoon sunlight, clean lineart, cel shading"
+                         }
+          },
+    "7":  {
+              "class_type":  "CLIPTextEncode",
+              "inputs":  {
+                             "clip":  [
+                                          "21",
+                                          0
+                                      ],
+                             "text":  "score_6, score_5, score_4, source_pony, source_furry, source_cartoon, 3d, realistic, lowres, bad anatomy, bad hands, extra fingers, blurry, jpeg artifacts, grainy, sketch, monochrome, blue hair, brown hair, blush stickers, bare legs, text, speech bubble, watermark, signature, logo"
+                         }
+          },
+    "13":  {
+               "class_type":  "ControlNetLoader",
+               "inputs":  {
+                              "control_net_name":  "controlnetxlCNXL_xinsirCnUnionPromax.safetensors"
+                          }
+           },
+    "14":  {
+               "class_type":  "SetUnionControlNetType",
+               "inputs":  {
+                              "control_net":  [
+                                                  "13",
+                                                  0
+                                              ],
+                              "type":  "canny/lineart/anime_lineart/mlsd"
+                          }
+           },
+    "19":  {
+               "class_type":  "SetUnionControlNetType",
+               "inputs":  {
+                              "control_net":  [
+                                                  "13",
+                                                  0
+                                              ],
+                              "type":  "hed/pidi/scribble/ted"
+                          }
+           },
+    "52":  {
+               "class_type":  "ComfySwitchNode",
+               "inputs":  {
+                              "switch":  [
+                                             "50",
+                                             0
+                                         ],
+                              "on_false":  [
+                                               "19",
+                                               0
+                                           ],
+                              "on_true":  [
+                                              "14",
+                                              0
+                                          ]
+                          }
+           },
+    "15":  {
+               "class_type":  "ControlNetApplyAdvanced",
+               "inputs":  {
+                              "positive":  [
+                                               "6",
+                                               0
+                                           ],
+                              "negative":  [
+                                               "7",
+                                               0
+                                           ],
+                              "control_net":  [
+                                                  "52",
+                                                  0
+                                              ],
+                              "image":  [
+                                            "51",
+                                            0
+                                        ],
+                              "strength":  0.8,
+                              "start_percent":  0.0,
+                              "end_percent":  0.85,
+                              "vae":  [
+                                          "4",
+                                          2
+                                      ]
+                          }
+           },
+    "5":  {
+              "class_type":  "EmptyLatentImage",
+              "inputs":  {
+                             "width":  [
+                                           "17",
+                                           0
+                                       ],
+                             "height":  [
+                                            "17",
+                                            1
+                                        ],
+                             "batch_size":  1
+                         }
+          },
+    "3":  {
+              "class_type":  "KSampler",
+              "inputs":  {
+                             "model":  [
+                                           "43",
+                                           0
+                                       ],
+                             "positive":  [
+                                              "15",
+                                              0
+                                          ],
+                             "negative":  [
+                                              "15",
+                                              1
+                                          ],
+                             "latent_image":  [
+                                                  "5",
+                                                  0
+                                              ],
+                             "seed":  6001,
+                             "steps":  28,
+                             "cfg":  6.5,
+                             "sampler_name":  "euler_ancestral",
+                             "scheduler":  "normal",
+                             "denoise":  1
+                         }
+          },
+    "8":  {
+              "class_type":  "VAEDecode",
+              "inputs":  {
+                             "samples":  [
+                                             "3",
+                                             0
+                                         ],
+                             "vae":  [
+                                         "4",
+                                         2
+                                     ]
+                         }
+          },
+    "9":  {
+              "class_type":  "SaveImage",
+              "inputs":  {
+                             "images":  [
+                                            "8",
+                                            0
+                                        ],
+                             "filename_prefix":  "panelstudio/drafts/panel_draft"
+                         }
+          },
+    "63":  {
+               "class_type":  "IPAdapterLoadEmbeds",
+               "inputs":  {
+                              "embeds":  "test-mira_pos.ipadpt"
+                          }
+           },
+    "64":  {
+               "class_type":  "IPAdapterLoadEmbeds",
+               "inputs":  {
+                              "embeds":  "test-mira_neg.ipadpt"
+                          }
+           },
+    "43":  {
+               "class_type":  "IPAdapterEmbeds",
+               "inputs":  {
+                              "model":  [
+                                            "20",
+                                            0
+                                        ],
+                              "ipadapter":  [
+                                                "41",
+                                                0
+                                            ],
+                              "pos_embed":  [
+                                                "63",
+                                                0
+                                            ],
+                              "neg_embed":  [
+                                                "64",
+                                                0
+                                            ],
+                              "attn_mask":  [
+                                                "47",
+                                                0
+                                            ],
+                              "weight":  0.3,
+                              "weight_type":  "linear",
+                              "start_at":  0.5,
+                              "end_at":  0.85,
+                              "embeds_scaling":  "V only"
+                          }
+           }
+}

@@ -1,0 +1,80 @@
+{
+  "panel_id": "m06",
+  "inspected": "2026-12-08",
+  "inspector": "Claude (in session), full panel plus 4 crops, against references/objects/blue_book_cover_m04.png",
+  "scene": "Mira's point of view: she holds the open blue book in both hands on the park path and finds Hana's first margin note on the right page.",
+  "status": "APPROVED",
+  "approved_by": "director (user), 2026-12-08: \"Approve attempt 1\"",
+  "approved_file": "panels/approved/m06.png (also now panels/m06.png; the original is in panels/originals/m06.png)",
+  "open_items": "issue_002 (page heights) left as is unless the director asks for a re-render; small leftovers from attempt 1 accepted.",
+  "overall_score": 85,
+  "scores_note": "Scores are for the best candidate (attempt 1). The original scored 82 (visual_artifacts 7, text_cleanliness 3).",
+  "scores": {
+    "anatomy_hands": 18,
+    "object_geometry": 14,
+    "character_consistency": 19,
+    "perspective_composition": 11,
+    "visual_artifacts": 9,
+    "lighting_colour": 10,
+    "text_cleanliness": 4
+  },
+  "best_candidate": "panels/candidates/m06_attempt1.png",
+  "attempt_log": [
+    {
+      "attempt": 1,
+      "date": "2026-12-08",
+      "fixes": "issue_001",
+      "engine": "OpenAI GPT Image 2 (OpenAIGPTImage1), quality high, 1024x1536, seed 6001",
+      "mask": "quality-control/masks/m06_issue_001_hard.png (edit), m06_issue_001_soft.png (composite back into the original)",
+      "result": "panels/candidates/m06_attempt1.png (raw editor output: m06_attempt1_raw.png)",
+      "outside_mask_changed": "0 of 148,154 sampled pixels",
+      "verdict": "Improved. Left-page lines are now neat, evenly spaced and follow the page curve. Leftovers (low): a faint blurry line fragment where the mask stops at the thumb; one stray short dash at the bottom of the page; the new lines are more regular than the right page's (no paragraph breaks). No regressions found.",
+      "comparison": "quality-control/comparisons/m06_attempt1_before_after.png"
+    }
+  ],
+  "requires_correction": true,
+  "issues": [
+    {
+      "id": "issue_001",
+      "category": "text_cleanliness",
+      "severity": "medium",
+      "confidence": 0.85,
+      "object": "printed text on the left page",
+      "location": { "x": 0.12, "y": 0.15, "width": 0.40, "height": 0.50 },
+      "description": "The grey stand-in text lines on the left page are smeared and doubled: rows overlap and wobble, worst beside the thumb. The right page's lines are clean, so the two pages don't match.",
+      "correction_instruction": "Redraw the left page's stand-in text as neat, evenly spaced, non-legible grey printed lines that follow the page's curve, matching the right page. Keep the thumb, page shape, paper colour and leaf shadows."
+    },
+    {
+      "id": "issue_002",
+      "category": "object_geometry",
+      "severity": "medium",
+      "confidence": 0.6,
+      "object": "open book page heights",
+      "location": { "x": 0.14, "y": 0.07, "width": 0.42, "height": 0.14 },
+      "description": "The left page's top edge rises about 150 px above the right page's top edge, so the left half of the book looks much bigger than the right. It can read as the left page curling up toward the viewer, which is plausible for a held paperback, so this may be intended style.",
+      "correction_instruction": "Not recommended as a masked edit: evening out the page heights would reshape a large area and risk the hands and composition. Leave as is unless the director wants a re-render."
+    },
+    {
+      "id": "issue_003",
+      "category": "continuity",
+      "severity": "low",
+      "confidence": 0.5,
+      "object": "coffee ring on the right page",
+      "location": { "x": 0.85, "y": 0.18, "width": 0.11, "height": 0.1 },
+      "description": "A coffee ring sits at the top-right of the right page. Panel 17 also shows a ring, in a different place. Different pages of the same book can each have one, so this is a note, not a defect.",
+      "correction_instruction": "None."
+    }
+  ],
+  "checked_ok": [
+    "Blue cloth cover visible on both edges and at the bottom, matching the approved reference; pages cream",
+    "Hands: plausible grip, five-finger reading, thumbs on the page edges, no fused or extra digits",
+    "Binding: the page blocks meet in a believable V at the bottom of the spine; consistent page-edge thickness",
+    "No unrequested legible text, watermarks, signatures or speech bubbles",
+    "Lighting and leaf-shadow dapples consistent across book, hands and ground"
+  ],
+  "preserve": ["hands and thumbs", "book shape and blue cover", "camera angle", "background path and flowers", "lighting and leaf shadows", "colour palette", "right page including the coffee ring"],
+  "recommendation": "One targeted correction for issue_001 only (masked edit of the left page's text area). Leave issue_002 for the director to decide; it would need a re-render, not a fix.",
+  "correction_prompt": "Using the supplied manhwa panel as the primary reference, correct only the masked area: the left page of the open book. Detected defects: the grey stand-in text lines are smeared, doubled and wobbling. Required correction: neat, evenly spaced, non-legible grey printed lines that follow the curve of the page, matching the clean lines on the right page. Preserve exactly: the thumb, the page shape and edges, the paper colour, the leaf-shadow dapples. Maintain the original illustration style, lighting and colour palette. Do not add readable text, bubbles, watermarks or new objects. Integrate the corrected area seamlessly.",
+  "attempts": 1,
+  "max_attempts": 3
+}

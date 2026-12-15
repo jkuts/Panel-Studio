@@ -1,0 +1,15 @@
+﻿{
+    "panel":  "p02",
+    "stage":  "draft",
+    "workflow":  "panel_draft",
+    "sketch":  "ep01_p02_sketch.png",
+    "sketch_source":  "synthetic (make_sketch, see sketches/README.md)",
+    "character":  "mira",
+    "ipadapter_weight":  0.3,
+    "seed":  11002,
+    "model":  "prefect_pony_v6.fp16.safetensors",
+    "controlnet":  "xinsir union promax, lineart 0.65 / end 0.8",
+    "prompt":  "score_9, score_8_up, score_7_up, source_anime, 1girl, solo, black hair, short hair, bob cut, blunt bangs, amber eyes, fair skin, oversized dark green hoodie, black pants, brown shoes, walking along a park footpath, holding a paper lunch bag, full body, from side, wooden park bench, iron street lamp, trees, park, afternoon sunlight, dappled light, clean lineart, cel shading",
+    "negative":  "score_6, score_5, score_4, source_pony, source_furry, source_cartoon, 3d, realistic, lowres, bad anatomy, bad hands, extra fingers, blurry, jpeg artifacts, grainy, sketch, monochrome, text, speech bubble, watermark, signature, logo, blue hair, purple hair, brown hair, long hair, blush stickers, bare legs",
+    "created":  "2026-12-01T13:05:23"
+}

@@ -1,0 +1,204 @@
+﻿{
+    "4":  {
+              "class_type":  "CheckpointLoaderSimple",
+              "inputs":  {
+                             "ckpt_name":  "ManhwaStyleSDXLillusrious_NSFW+_v2.safetensors"
+                         }
+          },
+    "21":  {
+               "class_type":  "CLIPSetLastLayer",
+               "inputs":  {
+                              "clip":  [
+                                           "4",
+                                           1
+                                       ],
+                              "stop_at_clip_layer":  -2
+                          }
+           },
+    "50":  {
+               "class_type":  "PrimitiveStringMultiline",
+               "inputs":  {
+                              "value":  "describe the place"
+                          }
+           },
+    "52":  {
+               "class_type":  "StringConcatenate",
+               "inputs":  {
+                              "string_a":  "masterpiece, best quality, webtoon, background art, scenery, no humans",
+                              "string_b":  [
+                                               "50",
+                                               0
+                                           ],
+                              "delimiter":  ", "
+                          }
+           },
+    "6":  {
+              "class_type":  "CLIPTextEncode",
+              "inputs":  {
+                             "clip":  [
+                                          "21",
+                                          0
+                                      ],
+                             "text":  [
+                                          "52",
+                                          0
+                                      ]
+                         }
+          },
+    "7":  {
+              "class_type":  "CLIPTextEncode",
+              "inputs":  {
+                             "clip":  [
+                                          "21",
+                                          0
+                                      ],
+                             "text":  "worst quality, low quality, 3d, realistic, photo, lowres, blurry, jpeg artifacts, text, watermark, signature, logo, humans, 1girl, 1boy, people, character, monster, nsfw, nude"
+                         }
+          },
+    "5":  {
+              "class_type":  "EmptyLatentImage",
+              "inputs":  {
+                             "batch_size":  1,
+                             "width":  1344,
+                             "height":  768
+                         }
+          },
+    "3":  {
+              "class_type":  "KSampler",
+              "inputs":  {
+                             "denoise":  1,
+                             "seed":  8101,
+                             "negative":  [
+                                              "7",
+                                              0
+                                          ],
+                             "cfg":  6,
+                             "sampler_name":  "euler_ancestral",
+                             "latent_image":  [
+                                                  "5",
+                                                  0
+                                              ],
+                             "scheduler":  "normal",
+                             "model":  [
+                                           "4",
+                                           0
+                                       ],
+                             "steps":  28,
+                             "positive":  [
+                                              "6",
+                                              0
+                                          ]
+                         }
+          },
+    "8":  {
+              "class_type":  "VAEDecode",
+              "inputs":  {
+                             "samples":  [
+                                             "3",
+                                             0
+                                         ],
+                             "vae":  [
+                                         "4",
+                                         2
+                                     ]
+                         }
+          },
+    "30":  {
+               "class_type":  "ImageScaleBy",
+               "inputs":  {
+                              "scale_by":  1.25,
+                              "upscale_method":  "lanczos",
+                              "image":  [
+                                            "8",
+                                            0
+                                        ]
+                          }
+           },
+    "31":  {
+               "class_type":  "VAEEncodeTiled",
+               "inputs":  {
+                              "vae":  [
+                                          "4",
+                                          2
+                                      ],
+                              "pixels":  [
+                                             "30",
+                                             0
+                                         ],
+                              "temporal_size":  64,
+                              "temporal_overlap":  8,
+                              "overlap":  64,
+                              "tile_size":  1024
+                          }
+           },
+    "32":  {
+               "class_type":  "KSampler",
+               "inputs":  {
+                              "denoise":  0.35,
+                              "seed":  8101,
+                              "negative":  [
+                                               "7",
+                                               0
+                                           ],
+                              "cfg":  6,
+                              "sampler_name":  "dpmpp_2m",
+                              "latent_image":  [
+                                                   "31",
+                                                   0
+                                               ],
+                              "scheduler":  "karras",
+                              "model":  [
+                                            "4",
+                                            0
+                                        ],
+                              "steps":  16,
+                              "positive":  [
+                                               "6",
+                                               0
+                                           ]
+                          }
+           },
+    "33":  {
+               "class_type":  "VAEDecodeTiled",
+               "inputs":  {
+                              "samples":  [
+                                              "32",
+                                              0
+                                          ],
+                              "vae":  [
+                                          "4",
+                                          2
+                                      ],
+                              "temporal_size":  64,
+                              "temporal_overlap":  8,
+                              "overlap":  64,
+                              "tile_size":  1024
+                          }
+           },
+    "9":  {
+              "class_type":  "SaveImage",
+              "inputs":  {
+                             "images":  [
+                                            "8",
+                                            0
+                                        ],
+                             "filename_prefix":  "dungeon/locations/location"
+                         }
+          },
+    "34":  {
+               "class_type":  "ColorTransfer",
+               "inputs":  {
+                              "image_target":  [
+                                                   "33",
+                                                   0
+                                               ],
+                              "image_ref":  [
+                                                "8",
+                                                0
+                                            ],
+                              "method":  "reinhard_lab",
+                              "source_stats":  "per_frame",
+                              "strength":  1
+                          }
+           }
+}

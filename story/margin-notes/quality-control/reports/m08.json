@@ -1,0 +1,67 @@
+{
+  "panel_id": "m08",
+  "inspected": "2026-12-08",
+  "inspector": "Claude (in session), full panel plus lower-left crop; issue raised by the director",
+  "scene": "Mira's point of view: the open book, the arrow in the margin pointing at the text, before Hana's note 'Told you. THIS is where it gets good.'",
+  "status": "APPROVED",
+  "approved_by": "director (user), 2026-12-08: \"Approve both\"",
+  "approved_file": "panels/approved/m08.png (also now panels/m08.png; the original is in panels/originals/m08.png)",
+  "overall_score": 90,
+  "scores_note": "Scores are for the best candidate (attempt 2). The original scored 84 (anatomy_hands 16, object_geometry 14).",
+  "scores": {
+    "anatomy_hands": 18,
+    "object_geometry": 18,
+    "character_consistency": 19,
+    "perspective_composition": 12,
+    "visual_artifacts": 9,
+    "lighting_colour": 10,
+    "text_cleanliness": 4
+  },
+  "best_candidate": "panels/candidates/m08_attempt2.png",
+  "attempt_log": [
+    {
+      "attempt": 1,
+      "date": "2026-12-08",
+      "fixes": "issue_001",
+      "engine": "OpenAI GPT Image 2 (OpenAIGPTImage1), quality high, 1024x1024, seed 8001; prompt: continue the blue cover down behind the left hand to the panel edge, matching texture and light; keep the hand",
+      "mask": "quality-control/masks/m08_issue_001_hard.png / _soft.png (polygon left of the palm, feather 8)",
+      "result": "panels/candidates/m08_attempt1.png (raw editor output: m08_attempt1_raw.png)",
+      "verdict": "Rejected. The editor redrew the hand slimmer, and the feathered mask edge overlapped the original palm, so the hand's left edge shows a blurry blue cut."
+    },
+    {
+      "attempt": 2,
+      "date": "2026-12-08",
+      "fixes": "issue_001",
+      "engine": "No new render: the attempt 1 raw output re-composited locally (comfy/scripts/Merge-MaskedImage.ps1)",
+      "mask": "quality-control/masks/m08_issue001_v2_soft.png: lower-left region minus every pixel within 4 px of the original skin, blur 2, so the original hand and its outline are kept",
+      "result": "panels/candidates/m08_attempt2.png",
+      "outside_mask_changed": "0 of 1,023,751 pixels (every pixel checked)",
+      "verdict": "Improved. The cover reads as one board running behind the palm to the panel edge; the hand is the original, outline intact. Leftover (low): the old cover edge line now sits along the top of the palm, where it reads as the hand's outline.",
+      "comparison": "quality-control/comparisons/m08_attempt2_before_after.png"
+    }
+  ],
+  "requires_correction": true,
+  "issues": [
+    {
+      "id": "issue_001",
+      "category": "object_interaction",
+      "severity": "medium",
+      "confidence": 0.85,
+      "object": "blue cover behind the left hand",
+      "location": { "x": 0.0, "y": 0.78, "width": 0.17, "height": 0.22 },
+      "description": "The blue cover stops in a diagonal line just above her left palm and grey fabric shows below it, while a strip of cover continues on the other side of the palm. The book looks cut where the hand crosses it.",
+      "correction_instruction": "Continue the blue cover down to the bottom of the panel behind the hand, matching its texture and light, so it reads as one board."
+    }
+  ],
+  "checked_ok": [
+    "Blue cover and cream pages match the reference",
+    "Thumb rests naturally on the page edge; right hand plausible",
+    "Stand-in text lines are clean and follow the page; the arrow is clear",
+    "No stray text, watermarks or bubbles"
+  ],
+  "preserve": ["both hands", "page block and pages", "arrow and text lines", "bench, lap and grass", "lighting"],
+  "recommendation": "Masked extension of the cover in the gap left of the palm.",
+  "correction_prompt": "See attempt_log.",
+  "attempts": 2,
+  "max_attempts": 3
+}

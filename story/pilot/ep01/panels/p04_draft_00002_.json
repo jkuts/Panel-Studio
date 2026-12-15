@@ -1,0 +1,15 @@
+﻿{
+    "panel":  "p04",
+    "stage":  "draft",
+    "workflow":  "panel_draft",
+    "sketch":  "ep01_p04_sketch.png",
+    "sketch_source":  "synthetic (make_sketch, see sketches/README.md)",
+    "character":  null,
+    "ipadapter_weight":  0,
+    "seed":  11014,
+    "model":  "prefect_pony_v6.fp16.safetensors",
+    "controlnet":  "xinsir union promax, lineart 0.65 / end 0.8",
+    "prompt":  "score_9, score_8_up, score_7_up, source_anime, close-up, hand focus, hands holding an open paperback book, white pages, cream paper, printed text lines, long sleeves, oversized dark green hoodie sleeves covering the wrists, outdoors, grass, afternoon sunlight, dappled light, clean lineart, cel shading",
+    "negative":  "score_6, score_5, score_4, source_pony, source_furry, source_cartoon, 3d, realistic, lowres, bad anatomy, bad hands, extra fingers, blurry, jpeg artifacts, grainy, sketch, monochrome, text, speech bubble, watermark, signature, logo, face, bare arms, short sleeves, green pages, colored pages, blue hair, purple hair, brown hair, long hair, blush stickers, bare legs",
+    "created":  "2026-12-01T13:09:29"
+}

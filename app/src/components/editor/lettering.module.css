@@ -1,0 +1,183 @@
+/*
+ * Text layer, ported from the published preview (docs/lettering.md). Lettering colours are
+ * fixed print colours (white fill, near-black ink), not UI tokens: they belong to the episode, not the app.
+ * Sizes are "px at an 800-px-wide strip" × --u, set on the panel (a size container).
+ */
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Don't inherit the app's UI line height: lettering sets its own, like the preview. */
+  line-height: normal;
+  letter-spacing: normal;
+}
+.item {
+  position: absolute;
+  touch-action: none;
+}
+.editable .item {
+  pointer-events: auto;
+}
+.grab {
+  cursor: grab;
+}
+.grab:active {
+  cursor: grabbing;
+}
+/* Selection must read on any art, light or dark: a white ring inside a dark one. */
+.selected {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px #111;
+  border-radius: 4px;
+}
+.editable .item:not(.selected):hover {
+  outline: 2px dashed #111;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---- bubbles ---- */
+.bub {
+  width: max-content;
+}
+.bub svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.o {
+  fill: #fff;
+  stroke: #111;
+  stroke-width: calc(var(--u) * 2);
+  stroke-linejoin: round;
+}
+.whisper .o {
+  stroke-dasharray: calc(var(--u) * 7) calc(var(--u) * 5);
+}
+.shout .o {
+  stroke-width: calc(var(--u) * 3);
+}
+.f {
+  fill: #fff;
+}
+.bt {
+  position: relative;
+  text-align: center;
+  color: #111;
+  font-family: var(--font-letter), "Comic Sans MS", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  line-height: 1.15;
+  font-size: calc(var(--u) * 24);
+  text-wrap: balance;
+}
+.oval .bt {
+  padding: calc(var(--u) * 16) calc(var(--u) * 24);
+  max-width: calc(var(--u) * 260);
+  box-sizing: border-box;
+}
+.round .bt {
+  padding: calc(var(--u) * 12) calc(var(--u) * 14);
+}
+.compact .bt {
+  padding: calc(var(--u) * 10) calc(var(--u) * 18);
+}
+.think .bt {
+  font-size: calc(var(--u) * 22);
+}
+.whisper .bt {
+  font-size: calc(var(--u) * 19);
+}
+.shout .bt {
+  font-size: calc(var(--u) * 34);
+  padding: calc(var(--u) * 30) calc(var(--u) * 40);
+}
+/* ---- captions, effects, signs ---- */
+.caption {
+  background: #fff;
+  color: #111;
+  border: calc(var(--u) * 3) solid #000;
+  padding: calc(var(--u) * 12) calc(var(--u) * 18);
+  font-family: var(--font-letter), "Comic Sans MS", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: calc(var(--u) * 24);
+  line-height: 1.2;
+}
+.sfx {
+  font-family: var(--font-sfx), Impact, sans-serif;
+  color: #fff;
+  -webkit-text-stroke: calc(var(--u) * 3) #111;
+  paint-order: stroke fill;
+  font-size: calc(var(--u) * 48);
+  letter-spacing: 0.03em;
+  rotate: -8deg;
+}
+.sign {
+  color: #4a3520;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-align: center;
+  font-family: Georgia, serif;
+  line-height: 1.15;
+}
+/* Mira's note card: a printed-looking card, as in the preview (not her handwriting font). */
+.noteM {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 12px;
+  color: #2f3a55;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+}
+.card {
+  background: #fffdf6;
+  border: 1px solid #d9d0bf;
+  padding: 6px 9px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* ---- handwriting on a page ---- */
+.ink {
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  transform-origin: 0 0;
+  mix-blend-mode: multiply;
+  line-height: 1.12;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+.hand_h {
+  font-family: var(--font-hand-h), "Segoe Print", cursive;
+  font-weight: 500;
+  color: #4b4b52;
+  opacity: 0.88;
+}
+.hand_m {
+  font-family: var(--font-hand-m), "Segoe UI", sans-serif;
+  font-weight: 300;
+  color: #1f2d57;
+  opacity: 0.9;
+}
+.hand_sign {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  color: #4a3520;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+.hand_title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  color: #eadfc4;
+  mix-blend-mode: normal;
+  opacity: 0.9;
+  text-shadow: 0 0 1px rgba(40, 50, 70, 0.5);
+}

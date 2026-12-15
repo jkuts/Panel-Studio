@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margin Notes · Ep. 1 · prototype preview</title>
+<meta name="claude:search" content="A vertical-scroll webtoon pilot episode about two strangers trading notes in the margins of a secondhand book, shown as an AI-made prototype. Readers scroll the 27 panels on a phone, then answer whether they would read episode 2. A reader test for a comic pitch.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Kalam:wght@300&display=swap">
+<style>
+  :root { --ink: #23211f; --paper: #fffdf8; --muted: #8b857c; --green: #3e6b3a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #efe9de; color: var(--ink); font-family: "Segoe UI", system-ui, sans-serif; }
+  header { max-width: 480px; margin: 0 auto; padding: 28px 20px 12px; }
+  header h1 { font-size: 20px; margin: 0 0 4px; letter-spacing: .02em; }
+  header p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .badge { display: inline-block; margin-top: 10px; padding: 3px 8px; border: 1px solid #cfc6b6; border-radius: 99px; font-size: 11px; color: #6d675d; background: #fffaf0; }
+  .controls { margin-top: 10px; font-size: 12px; color: #6d675d; }
+  .strip { max-width: 480px; margin: 0 auto; background: var(--paper); padding-bottom: 8px; container-type: inline-size; --u: calc(100cqw / 800); }
+  .panel { position: relative; margin: 0; }
+  .panel + .panel { margin-top: 40px; }
+  .panel.gap { margin-top: 140px; }
+  .panel img { display: block; width: 100%; height: auto; }
+  .panel .num { position: absolute; top: 6px; right: 6px; font-size: 10px; color: #fff; background: rgba(0,0,0,.35); padding: 1px 6px; border-radius: 4px; }
+  /* text layer: never part of the art */
+  .text-layer { position: absolute; inset: 0; pointer-events: none; }
+  body.hide-text .text-layer { display: none; }
+  /* Lettering standard: docs/lettering.md. All sizes are "px at an 800 px-wide strip" x --u (strip width / 800, pure CSS container units, live on resize). */
+  @font-face { font-family: "Comic Neue"; src: url(fonts/ComicNeue-Regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Comic Neue"; src: url(fonts/ComicNeue-Bold.ttf) format("truetype"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Comic Neue"; src: url(fonts/ComicNeue-BoldItalic.ttf) format("truetype"); font-weight: 700; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Bangers"; src: url(fonts/Bangers-Regular.ttf) format("truetype"); font-display: swap; }
+  :root { --letter: "Comic Neue", "Comic Sans MS", sans-serif; }
+  /* Bubbles fit their text (docs/lettering.md, from the compact manhwa bubble guide): the text sets the size,
+     padding is added, then the outline and a short tail are drawn in real pixels around it. */
+  .bub { position: absolute; width: max-content; }
+  .bub svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+  .bub svg .o { fill: #fff; stroke: #111; stroke-width: calc(var(--u) * 2); stroke-linejoin: round; }
+  .bub.whisper svg .o { stroke-dasharray: calc(var(--u) * 7) calc(var(--u) * 5); }
+  .bub.shout svg .o { stroke-width: calc(var(--u) * 3); }
+  .bub svg .f { fill: #fff; }
+  .bub .bt { position: relative; text-align: center; color: #111; font-family: var(--letter); font-weight: 700; text-transform: uppercase; letter-spacing: 0; line-height: 1.15; font-size: calc(var(--u) * 24); text-wrap: balance; }
+  .bub.oval .bt { padding: calc(var(--u) * 16) calc(var(--u) * 24); max-width: calc(var(--u) * 260); box-sizing: border-box; }  /* extra room so the curve never clips text; short lines wrap to two so the oval isn't a flat pill */
+  .bub.round .bt { padding: calc(var(--u) * 12) calc(var(--u) * 14); }    /* longer dialogue: rounded rectangle, guide padding */
+  .bub.compact .bt { padding: calc(var(--u) * 10) calc(var(--u) * 18); }  /* one-word replies */
+  .bub.think .bt { font-size: calc(var(--u) * 22); }
+  .bub.whisper .bt { font-size: calc(var(--u) * 19); }
+  .bub.shout .bt { font-size: calc(var(--u) * 34); padding: calc(var(--u) * 30) calc(var(--u) * 40); }
+  .bub .bt em { font-style: italic; }
+  .caption { position: absolute; background: #fff; color: #111; border: calc(var(--u) * 3) solid #000; padding: calc(var(--u) * 12) calc(var(--u) * 18); font-family: var(--letter); font-weight: 700; text-transform: uppercase; font-size: calc(var(--u) * 24); line-height: 1.2; }
+  .sign { position: absolute; color: #4a3520; font-weight: 700; letter-spacing: .05em; text-align: center; font-family: Georgia, serif; line-height: 1.15; }
+  .sfx { position: absolute; font-family: "Bangers", Impact, sans-serif; color: #fff; -webkit-text-stroke: calc(var(--u) * 3) #111; paint-order: stroke fill; font-size: calc(var(--u) * 48); letter-spacing: .03em; transform: rotate(-8deg); }
+  .note-h { position: absolute; font-family: "Segoe Print", "Comic Sans MS", cursive; color: #5b5b5e; font-size: 15px; line-height: 1.3; transform: rotate(-3deg); }
+  .note-m { position: absolute; font-family: "Segoe UI", sans-serif; color: #2f3a55; font-size: 12px; letter-spacing: .02em; line-height: 1.35; }
+  /* Handwriting written ON a page: fitted into a four-corner area of the page with a perspective transform,
+     sized to fill it, and multiplied into the paper so the art's light and shadow show through. */
+  .ink { position: absolute; left: 0; top: 0; transform-origin: 0 0; mix-blend-mode: multiply; line-height: 1.12; overflow-wrap: normal; text-wrap: balance; }  /* never break inside a word: the fit check must see a too-wide word */
+  .ink.h { font-family: "Caveat", "Segoe Print", "Comic Sans MS", cursive; font-weight: 500; color: #4b4b52; opacity: .88; }  /* Hana: loose pencil */
+  .ink.sign { font-family: Georgia, "Times New Roman", serif; font-weight: 700; color: #4a3520; letter-spacing: .06em; line-height: 1; }  /* painted shop signs */
+  .ink.title { font-family: Georgia, "Times New Roman", serif; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; line-height: 1.15; color: #eadfc4; mix-blend-mode: normal; opacity: .9; text-shadow: 0 0 1px rgba(40, 50, 70, .5); }  /* foil-stamped book title on a dark cover */
+  .ink.m { font-family: "Kalam", "Segoe UI", sans-serif; font-weight: 300; color: #1f2d57; opacity: .9; }                    /* Mira: small neat ink */
+  .card { background: #fffdf6; border: 1px solid #d9d0bf; padding: 6px 9px; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+  .end { text-align: center; padding: 48px 20px 8px; font-size: 13px; color: var(--muted); letter-spacing: .08em; }
+  footer { max-width: 480px; margin: 0 auto; padding: 24px 20px 48px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+  /* Reader test (M7): a notice under the header and one question after the last panel. */
+  .test-note { margin-top: 12px; padding: 8px 10px; border-radius: 8px; background: #f7f1e5; border: 1px solid #e3d9c6; font-size: 12px; line-height: 1.5; color: #6d675d; }
+  .test-note button { padding: 0; border: 0; background: none; color: #4a4339; font: inherit; text-decoration: underline; cursor: pointer; }
+  .ask { max-width: 480px; margin: 0 auto; padding: 28px 20px 8px; background: var(--paper); }
+  .ask h2 { margin: 0 0 12px; font-size: 18px; text-align: center; }
+  .ask .choices { display: flex; gap: 8px; justify-content: center; }
+  .ask .choices button { min-width: 84px; min-height: 40px; padding: 0 14px; border: 1px solid #cfc6b6; border-radius: 99px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+  .ask .choices button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .ask .choices button:focus-visible, .ask .send:focus-visible, .ask textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .ask label { display: block; margin: 16px 0 6px; font-size: 13px; color: #6d675d; }
+  .ask textarea { width: 100%; min-height: 72px; padding: 8px 10px; border: 1px solid #cfc6b6; border-radius: 8px; font: inherit; font-size: 14px; resize: vertical; }
+  .ask .row { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+  .ask .send { min-height: 40px; padding: 0 18px; border: 0; border-radius: 99px; background: var(--ink); color: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+  .ask .send:disabled { opacity: .4; cursor: default; }
+  .ask .status { font-size: 12px; color: #6d675d; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Margin Notes · Episode 1</h1>
+  <p>Prototype preview, made to test whether the story reads as a webtoon. Art is AI-rendered from the approved script, character sheets and location references; the published webtoon is drawn by artists.</p>
+  <span class="badge">AI prototype · not final art</span>
+  <div class="controls"><label><input type="checkbox" id="t" checked> Show text layer</label></div>
+  <p class="test-note" id="test-note">Reader test: this page notes how far you scroll and, at the end, your answer to one question. It is filed under an anonymous account number so you count once; only the episode's owner sees results, and no name is attached. The owner can still see who opened the page and when. <button type="button" id="optout">Don't include my reading</button></p>
+</header>
+<main class="strip" id="strip"></main>
+<footer>
+  Every note, sign and line of dialogue lives on its own text layer above the art: Hana's loose pencil and Mira's small neat hand are lettering, not drawing, so the episode can be edited or translated without touching a panel. Untick the box to see the clean art.
+</footer>
+<script>
+// Each panel: image + text items positioned in % of the panel.
+const P = (n, items = [], opts = {}) => ({ n, img: `web/m${String(n).padStart(2, '0')}.jpg`, items, ...opts });
+const panels = [
+  P(1, [{ k: 'caption', t: 'Juniper Park. 12:30.', x: 4, y: 3 }]),
+  P(2),
+  P(3, [{ k: 'think', t: 'Read it. Read it. Read it…', x: 3, y: 3, sx: 45, sy: 35 }, { k: 'sign', t: 'TAKE ONE · LEAVE ONE', x: 69, y: 80, w: 28, s: 9 }]),
+  P(4, [{ k: 'ink', hand: 'title', t: 'The Lighthouse Keeper’s Almanac', center: true, q: [[400, 381], [633, 438], [618, 508], [381, 450]] }]),
+  P(5),
+  // ink: handwriting on a page. q = the page area's corners [TL, TR, BR, BL] in pixels of the 900-wide panel image.
+  P(6, [{ k: 'ink', hand: 'h', t: 'Skip chapter 3. Trust me.', q: [[425, 905], [770, 912], [772, 985], [405, 975]] }]),
+  P(7, [{ k: 'think', t: '…Who writes in a book?', r: 97, y: 3, sx: 56, sy: 35 }]),
+  P(8, [{ k: 'ink', hand: 'h', t: 'Told you. THIS is where it gets good.', q: [[300, 345], [720, 290], [732, 400], [310, 465]] }]),
+  P(9),
+  P(10, [{ k: 'ink', hand: 'h', t: 'the lighthouse cat. very important.', q: [[385, 605], [720, 612], [714, 700], [378, 690]] }]),
+  P(11, [{ k: 'ink', hand: 'h', t: 'To whoever reads this next: do you read the last page first? I always do. Write back. Leave it in the crate.', q: [[300, 185], [640, 128], [748, 640], [385, 720]] }]),
+  P(12, [{ k: 'think', t: 'You don’t write in other people’s books.', x: 2, y: 40, sx: 35, sy: 35 }]),
+  P(13, [{ k: 'ink', hand: 'm', t: 'Never. That’s cheating.', q: [[335, 590], [560, 474], [610, 572], [385, 690]] }, { k: 'sfx', t: 'skritch', x: 72, y: 26 }]),
+  P(14),
+  P(15, [{ k: 'caption', t: 'The next day.', x: 4, y: 4 }], { gap: true }),
+  P(16),
+  P(17, [{ k: 'ink', hand: 'm', t: 'Never. That’s cheating.', q: [[278, 580], [610, 522], [616, 568], [284, 626]] }, { k: 'ink', hand: 'h', t: 'Cheating?? How else do you know it’s worth it?', q: [[292, 642], [760, 560], [770, 646], [300, 740]] }]),
+  P(18, [{ k: 'think', t: '…She has a point.', x: 3, y: 4, sx: 41, sy: 25 }]),
+  P(19, [{ k: 'note-m card', t: 'You find out by reading it. That’s the whole point.', x: 8, y: 78, w: 62, s: 13 }]),
+  P(20),
+  P(21, [{ k: 'ink', hand: 'h', t: 'Look up.', center: true, q: [[250, 420], [640, 470], [630, 590], [240, 540]] }], { gap: true }),
+  P(22),
+  P(23, [], { gap: true }),
+  P(24),
+  P(25, [{ k: 'ink', hand: 'sign', t: 'OPEN', center: true, q: [[644, 186], [708, 185], [708, 226], [644, 227]] }]),
+  P(26, [{ k: 'say', t: 'I ordered you tea. You looked like a tea person.', r: 92, y: 3, pad: [7, 9], sx: 80, sy: 38 }]),
+  P(27, [{ k: 'say', t: '…You really do read the last page first.', x: 26, y: 2, sx: 28, sy: 28 }, { k: 'say', t: 'Always.', x: 76, y: 44, sx: 70, sy: 36 }]),
+];
+// Bubbles. Item fields: t text; x,y top-left in % of the panel (or r = right edge in %);
+// w = max width in % (default 40); sx,sy = the speaker's mouth/head in % of the panel (tail aims there);
+// shape = 'oval' | 'round' | 'compact' (default: one word → compact, long lines → round, else oval); s = text size override.
+const f1 = v => v.toFixed(1);
+function bubbleShape(it) {
+  if (it.shape) return it.shape;
+  if (!/\s/.test(it.t.trim())) return 'compact';
+  return it.t.length > 34 ? 'round' : 'oval';
+}
+function drawBubble(wrap) {
+  const it = wrap._it, svg = wrap.querySelector('svg'), panel = wrap.parentElement;
+  const W = wrap.offsetWidth, H = wrap.offsetHeight, PW = panel.clientWidth, PH = panel.clientHeight;
+  if (!W || !PW || !PH) return;
+  const u = PW / 800, cx = W / 2, cy = H / 2, shape = wrap._shape;
+  svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  // Outline.
+  let body;
+  if (it.k === 'shout') {
+    const n = 16;
+    body = 'M' + Array.from({ length: n * 2 }, (_, i) => { const a = i * Math.PI / n, k = i % 2 ? 0.8 : 1; return `${f1(cx + cx * k * Math.cos(a))},${f1(cy + cy * k * Math.sin(a))}`; }).join(' L') + ' Z';
+  } else if (shape === 'round') {
+    const r = Math.min(H / 2, 22 * u);
+    body = `M${f1(r)},0 H${f1(W - r)} A${f1(r)},${f1(r)} 0 0 1 ${f1(W)},${f1(r)} V${f1(H - r)} A${f1(r)},${f1(r)} 0 0 1 ${f1(W - r)},${f1(H)} H${f1(r)} A${f1(r)},${f1(r)} 0 0 1 0,${f1(H - r)} V${f1(r)} A${f1(r)},${f1(r)} 0 0 1 ${f1(r)},0 Z`;
+  } else {
+    body = `M0,${f1(cy)} A${f1(cx)},${f1(cy)} 0 1 1 ${f1(W)},${f1(cy)} A${f1(cx)},${f1(cy)} 0 1 1 0,${f1(cy)} Z`;
+  }
+  // Short tail toward the speaker: starts at the outline, at most ~30 units long, stops short of the speaker.
+  let tail = '', fill = '';
+  if (it.sx != null) {
+    const bx = wrap.offsetLeft, by = wrap.offsetTop;
+    const Sx = it.sx / 100 * PW - bx, Sy = it.sy / 100 * PH - by;
+    let dx = Sx - cx, dy = Sy - cy; const dist = Math.hypot(dx, dy) || 1; dx /= dist; dy /= dist;
+    const t = shape === 'round' ? Math.min(cx / Math.abs(dx || 1e-6), cy / Math.abs(dy || 1e-6)) : 1 / Math.hypot(dx / cx, dy / cy);
+    const Ex = cx + dx * t, Ey = cy + dy * t, room = Math.hypot(Sx - Ex, Sy - Ey);
+    const len = Math.max(10 * u, Math.min(it.tl ?? 30 * u, room - 8 * u));
+    const Tx = Ex + dx * len, Ty = Ey + dy * len, px = -dy, py = dx;
+    const P = (back, side) => `${f1(Ex - dx * back + px * side)},${f1(Ey - dy * back + py * side)}`;
+    tail = `<path class="o" d="M${P(5 * u, 9 * u)} L${f1(Tx)},${f1(Ty)} L${P(5 * u, -9 * u)} Z"/>`;
+    fill = `<path class="f" d="M${P(7 * u, 7 * u)} L${f1(Tx - dx * 2.5 * u)},${f1(Ty - dy * 2.5 * u)} L${P(7 * u, -7 * u)} Z"/>`;
+  }
+  svg.innerHTML = `${tail}<path class="o" d="${body}"/>${fill}`;
+}
+const bubbleRO = new ResizeObserver(entries => { for (const e of entries) drawBubble(e.target); });
+function bubble(it) {
+  const wrap = document.createElement('div'); wrap._it = it; wrap._shape = bubbleShape(it);
+  wrap.className = `bub ${it.k} ${wrap._shape}`;
+  if (it.r != null) wrap.style.right = (100 - it.r) + '%'; else wrap.style.left = it.x + '%';
+  wrap.style.top = it.y + '%'; wrap.style.maxWidth = (it.w || 40) + '%';
+  wrap.innerHTML = `<svg aria-hidden="true"></svg><div class="bt"></div>`;
+  const bt = wrap.querySelector('.bt'); if (it.em) { const e = document.createElement('em'); e.textContent = it.t; bt.appendChild(e); } else bt.textContent = it.t;
+  if (it.s) bt.style.fontSize = `calc(var(--u) * ${it.s})`;
+  if (it.pad) bt.style.padding = `calc(var(--u) * ${it.pad[0]}) calc(var(--u) * ${it.pad[1]})`;  // pad: [y, x] in strip units
+  bubbleRO.observe(wrap);
+  return wrap;
+}
+// Redraw tails when the panel's image loads or the strip resizes (tails depend on panel height too).
+// Handwriting on a page: lay the text out in a flat box, grow the font until it fills the box,
+// then map the box onto the page's four corners (square → quad homography, as a CSS matrix3d).
+function ink(it) {
+  const el = document.createElement('div'); el._it = it;
+  el.className = `ink ${it.hand}`; el.textContent = it.t;
+  if (it.center) el.style.textAlign = 'center';
+  return el;
+}
+function fitInk(el) {
+  const it = el._it, panel = el.parentElement, img = panel.parentElement.querySelector('img');
+  const PW = panel.clientWidth, PH = panel.clientHeight, iw = img.naturalWidth, ih = img.naturalHeight;
+  if (!PW || !PH || !iw) return;
+  const p = it.q.map(([x, y]) => [x / iw * PW, y / ih * PH]);
+  const len = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const w = (len(p[0], p[1]) + len(p[3], p[2])) / 2, h = (len(p[0], p[3]) + len(p[1], p[2])) / 2;
+  el.style.transform = 'none'; el.style.width = w + 'px'; el.style.height = 'auto'; el.style.paddingTop = '0';
+  let lo = 4, hi = h;  // largest font size whose wrapped text fits the box
+  for (let i = 0; i < 14; i++) {
+    const mid = (lo + hi) / 2; el.style.fontSize = mid + 'px';
+    if (el.scrollHeight <= h && el.scrollWidth <= w + 1) lo = mid; else hi = mid;
+  }
+  el.style.fontSize = lo + 'px'; el.style.height = h + 'px';
+  // Centre the text block vertically in the box.
+  el.style.paddingTop = Math.max(0, (h - el.scrollHeight) / 2) + 'px'; el.style.boxSizing = 'border-box';
+  const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = p;
+  const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+  const den = dx1 * dy2 - dx2 * dy1;
+  const g = (dx3 * dy2 - dx2 * dy3) / den, hh = (dx1 * dy3 - dx3 * dy1) / den;
+  const a = x1 - x0 + g * x1, b = x3 - x0 + hh * x3, d = y1 - y0 + g * y1, e = y3 - y0 + hh * y3;
+  el.style.transform = `matrix3d(${a / w},${d / w},0,${g / w},${b / h},${e / h},0,${hh / h},0,0,1,0,${x0},${y0},0,1)`;
+}
+const panelRO = new ResizeObserver(entries => { for (const e of entries) { e.target.querySelectorAll('.bub').forEach(drawBubble); e.target.querySelectorAll('.ink').forEach(fitInk); } });
+document.fonts.ready.then(() => document.querySelectorAll('.ink').forEach(fitInk));
+// Fallback for browsers without container units: keep --u in step with the strip's width.
+if (!CSS.supports('width', '1cqw')) { const s = document.getElementById('strip'); new ResizeObserver(() => s.style.setProperty('--u', (s.clientWidth / 800) + 'px')).observe(s); }
+const strip = document.getElementById('strip');
+for (const p of panels) {
+  const fig = document.createElement('figure'); fig.className = 'panel' + (p.gap ? ' gap' : '');
+  fig.innerHTML = `<img alt="Panel ${p.n}"><span class="num">${p.n}</span><div class="text-layer"></div>`;
+  // The artifact frame only shows images from blob:/data: URLs, so fetch the page's own JPG and show it as a blob.
+  const img = fig.querySelector('img');
+  // Published build (build.ps1) embeds every panel as a data: URL in window.PANEL_IMGS; the artifact frame allows those.
+  const embedded = (window.PANEL_IMGS || {})[p.n];
+  if (embedded) img.src = embedded;
+  else fetch(p.img).then(r => { if (!r.ok) throw 0; return r.blob(); })
+    .then(b => { img.src = URL.createObjectURL(b); })
+    .catch(() => { img.src = p.img; });
+  const layer = fig.querySelector('.text-layer');
+  for (const it of p.items) {
+    if (['say', 'think', 'whisper', 'shout'].includes(it.k)) { layer.appendChild(bubble(it)); continue; }
+    if (it.k === 'ink') { layer.appendChild(ink(it)); continue; }
+    const el = document.createElement('div'); el.className = it.k; el.textContent = it.t;
+    el.style.left = it.x + '%'; el.style.top = it.y + '%';
+    if (it.w) el.style.width = it.w + '%';
+    if (it.s) el.style.fontSize = `clamp(6px, ${it.s / 4.8}vw, ${it.s}px)`;
+    layer.appendChild(el);
+  }
+  strip.appendChild(fig);
+  if (fig.querySelector('.bub, .ink')) { panelRO.observe(fig); img.addEventListener('load', () => fig.querySelectorAll('.ink').forEach(fitInk)); }
+}
+const end = document.createElement('div'); end.className = 'end'; end.textContent = 'Margin Notes · Episode 1 · end'; strip.appendChild(end);
+document.getElementById('t').addEventListener('change', e => document.body.classList.toggle('hide-text', !e.target.checked));
+
+// ---------- Reader test (M7) ----------
+// One record per reader in the artifact's database, at responses/<opaque account id>: furthest panel,
+// seconds on each panel, reached the end, the episode-2 answer. Each reader writes only their own record;
+// only the owner and editors can read results (declared rules). No name or profile is stored.
+const TEST = { episode: 'margin-notes-ep01', build: '2026-12-09' };
+const ask = document.createElement('section'); ask.className = 'ask'; ask.setAttribute('aria-labelledby', 'ask-h');
+ask.innerHTML = `<h2 id="ask-h">Would you read episode 2?</h2>
+  <div class="choices" role="group" aria-labelledby="ask-h">
+    <button type="button" data-a="yes" aria-pressed="false">Yes</button>
+    <button type="button" data-a="maybe" aria-pressed="false">Maybe</button>
+    <button type="button" data-a="no" aria-pressed="false">No</button>
+  </div>
+  <label for="ask-c">Anything that confused you or pulled you in? (optional)</label>
+  <textarea id="ask-c" maxlength="500"></textarea>
+  <div class="row"><button type="button" class="send" disabled>Send</button><span class="status" role="status"></span></div>`;
+strip.after(ask);
+const status = ask.querySelector('.status'), send = ask.querySelector('.send'), comment = ask.querySelector('#ask-c');
+// localStorage can be blocked inside the artifact frame: never let that stop the page.
+const keep = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+let optedOut = keep.get('mn-optout') === '1';
+const rec = { ...TEST, startedAt: new Date().toISOString(), device: innerWidth < 700 ? 'phone' : 'desktop', viewportW: innerWidth, furthest: 0, dwell: {}, reachedEnd: false, answer: null, comment: '' };
+let dirty = false, writing = Promise.resolve(), dbRef = null, offline = false;
+
+// The database is only there when the page runs on claude.ai for a signed-in viewer.
+const use = name => (window.claude && window.claude.use ? window.claude.use(name) : Promise.resolve(null));
+const dbReady = Promise.all([use('db'), use('user')]).then(async ([db, user]) => {
+  const rid = db && user ? await user.id() : null;
+  if (!rid) { offline = true; return null; }
+  dbRef = db.collection('responses').doc(rid);
+  return dbRef.get().then(snap => {  // resume a returning reader's record instead of starting over
+    if (snap.exists) { const d = snap.data(); Object.assign(rec, { startedAt: d.startedAt || rec.startedAt, furthest: d.furthest || 0, dwell: { ...(d.dwell || {}) }, reachedEnd: !!d.reachedEnd, answer: d.answer || null, comment: d.comment || '' }); showAnswer(); }
+    return dbRef;
+  });
+}).catch(() => { offline = true; return null; });
+const save = () => {
+  if (optedOut || !dirty) return writing;
+  dirty = false;
+  writing = writing.then(() => dbReady).then(ref => ref && ref.set({ ...rec, updatedAt: new Date().toISOString() })).catch(() => { dirty = true; });
+  return writing;
+};
+setInterval(save, 5000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(); });
+
+// Scroll depth and time: a panel counts as seen when half of it is on screen.
+const visible = new Set();
+const figs = [...strip.querySelectorAll('figure.panel')];
+const io = new IntersectionObserver(entries => {
+  for (const e of entries) {
+    const n = figs.indexOf(e.target) + 1;
+    if (e.isIntersecting) { visible.add(n); if (n > rec.furthest) { rec.furthest = n; dirty = true; } } else visible.delete(n);
+  }
+}, { threshold: 0.5 });
+figs.forEach(f => io.observe(f));
+new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !rec.reachedEnd) { rec.reachedEnd = true; dirty = true; save(); } }).observe(end);
+setInterval(() => {
+  if (document.visibilityState !== 'visible' || optedOut) return;
+  for (const n of visible) { rec.dwell[n] = (rec.dwell[n] || 0) + 1; dirty = true; }
+}, 1000);
+
+// The question.
+let picked = null;
+function showAnswer() {
+  if (rec.answer) picked = rec.answer;
+  ask.querySelectorAll('[data-a]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.a === picked)));
+  if (rec.comment && !comment.value) comment.value = rec.comment;
+  send.disabled = !picked;
+  if (rec.answer) status.textContent = 'Thanks, your answer is in. You can change it.';
+}
+ask.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => { picked = b.dataset.a; status.textContent = ''; showAnswer(); }));
+send.addEventListener('click', async () => {
+  if (!picked) return;
+  rec.answer = picked; rec.comment = comment.value.trim().slice(0, 500); rec.answeredAt = new Date().toISOString(); dirty = true;
+  if (optedOut) { status.textContent = "Not saved: you chose not to be included."; return; }
+  send.disabled = true; status.textContent = 'Sending…';
+  await save(); await dbReady;
+  send.disabled = false;
+  status.textContent = offline ? 'Preview only: answers are saved on the shared page when you are signed in.' : dirty ? 'Could not save. Try again.' : 'Thanks, your answer is in. You can change it.';
+});
+
+// Opting out stops recording and removes anything already saved.
+const note = document.getElementById('test-note'), optBtn = document.getElementById('optout');
+function showOptOut() { if (optedOut) { note.firstChild.textContent = 'Reader test: your reading is not being recorded. '; optBtn.textContent = 'Include me again'; } }
+showOptOut();
+optBtn.addEventListener('click', async () => {
+  optedOut = !optedOut; keep.set('mn-optout', optedOut ? '1' : '0');
+  if (optedOut) { const ref = await dbReady; if (ref) ref.delete().catch(() => {}); showOptOut(); }
+  else { note.firstChild.textContent = "Reader test: this page notes how far you scroll and, at the end, your answer to one question. It is filed under an anonymous account number so you count once; only the episode's owner sees results, and no name is attached. The owner can still see who opened the page and when. "; optBtn.textContent = "Don't include my reading"; dirty = true; }
+});
+</script>
+</body>
+</html>

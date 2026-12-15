@@ -1,0 +1,191 @@
+﻿{
+    "4":  {
+              "class_type":  "CheckpointLoaderSimple",
+              "inputs":  {
+                             "ckpt_name":  "ManhwaStyleSDXLillusrious_NSFW+_v2.safetensors"
+                         }
+          },
+    "21":  {
+               "class_type":  "CLIPSetLastLayer",
+               "inputs":  {
+                              "clip":  [
+                                           "4",
+                                           1
+                                       ],
+                              "stop_at_clip_layer":  -2
+                          }
+           },
+    "41":  {
+               "class_type":  "IPAdapterModelLoader",
+               "inputs":  {
+                              "ipadapter_file":  "ip-adapter-plus_sdxl_vit-h.safetensors"
+                          }
+           },
+    "63":  {
+               "class_type":  "IPAdapterLoadEmbeds",
+               "inputs":  {
+                              "embeds":  "mara_pos.ipadpt"
+                          }
+           },
+    "64":  {
+               "class_type":  "IPAdapterLoadEmbeds",
+               "inputs":  {
+                              "embeds":  "mara_neg.ipadpt"
+                          }
+           },
+    "43":  {
+               "class_type":  "IPAdapterEmbeds",
+               "inputs":  {
+                              "weight_type":  "linear",
+                              "neg_embed":  [
+                                                "64",
+                                                0
+                                            ],
+                              "weight":  0.4,
+                              "pos_embed":  [
+                                                "63",
+                                                0
+                                            ],
+                              "end_at":  0.9,
+                              "ipadapter":  [
+                                                "41",
+                                                0
+                                            ],
+                              "embeds_scaling":  "V only",
+                              "model":  [
+                                            "4",
+                                            0
+                                        ],
+                              "start_at":  0.3
+                          }
+           },
+    "50":  {
+               "class_type":  "PrimitiveStringMultiline",
+               "inputs":  {
+                              "value":  "solo, 1girl, petite, slim, black hair, short hair, bob cut, blunt bangs, dark brown eyes, pointed chin, mustard yellow rain cape, hood down, dark shirt"
+                          }
+           },
+    "55":  {
+               "class_type":  "PrimitiveStringMultiline",
+               "inputs":  {
+                              "value":  "neutral expression, closed mouth"
+                          }
+           },
+    "51":  {
+               "class_type":  "StringConcatenate",
+               "inputs":  {
+                              "string_a":  "masterpiece, best quality, webtoon, upper body, from chest up, looking at viewer, full head visible, space above head, white background, simple background",
+                              "string_b":  [
+                                               "50",
+                                               0
+                                           ],
+                              "delimiter":  ", "
+                          }
+           },
+    "52":  {
+               "class_type":  "StringConcatenate",
+               "inputs":  {
+                              "string_a":  [
+                                               "51",
+                                               0
+                                           ],
+                              "string_b":  [
+                                               "55",
+                                               0
+                                           ],
+                              "delimiter":  ", "
+                          }
+           },
+    "53":  {
+               "class_type":  "StringConcatenate",
+               "inputs":  {
+                              "string_a":  [
+                                               "52",
+                                               0
+                                           ],
+                              "string_b":  "detailed face, clean lineart, flat colors",
+                              "delimiter":  ", "
+                          }
+           },
+    "6":  {
+              "class_type":  "CLIPTextEncode",
+              "inputs":  {
+                             "clip":  [
+                                          "21",
+                                          0
+                                      ],
+                             "text":  [
+                                          "53",
+                                          0
+                                      ]
+                         }
+          },
+    "7":  {
+              "class_type":  "CLIPTextEncode",
+              "inputs":  {
+                             "clip":  [
+                                          "21",
+                                          0
+                                      ],
+                             "text":  "worst quality, low quality, 3d, realistic, lowres, bad anatomy, blurry, jpeg artifacts, text, speech bubble, watermark, signature, logo, scenery, detailed background, multiple views, long hair, amber eyes, yellow eyes, glasses, cropped head, head out of frame, emphasis lines, nsfw, nude, close-up, portrait, face focus"
+                         }
+          },
+    "5":  {
+              "class_type":  "EmptyLatentImage",
+              "inputs":  {
+                             "batch_size":  1,
+                             "width":  896,
+                             "height":  1152
+                         }
+          },
+    "3":  {
+              "class_type":  "KSampler",
+              "inputs":  {
+                             "denoise":  1,
+                             "seed":  6101,
+                             "negative":  [
+                                              "7",
+                                              0
+                                          ],
+                             "cfg":  6,
+                             "sampler_name":  "euler_ancestral",
+                             "latent_image":  [
+                                                  "5",
+                                                  0
+                                              ],
+                             "scheduler":  "normal",
+                             "model":  [
+                                           "43",
+                                           0
+                                       ],
+                             "steps":  26,
+                             "positive":  [
+                                              "6",
+                                              0
+                                          ]
+                         }
+          },
+    "8":  {
+              "class_type":  "VAEDecode",
+              "inputs":  {
+                             "samples":  [
+                                             "3",
+                                             0
+                                         ],
+                             "vae":  [
+                                         "4",
+                                         2
+                                     ]
+                         }
+          },
+    "9":  {
+              "class_type":  "SaveImage",
+              "inputs":  {
+                             "images":  [
+                                            "8",
+                                            0
+                                        ],
+                             "filename_prefix":  "dungeon/characters/mara_expression"
+                         }
+          }
+}

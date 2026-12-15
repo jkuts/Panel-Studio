@@ -1,0 +1,2414 @@
+{
+  "schemaVersion": 1,
+  "id": "margin-notes-ep01",
+  "series": "Margin Notes",
+  "episodeNumber": 1,
+  "title": "Margin Notes · Episode 1",
+  "logline": "A quiet student finds pencil notes in a secondhand book from the free-book crate by her park bench, starts writing back to a stranger, and finds out the stranger has been watching for her reply from the café window across the street.",
+  "status": "draft",
+  "label": "AI prototype · not final art",
+  "source": {
+    "kind": "original-pitch",
+    "summary": "A quiet student finds pencil notes in a secondhand book from the free-book crate by her park bench, starts writing back to a stranger, and finds out the stranger has been watching for her reply from the café window across the street.",
+    "file": "story/margin-notes/ep01-script.md"
+  },
+  "cast": [
+    {
+      "id": "char-mira",
+      "name": "Mira",
+      "summary": "Quiet, guarded, never reads the last page first.",
+      "look": "Black bob with blunt bangs, amber eyes, oversized dark green hoodie, black pants, brown shoes.",
+      "referenceIds": [
+        "ref-mira"
+      ],
+      "role": "Protagonist of Margin Notes",
+      "personality": "Quiet, observant, a bit guarded; eats lunch alone on the same bench and reads; never reads the last page first (\"that's cheating\")",
+      "voice": "Small, neat, careful",
+      "palette": [
+        {
+          "part": "Hair",
+          "hex": "#141414"
+        },
+        {
+          "part": "Eyes",
+          "hex": "#F28C28"
+        },
+        {
+          "part": "Hoodie",
+          "hex": "#3E6B3A"
+        },
+        {
+          "part": "Pants",
+          "hex": "#1A1A1A"
+        },
+        {
+          "part": "Shoes",
+          "hex": "#7A4A2A"
+        }
+      ],
+      "expressions": [
+        {
+          "name": "Neutral",
+          "image": "/episodes/margin-notes/chars/mira-neutral.jpg"
+        },
+        {
+          "name": "Happy",
+          "image": "/episodes/margin-notes/chars/mira-happy.jpg"
+        },
+        {
+          "name": "Laughing",
+          "image": "/episodes/margin-notes/chars/mira-laughing.jpg"
+        },
+        {
+          "name": "Sad",
+          "image": "/episodes/margin-notes/chars/mira-sad.jpg"
+        },
+        {
+          "name": "Angry",
+          "image": "/episodes/margin-notes/chars/mira-angry.jpg"
+        },
+        {
+          "name": "Surprised",
+          "image": "/episodes/margin-notes/chars/mira-surprised.jpg"
+        },
+        {
+          "name": "Embarrassed",
+          "image": "/episodes/margin-notes/chars/mira-embarrassed.jpg"
+        },
+        {
+          "name": "Determined",
+          "image": "/episodes/margin-notes/chars/mira-determined.jpg"
+        }
+      ],
+      "expressionsNote": "Early expression set in the first art style (Prefect Pony), made before the manhwa redesign. The turnaround is the current reference.",
+      "bibleFile": "story/characters/test-mira/bible.md"
+    },
+    {
+      "id": "char-hana",
+      "name": "Hana",
+      "summary": "Warm, playful, impatient, reads the last page first, writes in every book she loves.",
+      "look": "Long wavy dark brown hair with swept bangs, soft brown eyes, a mole under one eye, gold hoops, cream ribbed turtleneck, long beige skirt, brown boots.",
+      "referenceIds": [
+        "ref-hana"
+      ],
+      "role": "The note writer in Margin Notes (revealed at the end of episode 1)",
+      "personality": "Warm, playful, impatient; reads the last page first; writes in the margins of every book she loves",
+      "voice": "Loose pencil scrawl, doodles, double question marks",
+      "palette": [
+        {
+          "part": "Hair",
+          "hex": "#7A4A2E"
+        },
+        {
+          "part": "Eyes",
+          "hex": "#5A3A2A"
+        },
+        {
+          "part": "Sweater",
+          "hex": "#EFE6D2"
+        },
+        {
+          "part": "Skirt",
+          "hex": "#E3D3B5"
+        },
+        {
+          "part": "Boots",
+          "hex": "#6A4528"
+        },
+        {
+          "part": "Hoops gold",
+          "hex": "#C9A247"
+        }
+      ],
+      "expressions": [
+        {
+          "name": "Neutral",
+          "image": "/episodes/margin-notes/chars/hana-neutral.jpg"
+        },
+        {
+          "name": "Happy",
+          "image": "/episodes/margin-notes/chars/hana-happy.jpg"
+        }
+      ],
+      "expressionsNote": "Early expression set in the first art style (Prefect Pony), made before the manhwa redesign. The turnaround is the current reference.",
+      "bibleFile": "story/characters/hana/bible.md"
+    }
+  ],
+  "locations": [
+    {
+      "id": "loc-park",
+      "name": "Juniper Park",
+      "description": "Small city park, a wooden bench under a big tree, an iron lamp post, the wooden crate of free books beside the bench (sign lettered: TAKE ONE · LEAVE ONE). Late spring, noon, dappled light.",
+      "referenceIds": [
+        "ref-park"
+      ]
+    },
+    {
+      "id": "loc-cafe",
+      "name": "The café",
+      "description": "Across the street from the park. Narrow and warm. Left: counter with an espresso machine and a cake dome. Right: a big front window, and the window table against it (small round wooden table, two chairs) looking out at the park. Glass front door with a hanging sign. Daytime: sunlight through the window.",
+      "referenceIds": [
+        "ref-cafe"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ref-mira",
+      "kind": "character",
+      "name": "Mira turnaround",
+      "image": "/episodes/margin-notes/refs/ref-mira.jpg"
+    },
+    {
+      "id": "ref-hana",
+      "kind": "character",
+      "name": "Hana turnaround",
+      "image": "/episodes/margin-notes/refs/ref-hana.jpg"
+    },
+    {
+      "id": "ref-park",
+      "kind": "location",
+      "name": "Juniper Park",
+      "image": "/episodes/margin-notes/refs/ref-park.jpg"
+    },
+    {
+      "id": "ref-cafe",
+      "kind": "location",
+      "name": "The café",
+      "image": "/episodes/margin-notes/refs/ref-cafe.jpg"
+    },
+    {
+      "id": "ref-blue-book",
+      "kind": "object",
+      "name": "The blue book",
+      "image": "/episodes/margin-notes/refs/ref-blue-book.jpg"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "number": 1,
+      "title": "Routine (noon, Juniper Park)",
+      "panelIds": [
+        "p01",
+        "p02",
+        "p03",
+        "p04"
+      ]
+    },
+    {
+      "id": "s2",
+      "number": 2,
+      "title": "The notes",
+      "panelIds": [
+        "p05",
+        "p06",
+        "p07",
+        "p08",
+        "p09",
+        "p10"
+      ]
+    },
+    {
+      "id": "s3",
+      "number": 3,
+      "title": "The question",
+      "panelIds": [
+        "p11",
+        "p12",
+        "p13",
+        "p14"
+      ]
+    },
+    {
+      "id": "s4",
+      "number": 4,
+      "title": "The reply (next day)",
+      "panelIds": [
+        "p15",
+        "p16",
+        "p17",
+        "p18",
+        "p19"
+      ]
+    },
+    {
+      "id": "s5",
+      "number": 5,
+      "title": "\"Look up.\"",
+      "panelIds": [
+        "p20",
+        "p21",
+        "p22",
+        "p23",
+        "p24"
+      ]
+    },
+    {
+      "id": "s6",
+      "number": 6,
+      "title": "The café",
+      "panelIds": [
+        "p25",
+        "p26",
+        "p27"
+      ]
+    }
+  ],
+  "panels": [
+    {
+      "id": "p01",
+      "number": 1,
+      "sceneId": "s1",
+      "script": {
+        "shot": "Extreme wide, tall establishing",
+        "inIt": "— (a tiny figure in the café window)",
+        "action": "Juniper Park from above the trees: the lawn, the bench under the big tree, the lamp post, the book crate. Across the street at the edge of the frame, a café with a big front window; a small figure sits at the window table.",
+        "expression": "—",
+        "text": "CAPTION: Juniper Park. 12:30. · SIGN on the crate: TAKE ONE · LEAVE ONE"
+      },
+      "size": {
+        "width": 900,
+        "height": 1350
+      },
+      "currentVersionId": "v-render",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m01-v-render.jpg",
+          "createdAt": "2026-12-07T08:13:36.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nTall establishing shot from high above the treetops, looking down on Juniper Park (image 1) at noon: green lawn, the big leafy tree, the wooden bench, the iron lamp post, the small wooden crate of books beside the bench. At the top of the frame, across the street, the corner café with the green-and-cream striped awning and big front window (images 1 and 2); a tiny figure sits at the window table. Apartment buildings around. Nobody in the park.",
+            "referenceIds": [
+              "ref-park",
+              "ref-cafe"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": null
+        }
+      ],
+      "qc": null,
+      "lettering": [
+        {
+          "id": "p01-t1",
+          "k": "caption",
+          "t": "Juniper Park. 12:30.",
+          "x": 4,
+          "y": 3
+        }
+      ],
+      "gapBefore": false
+    },
+    {
+      "id": "p02",
+      "number": 2,
+      "sceneId": "s1",
+      "script": {
+        "shot": "Wide",
+        "inIt": "Mira",
+        "action": "Mira walks along the path toward her bench, lunch bag in hand.",
+        "expression": "neutral",
+        "text": ""
+      },
+      "size": {
+        "width": 900,
+        "height": 600
+      },
+      "currentVersionId": "v-render",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m02-v-render.jpg",
+          "createdAt": "2026-12-07T08:13:50.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nWide shot in Juniper Park (image 1). Mira (image 2): young woman, jet black chin-length bob with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim black trousers, brown loafers. She walks along the park path toward the wooden bench under the big tree, a small paper lunch bag in one hand, calm neutral face.",
+            "referenceIds": [
+              "ref-park",
+              "ref-mira"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": null
+        }
+      ],
+      "qc": null,
+      "lettering": [],
+      "gapBefore": false
+    },
+    {
+      "id": "p03",
+      "number": 3,
+      "sceneId": "s1",
+      "script": {
+        "shot": "Medium",
+        "inIt": "Mira",
+        "action": "She crouches by the book crate and runs a finger along the spines.",
+        "expression": "browsing",
+        "text": "THINK: Read it. Read it. Read it…"
+      },
+      "size": {
+        "width": 900,
+        "height": 900
+      },
+      "currentVersionId": "v-render",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m03-v-render.jpg",
+          "createdAt": "2026-12-07T08:14:08.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nMedium shot in Juniper Park (image 1). Mira (image 2): young woman, jet black chin-length bob with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim black trousers, brown loafers. She crouches beside the wooden crate of secondhand paperbacks next to the bench, running one finger along the book spines, browsing.",
+            "referenceIds": [
+              "ref-park",
+              "ref-mira"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": null
+        }
+      ],
+      "qc": null,
+      "lettering": [
+        {
+          "id": "p03-t1",
+          "k": "think",
+          "t": "Read it. Read it. Read it…",
+          "x": 3,
+          "y": 3,
+          "sx": 45,
+          "sy": 35
+        },
+        {
+          "id": "p03-t2",
+          "k": "sign",
+          "t": "TAKE ONE · LEAVE ONE",
+          "x": 69,
+          "y": 80,
+          "w": 28,
+          "s": 9
+        }
+      ],
+      "gapBefore": false
+    },
+    {
+      "id": "p04",
+      "number": 4,
+      "sceneId": "s1",
+      "script": {
+        "shot": "Close-up",
+        "inIt": "Mira's hand",
+        "action": "She pulls out a worn paperback with a faded blue cover.",
+        "expression": "—",
+        "text": "SIGN on the cover: The Lighthouse Keeper's Almanac"
+      },
+      "size": {
+        "width": 900,
+        "height": 900
+      },
+      "currentVersionId": "v-render",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m04-v-render.jpg",
+          "createdAt": "2026-12-07T08:14:22.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nClose-up insert: Mira's hand (dark green hoodie sleeve; image 2) pulls a worn paperback with a faded plain blue cover out of the wooden crate of books. The cover is completely blank.",
+            "referenceIds": [
+              "ref-park",
+              "ref-mira"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": null
+        }
+      ],
+      "qc": null,
+      "lettering": [
+        {
+          "id": "p04-t1",
+          "k": "ink",
+          "hand": "title",
+          "t": "The Lighthouse Keeper’s Almanac",
+          "center": true,
+          "q": [
+            [
+              400,
+              381
+            ],
+            [
+              633,
+              438
+            ],
+            [
+              618,
+              508
+            ],
+            [
+              381,
+              450
+            ]
+          ]
+        }
+      ],
+      "gapBefore": false
+    },
+    {
+      "id": "p05",
+      "number": 5,
+      "sceneId": "s2",
+      "script": {
+        "shot": "Medium",
+        "inIt": "Mira",
+        "action": "On the bench, sandwich in one hand, book open in the other.",
+        "expression": "neutral",
+        "text": ""
+      },
+      "size": {
+        "width": 900,
+        "height": 900
+      },
+      "currentVersionId": "v-render",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m05-v-render.jpg",
+          "createdAt": "2026-12-07T08:14:38.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nMedium shot on the wooden park bench in dappled shade (image 1). Mira (image 2): young woman, jet black chin-length bob with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim black trousers, brown loafers. She sits with a sandwich in one hand and a worn paperback with a faded plain blue cover open in the other, reading, neutral face.",
+            "referenceIds": [
+              "ref-park",
+              "ref-mira"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": null
+        }
+      ],
+      "qc": null,
+      "lettering": [],
+      "gapBefore": false
+    },
+    {
+      "id": "p06",
+      "number": 6,
+      "sceneId": "s2",
+      "script": {
+        "shot": "Close-up, tall",
+        "inIt": "Book page",
+        "action": "Pencil scrawl in the margin; a faint coffee-ring stain on the corner of the page.",
+        "expression": "—",
+        "text": "NOTE-H: Skip chapter 3. Trust me."
+      },
+      "size": {
+        "width": 900,
+        "height": 1350
+      },
+      "currentVersionId": "v-fix1",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "superseded",
+          "image": "/episodes/margin-notes/panels/m06-v-render.jpg",
+          "createdAt": "2026-12-07T08:14:50.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nTall close-up of a worn paperback with a faded plain blue cover held open in two hands (dark green hoodie sleeves at the edges): printed text shown as soft grey lines, a wide empty margin on the right, and a faint brown coffee-ring stain on the corner of the page. Dappled sunlight on the paper. The margin stays empty.",
+            "referenceIds": [
+              "ref-park"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": "Replaced after quality control: The grey stand-in text lines on the left page are smeared and doubled: rows overlap and wobble, worst beside the thumb. The right page's lines are clean, so the two pages don't match. The left page's top edge rises about 150 px above the right page's top edge, so the left half of the book looks much bigger than the right. It can read as the left page curling up toward the viewer, which is plausible for a held paperback, so this may be intended style. A coffee ring sits at the top-right of the right page. Panel 17 also shows a ring, in a different place. Different pages of the same book can each have one, so this is a note, not a defect."
+        },
+        {
+          "id": "v-fix1",
+          "label": "Fix 1",
+          "kind": "fix",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m06-v-fix1.jpg",
+          "createdAt": "2026-12-08",
+          "provenance": {
+            "engine": "GPT Image 2 masked edit via ComfyUI",
+            "model": "gpt-image-2",
+            "prompt": "OpenAI GPT Image 2 (OpenAIGPTImage1), quality high, 1024x1536, seed 6001",
+            "referenceIds": [
+              "ref-blue-book"
+            ],
+            "seed": 6001,
+            "mask": "quality-control/masks/m06_issue_001_hard.png (edit), m06_issue_001_soft.png (composite back into the original)",
+            "manual": false,
+            "note": "Pixels changed outside the mask: 0 of 148,154 sampled pixels"
+          },
+          "verdict": "Improved. Left-page lines are now neat, evenly spaced and follow the page curve. Leftovers (low): a faint blurry line fragment where the mask stops at the thumb; one stray short dash at the bottom of the page; the new lines are more regular than the right page's (no paragraph breaks). No regressions found."
+        }
+      ],
+      "qc": {
+        "status": "APPROVED",
+        "score": 85,
+        "originalScore": 82,
+        "scores": {
+          "anatomy_hands": 18,
+          "object_geometry": 14,
+          "character_consistency": 19,
+          "perspective_composition": 11,
+          "visual_artifacts": 9,
+          "lighting_colour": 10,
+          "text_cleanliness": 4
+        },
+        "issues": [
+          {
+            "id": "issue_001",
+            "category": "text_cleanliness",
+            "severity": "medium",
+            "object": "printed text on the left page",
+            "description": "The grey stand-in text lines on the left page are smeared and doubled: rows overlap and wobble, worst beside the thumb. The right page's lines are clean, so the two pages don't match.",
+            "fix": "Redraw the left page's stand-in text as neat, evenly spaced, non-legible grey printed lines that follow the page's curve, matching the right page. Keep the thumb, page shape, paper colour and leaf shadows.",
+            "location": {
+              "x": 0.12,
+              "y": 0.15,
+              "width": 0.4,
+              "height": 0.5
+            }
+          },
+          {
+            "id": "issue_002",
+            "category": "object_geometry",
+            "severity": "medium",
+            "object": "open book page heights",
+            "description": "The left page's top edge rises about 150 px above the right page's top edge, so the left half of the book looks much bigger than the right. It can read as the left page curling up toward the viewer, which is plausible for a held paperback, so this may be intended style.",
+            "fix": "Not recommended as a masked edit: evening out the page heights would reshape a large area and risk the hands and composition. Leave as is unless the director wants a re-render.",
+            "location": {
+              "x": 0.14,
+              "y": 0.07,
+              "width": 0.42,
+              "height": 0.14
+            }
+          },
+          {
+            "id": "issue_003",
+            "category": "continuity",
+            "severity": "low",
+            "object": "coffee ring on the right page",
+            "description": "A coffee ring sits at the top-right of the right page. Panel 17 also shows a ring, in a different place. Different pages of the same book can each have one, so this is a note, not a defect.",
+            "fix": "None.",
+            "location": {
+              "x": 0.85,
+              "y": 0.18,
+              "width": 0.11,
+              "height": 0.1
+            }
+          }
+        ],
+        "checkedOk": [
+          "Blue cloth cover visible on both edges and at the bottom, matching the approved reference; pages cream",
+          "Hands: plausible grip, five-finger reading, thumbs on the page edges, no fused or extra digits",
+          "Binding: the page blocks meet in a believable V at the bottom of the spine; consistent page-edge thickness",
+          "No unrequested legible text, watermarks, signatures or speech bubbles",
+          "Lighting and leaf-shadow dapples consistent across book, hands and ground"
+        ],
+        "approvedBy": "director (user), 2026-12-08: \"Approve attempt 1\"",
+        "inspected": "2026-12-08"
+      },
+      "lettering": [
+        {
+          "id": "p06-t1",
+          "k": "ink",
+          "hand": "h",
+          "t": "Skip chapter 3. Trust me.",
+          "q": [
+            [
+              425,
+              905
+            ],
+            [
+              770,
+              912
+            ],
+            [
+              772,
+              985
+            ],
+            [
+              405,
+              975
+            ]
+          ]
+        }
+      ],
+      "gapBefore": false
+    },
+    {
+      "id": "p07",
+      "number": 7,
+      "sceneId": "s2",
+      "script": {
+        "shot": "Close-up",
+        "inIt": "Mira",
+        "action": "Looking at the page, one eyebrow raised.",
+        "expression": "skeptical",
+        "text": "THINK: …Who writes in a book?"
+      },
+      "size": {
+        "width": 900,
+        "height": 900
+      },
+      "currentVersionId": "v-fix2",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "superseded",
+          "image": "/episodes/margin-notes/panels/m07-v-render.jpg",
+          "createdAt": "2026-12-07T08:15:04.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nClose-up of Mira's head and shoulders on the park bench (image 1). Mira (image 2): young woman, jet black chin-length bob with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim black trousers, brown loafers. She looks down at the book, one eyebrow raised, skeptical, mouth flat.",
+            "referenceIds": [
+              "ref-park",
+              "ref-mira"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": "Replaced after quality control: The outside cover is plain cream, but the same book has a worn dusty-blue cloth cover in panels 4, 6, 8 and others. Readers will think it is a different book."
+        },
+        {
+          "id": "v-fix1",
+          "label": "Fix 1",
+          "kind": "fix",
+          "origin": "ai",
+          "status": "rejected",
+          "image": "/episodes/margin-notes/panels/m07-v-fix1.jpg",
+          "createdAt": "2026-12-08",
+          "provenance": {
+            "engine": "GPT Image 2 masked edit via ComfyUI",
+            "model": "gpt-image-2",
+            "prompt": "OpenAI GPT Image 2 (OpenAIGPTImage1), quality high, 1024x1024, seed 7001; prompt: recolour the boards and spine to the worn slate-blue cloth of the reference, keep shape, outlines, fingers, pages and leaf shadows",
+            "referenceIds": [
+              "ref-blue-book"
+            ],
+            "seed": 7001,
+            "mask": "quality-control/masks/m07_issue_001_hard.png / _soft.png, with both hands cut out of the mask",
+            "manual": false,
+            "note": null
+          },
+          "verdict": "Rejected. Cover is blue, but the finger cut-outs kept the original cream cover around both hands, leaving pale patches beside the fingers. The raw editor output itself was clean."
+        },
+        {
+          "id": "v-fix2",
+          "label": "Fix 2",
+          "kind": "fix",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m07-v-fix2.jpg",
+          "createdAt": "2026-12-08",
+          "provenance": {
+            "engine": "Local re-composite of fix 1 (no new render)",
+            "model": "gpt-image-2",
+            "prompt": "No new render: the attempt 1 raw output re-composited locally (comfy/scripts/Merge-MaskedImage.ps1)",
+            "referenceIds": [
+              "ref-blue-book"
+            ],
+            "seed": null,
+            "mask": "quality-control/masks/m07_issue001_v2_soft.png: whole book plus both hands, feather 8",
+            "manual": false,
+            "note": "Pixels changed outside the mask: 0 of 888,528 pixels (every pixel checked)"
+          },
+          "verdict": "Improved. Worn blue cloth cover and spine match the reference; hands keep five fingers and a natural grip (redrawn by the editor, very close to the original); no patches; no visible seam at the sleeves. No regressions found."
+        }
+      ],
+      "qc": {
+        "status": "APPROVED",
+        "score": 91,
+        "originalScore": 80,
+        "scores": {
+          "anatomy_hands": 18,
+          "object_geometry": 17,
+          "character_consistency": 19,
+          "perspective_composition": 14,
+          "visual_artifacts": 9,
+          "lighting_colour": 10,
+          "text_cleanliness": 4
+        },
+        "issues": [
+          {
+            "id": "issue_001",
+            "category": "continuity",
+            "severity": "high",
+            "object": "book cover colour",
+            "description": "The outside cover is plain cream, but the same book has a worn dusty-blue cloth cover in panels 4, 6, 8 and others. Readers will think it is a different book.",
+            "fix": "Recolour the boards and spine to the worn slate-blue cloth of the reference, keeping the book shape, outlines, fingers and leaf shadows.",
+            "location": {
+              "x": 0.04,
+              "y": 0.64,
+              "width": 0.53,
+              "height": 0.34
+            }
+          }
+        ],
+        "checkedOk": [
+          "Mira on model: black bob with blunt bangs, amber eyes, green hoodie",
+          "Hands: five fingers each, natural grip on the boards",
+          "Book geometry: straight boards, believable spine and open page fan",
+          "No stray text, watermarks or bubbles"
+        ],
+        "approvedBy": "director (user), 2026-12-08: \"Approve both\"",
+        "inspected": "2026-12-08"
+      },
+      "lettering": [
+        {
+          "id": "p07-t1",
+          "k": "think",
+          "t": "…Who writes in a book?",
+          "r": 97,
+          "y": 3,
+          "sx": 56,
+          "sy": 35
+        }
+      ],
+      "gapBefore": false
+    },
+    {
+      "id": "p08",
+      "number": 8,
+      "sceneId": "s2",
+      "script": {
+        "shot": "Close-up",
+        "inIt": "Book page",
+        "action": "She has flipped ahead; a new note at the top of chapter 4, with an arrow.",
+        "expression": "—",
+        "text": "NOTE-H: Told you. THIS is where it gets good."
+      },
+      "size": {
+        "width": 900,
+        "height": 900
+      },
+      "currentVersionId": "v-fix2",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "superseded",
+          "image": "/episodes/margin-notes/panels/m08-v-render.jpg",
+          "createdAt": "2026-12-07T08:15:18.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nClose-up of a worn paperback with a faded plain blue cover flipped ahead to a chapter opening: a large empty space at the top of the page above soft grey printed lines, and a small hand-drawn pencil arrow in the margin pointing at the first paragraph. Dappled sunlight.",
+            "referenceIds": [
+              "ref-park"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": "Replaced after quality control: The blue cover stops in a diagonal line just above her left palm and grey fabric shows below it, while a strip of cover continues on the other side of the palm. The book looks cut where the hand crosses it."
+        },
+        {
+          "id": "v-fix1",
+          "label": "Fix 1",
+          "kind": "fix",
+          "origin": "ai",
+          "status": "rejected",
+          "image": "/episodes/margin-notes/panels/m08-v-fix1.jpg",
+          "createdAt": "2026-12-08",
+          "provenance": {
+            "engine": "GPT Image 2 masked edit via ComfyUI",
+            "model": "gpt-image-2",
+            "prompt": "OpenAI GPT Image 2 (OpenAIGPTImage1), quality high, 1024x1024, seed 8001; prompt: continue the blue cover down behind the left hand to the panel edge, matching texture and light; keep the hand",
+            "referenceIds": [],
+            "seed": 8001,
+            "mask": "quality-control/masks/m08_issue_001_hard.png / _soft.png (polygon left of the palm, feather 8)",
+            "manual": false,
+            "note": null
+          },
+          "verdict": "Rejected. The editor redrew the hand slimmer, and the feathered mask edge overlapped the original palm, so the hand's left edge shows a blurry blue cut."
+        },
+        {
+          "id": "v-fix2",
+          "label": "Fix 2",
+          "kind": "fix",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m08-v-fix2.jpg",
+          "createdAt": "2026-12-08",
+          "provenance": {
+            "engine": "Local re-composite of fix 1 (no new render)",
+            "model": "gpt-image-2",
+            "prompt": "No new render: the attempt 1 raw output re-composited locally (comfy/scripts/Merge-MaskedImage.ps1)",
+            "referenceIds": [],
+            "seed": null,
+            "mask": "quality-control/masks/m08_issue001_v2_soft.png: lower-left region minus every pixel within 4 px of the original skin, blur 2, so the original hand and its outline are kept",
+            "manual": false,
+            "note": "Pixels changed outside the mask: 0 of 1,023,751 pixels (every pixel checked)"
+          },
+          "verdict": "Improved. The cover reads as one board running behind the palm to the panel edge; the hand is the original, outline intact. Leftover (low): the old cover edge line now sits along the top of the palm, where it reads as the hand's outline."
+        }
+      ],
+      "qc": {
+        "status": "APPROVED",
+        "score": 90,
+        "originalScore": 84,
+        "scores": {
+          "anatomy_hands": 18,
+          "object_geometry": 18,
+          "character_consistency": 19,
+          "perspective_composition": 12,
+          "visual_artifacts": 9,
+          "lighting_colour": 10,
+          "text_cleanliness": 4
+        },
+        "issues": [
+          {
+            "id": "issue_001",
+            "category": "object_interaction",
+            "severity": "medium",
+            "object": "blue cover behind the left hand",
+            "description": "The blue cover stops in a diagonal line just above her left palm and grey fabric shows below it, while a strip of cover continues on the other side of the palm. The book looks cut where the hand crosses it.",
+            "fix": "Continue the blue cover down to the bottom of the panel behind the hand, matching its texture and light, so it reads as one board.",
+            "location": {
+              "x": 0,
+              "y": 0.78,
+              "width": 0.17,
+              "height": 0.22
+            }
+          }
+        ],
+        "checkedOk": [
+          "Blue cover and cream pages match the reference",
+          "Thumb rests naturally on the page edge; right hand plausible",
+          "Stand-in text lines are clean and follow the page; the arrow is clear",
+          "No stray text, watermarks or bubbles"
+        ],
+        "approvedBy": "director (user), 2026-12-08: \"Approve both\"",
+        "inspected": "2026-12-08"
+      },
+      "lettering": [
+        {
+          "id": "p08-t1",
+          "k": "ink",
+          "hand": "h",
+          "t": "Told you. THIS is where it gets good.",
+          "q": [
+            [
+              300,
+              345
+            ],
+            [
+              720,
+              290
+            ],
+            [
+              732,
+              400
+            ],
+            [
+              310,
+              465
+            ]
+          ]
+        }
+      ],
+      "gapBefore": false
+    },
+    {
+      "id": "p09",
+      "number": 9,
+      "sceneId": "s2",
+      "script": {
+        "shot": "Medium-close",
+        "inIt": "Mira",
+        "action": "She covers a smile with the back of her hand.",
+        "expression": "first small smile",
+        "text": ""
+      },
+      "size": {
+        "width": 900,
+        "height": 900
+      },
+      "currentVersionId": "v-render",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m09-v-render.jpg",
+          "createdAt": "2026-12-07T08:15:32.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nMedium-close on the park bench (image 1). Mira (image 2): young woman, jet black chin-length bob with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim black trousers, brown loafers. She covers a small surprised smile with the back of her hand, the open book in her lap, eyes softened: her first smile.",
+            "referenceIds": [
+              "ref-park",
+              "ref-mira"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": null
+        }
+      ],
+      "qc": null,
+      "lettering": [],
+      "gapBefore": false
+    },
+    {
+      "id": "p10",
+      "number": 10,
+      "sceneId": "s2",
+      "script": {
+        "shot": "Small insert",
+        "inIt": "Book margin",
+        "action": "A doodle of a sleepy cat in a tiny lighthouse hat.",
+        "expression": "—",
+        "text": "NOTE-H: the lighthouse cat. very important."
+      },
+      "size": {
+        "width": 900,
+        "height": 900
+      },
+      "currentVersionId": "v-render",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m10-v-render.jpg",
+          "createdAt": "2026-12-07T08:15:46.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nSmall insert, close-up of a book margin: a cute loose pencil doodle of a sleepy cat wearing a tiny lighthouse as a hat, drawn in graphite on cream paper beside soft grey printed text lines, with empty space under the doodle.",
+            "referenceIds": [
+              "ref-park"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": null
+        }
+      ],
+      "qc": null,
+      "lettering": [
+        {
+          "id": "p10-t1",
+          "k": "ink",
+          "hand": "h",
+          "t": "the lighthouse cat. very important.",
+          "q": [
+            [
+              385,
+              605
+            ],
+            [
+              720,
+              612
+            ],
+            [
+              714,
+              700
+            ],
+            [
+              378,
+              690
+            ]
+          ]
+        }
+      ],
+      "gapBefore": false
+    },
+    {
+      "id": "p11",
+      "number": 11,
+      "sceneId": "s3",
+      "script": {
+        "shot": "Close-up",
+        "inIt": "Inside back cover",
+        "action": "A longer note.",
+        "expression": "—",
+        "text": "NOTE-H: To whoever reads this next: do you read the last page first? I always do. Write back. Leave it in the crate."
+      },
+      "size": {
+        "width": 900,
+        "height": 900
+      },
+      "currentVersionId": "v-render",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m11-v-render.jpg",
+          "createdAt": "2026-12-07T08:16:00.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nClose-up of the inside back cover of a worn paperback with a faded plain blue cover: plain cream paper with a large empty area, the faded blue cover edge visible, held in Mira's hand (dark green hoodie sleeve; image 2).",
+            "referenceIds": [
+              "ref-park",
+              "ref-mira"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": null
+        }
+      ],
+      "qc": null,
+      "lettering": [
+        {
+          "id": "p11-t1",
+          "k": "ink",
+          "hand": "h",
+          "t": "To whoever reads this next: do you read the last page first? I always do. Write back. Leave it in the crate.",
+          "q": [
+            [
+              300,
+              185
+            ],
+            [
+              640,
+              128
+            ],
+            [
+              748,
+              640
+            ],
+            [
+              385,
+              720
+            ]
+          ]
+        }
+      ],
+      "gapBefore": false
+    },
+    {
+      "id": "p12",
+      "number": 12,
+      "sceneId": "s3",
+      "script": {
+        "shot": "Close-up",
+        "inIt": "Mira",
+        "action": "Staring at the note; a pencil already in her other hand.",
+        "expression": "hesitant, then determined",
+        "text": "THINK: You don't write in other people's books."
+      },
+      "size": {
+        "width": 900,
+        "height": 900
+      },
+      "currentVersionId": "v-fix1",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "superseded",
+          "image": "/episodes/margin-notes/panels/m12-v-render.jpg",
+          "createdAt": "2026-12-07T08:16:14.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nClose-up on the park bench (image 1). Mira (image 2): young woman, jet black chin-length bob with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim black trousers, brown loafers. She stares down at the inside cover of the book, a pencil already in her other hand; brows slightly drawn, lips pressed with quiet determination.",
+            "referenceIds": [
+              "ref-park",
+              "ref-mira"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": "Replaced after quality control: The outside cover is plain beige, but the same book has a worn dusty-blue cloth cover in panels 4, 6, 7, 8 and others. Readers will think it is a different book."
+        },
+        {
+          "id": "v-fix1",
+          "label": "Fix 1",
+          "kind": "fix",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m12-v-fix1.jpg",
+          "createdAt": "2026-12-08",
+          "provenance": {
+            "engine": "GPT Image 2 masked edit via ComfyUI",
+            "model": "gpt-image-2",
+            "prompt": "GPT Image 2 (OpenAIGPTImage1), quality high, 1024x1024; prompt: recolour the boards and spine from plain beige to worn slate-blue cloth, keep pages, shape, outlines, hands, pencil, lighting, seed 12001",
+            "referenceIds": [
+              "ref-blue-book"
+            ],
+            "seed": 12001,
+            "mask": "quality-control/masks/m12_issue001_hard.png / _soft.png: whole book plus the right hand to the cuff, feather 8",
+            "manual": false,
+            "note": "Pixels changed outside the mask: 0 of 983,556 pixels (every pixel checked)"
+          },
+          "verdict": "Improved. Worn blue cloth cover with texture, matching m07; pages, pencil and both hands intact (right hand redrawn by the editor, same grip). No regressions found."
+        }
+      ],
+      "qc": {
+        "status": "APPROVED",
+        "score": 91,
+        "originalScore": 80,
+        "scores": {
+          "anatomy_hands": 18,
+          "object_geometry": 17,
+          "character_consistency": 19,
+          "perspective_composition": 14,
+          "visual_artifacts": 9,
+          "lighting_colour": 10,
+          "text_cleanliness": 4
+        },
+        "issues": [
+          {
+            "id": "issue_001",
+            "category": "continuity",
+            "severity": "high",
+            "object": "book cover colour",
+            "description": "The outside cover is plain beige, but the same book has a worn dusty-blue cloth cover in panels 4, 6, 7, 8 and others. Readers will think it is a different book.",
+            "fix": "Recolour the boards and spine to the worn slate-blue cloth of the reference, keeping the book shape, outlines, cream pages, hands and lighting.",
+            "location": {
+              "x": 0.34,
+              "y": 0.42,
+              "width": 0.35,
+              "height": 0.27
+            }
+          }
+        ],
+        "checkedOk": [
+          "Mira on model: black bob with blunt bangs, amber eyes, green hoodie",
+          "Right hand: five fingers, natural grip under the board; left hand holds the pencil naturally",
+          "Book geometry: straight boards, believable spine and page block",
+          "No stray text, watermarks or bubbles"
+        ],
+        "approvedBy": "director (user), 2026-12-08: \"Approve all three\"",
+        "inspected": "2026-12-08"
+      },
+      "lettering": [
+        {
+          "id": "p12-t1",
+          "k": "think",
+          "t": "You don’t write in other people’s books.",
+          "x": 2,
+          "y": 40,
+          "sx": 35,
+          "sy": 35
+        }
+      ],
+      "gapBefore": false
+    },
+    {
+      "id": "p13",
+      "number": 13,
+      "sceneId": "s3",
+      "script": {
+        "shot": "Close-up, tall",
+        "inIt": "Mira's hands",
+        "action": "Pencil tip on the paper; small neat letters appear.",
+        "expression": "—",
+        "text": "NOTE-M: Never. That's cheating. · SFX: skritch"
+      },
+      "size": {
+        "width": 900,
+        "height": 1350
+      },
+      "currentVersionId": "v-render",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m13-v-render.jpg",
+          "createdAt": "2026-12-07T08:16:30.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nTall close-up of Mira's hands (dark green hoodie sleeves; image 2): one holds a worn paperback with a faded plain blue cover open on her knee, the other holds a pencil whose tip touches the empty margin, about to write. The page stays blank.",
+            "referenceIds": [
+              "ref-park",
+              "ref-mira"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": null
+        }
+      ],
+      "qc": null,
+      "lettering": [
+        {
+          "id": "p13-t1",
+          "k": "ink",
+          "hand": "m",
+          "t": "Never. That’s cheating.",
+          "q": [
+            [
+              335,
+              590
+            ],
+            [
+              560,
+              474
+            ],
+            [
+              610,
+              572
+            ],
+            [
+              385,
+              690
+            ]
+          ]
+        },
+        {
+          "id": "p13-t2",
+          "k": "sfx",
+          "t": "skritch",
+          "x": 72,
+          "y": 26
+        }
+      ],
+      "gapBefore": false
+    },
+    {
+      "id": "p14",
+      "number": 14,
+      "sceneId": "s3",
+      "script": {
+        "shot": "Wide",
+        "inIt": "Mira",
+        "action": "She tucks the book back into the crate and glances around, as if someone saw. Across the street, the café window glints.",
+        "expression": "ears slightly red",
+        "text": ""
+      },
+      "size": {
+        "width": 900,
+        "height": 600
+      },
+      "currentVersionId": "v-render",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m14-v-render.jpg",
+          "createdAt": "2026-12-07T08:16:48.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nWide shot in Juniper Park (image 1). Mira (image 3): young woman, jet black chin-length bob with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim black trousers, brown loafers. She tucks a worn paperback with a faded plain blue cover back into the wooden crate beside the bench and glances over her shoulder as if someone saw, ears slightly red. Across the street in the background, the café's big front window (image 2) glints in the sun.",
+            "referenceIds": [
+              "ref-park",
+              "ref-cafe",
+              "ref-mira"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": null
+        }
+      ],
+      "qc": null,
+      "lettering": [],
+      "gapBefore": false
+    },
+    {
+      "id": "p15",
+      "number": 15,
+      "sceneId": "s4",
+      "script": {
+        "shot": "Wide, same framing as panel 2",
+        "inIt": "Mira",
+        "action": "Same path, same bench, a slightly faster walk.",
+        "expression": "neutral",
+        "text": "CAPTION: The next day."
+      },
+      "size": {
+        "width": 900,
+        "height": 600
+      },
+      "currentVersionId": "v-render",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m15-v-render.jpg",
+          "createdAt": "2026-12-07T08:17:04.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nWide shot in Juniper Park (image 1), the next day. Mira (image 2): young woman, jet black chin-length bob with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim black trousers, brown loafers. She walks along the park path toward the wooden bench under the big tree, a little faster than usual, paper lunch bag in hand.",
+            "referenceIds": [
+              "ref-park",
+              "ref-mira"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": null
+        }
+      ],
+      "qc": null,
+      "lettering": [
+        {
+          "id": "p15-t1",
+          "k": "caption",
+          "t": "The next day.",
+          "x": 4,
+          "y": 4
+        }
+      ],
+      "gapBefore": true
+    },
+    {
+      "id": "p16",
+      "number": 16,
+      "sceneId": "s4",
+      "script": {
+        "shot": "Medium",
+        "inIt": "Mira",
+        "action": "She checks the crate. The blue book is on top, a scrap of paper sticking out like a bookmark.",
+        "expression": "pretending not to care",
+        "text": ""
+      },
+      "size": {
+        "width": 900,
+        "height": 900
+      },
+      "currentVersionId": "v-render",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m16-v-render.jpg",
+          "createdAt": "2026-12-07T08:17:22.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nMedium shot in Juniper Park (image 1). Mira (image 2): young woman, jet black chin-length bob with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim black trousers, brown loafers. She crouches at the wooden crate of books; a worn paperback with a faded plain blue cover lies on top with a small scrap of blank paper sticking out like a bookmark; she reaches for it, pretending not to care.",
+            "referenceIds": [
+              "ref-park",
+              "ref-mira"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": null
+        }
+      ],
+      "qc": null,
+      "lettering": [],
+      "gapBefore": false
+    },
+    {
+      "id": "p17",
+      "number": 17,
+      "sceneId": "s4",
+      "script": {
+        "shot": "Close-up",
+        "inIt": "Book page",
+        "action": "Under Mira's neat note, a new line in Hana's scrawl, and a fresh coffee ring.",
+        "expression": "—",
+        "text": "NOTE-H: Cheating?? How else do you know it's worth it?"
+      },
+      "size": {
+        "width": 900,
+        "height": 900
+      },
+      "currentVersionId": "v-render",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m17-v-render.jpg",
+          "createdAt": "2026-12-07T08:17:36.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nClose-up of an open page of a worn paperback with a faded plain blue cover: soft grey printed lines, an empty margin with room for two handwritten lines, and a fresh brown coffee-ring stain beside it. Dappled sunlight.",
+            "referenceIds": [
+              "ref-park"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": null
+        }
+      ],
+      "qc": null,
+      "lettering": [
+        {
+          "id": "p17-t1",
+          "k": "ink",
+          "hand": "m",
+          "t": "Never. That’s cheating.",
+          "q": [
+            [
+              278,
+              580
+            ],
+            [
+              610,
+              522
+            ],
+            [
+              616,
+              568
+            ],
+            [
+              284,
+              626
+            ]
+          ]
+        },
+        {
+          "id": "p17-t2",
+          "k": "ink",
+          "hand": "h",
+          "t": "Cheating?? How else do you know it’s worth it?",
+          "q": [
+            [
+              292,
+              642
+            ],
+            [
+              760,
+              560
+            ],
+            [
+              770,
+              646
+            ],
+            [
+              300,
+              740
+            ]
+          ]
+        }
+      ],
+      "gapBefore": false
+    },
+    {
+      "id": "p18",
+      "number": 18,
+      "sceneId": "s4",
+      "script": {
+        "shot": "Close-up",
+        "inIt": "Mira",
+        "action": "She snaps the book half shut, looking away.",
+        "expression": "flustered",
+        "text": "THINK: …She has a point."
+      },
+      "size": {
+        "width": 900,
+        "height": 900
+      },
+      "currentVersionId": "v-fix2",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "superseded",
+          "image": "/episodes/margin-notes/panels/m18-v-render.jpg",
+          "createdAt": "2026-12-07T08:17:50.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nClose-up on the park bench (image 1). Mira (image 2): young woman, jet black chin-length bob with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim black trousers, brown loafers. She snaps the book half shut and looks away, flustered, cheeks lightly pink, lips pressed.",
+            "referenceIds": [
+              "ref-park",
+              "ref-mira"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": "Replaced after quality control: The outside cover is olive green, but the same book has a worn dusty-blue cloth cover in panels 4, 6, 7, 8 and others. Readers will think it is a different book."
+        },
+        {
+          "id": "v-fix1",
+          "label": "Fix 1",
+          "kind": "fix",
+          "origin": "ai",
+          "status": "rejected",
+          "image": "/episodes/margin-notes/panels/m18-v-fix1.jpg",
+          "createdAt": "2026-12-08",
+          "provenance": {
+            "engine": "GPT Image 2 masked edit via ComfyUI",
+            "model": "gpt-image-2",
+            "prompt": "GPT Image 2 (OpenAIGPTImage1), quality high, 1024x1024; prompt: recolour the boards and spine from olive green to worn slate-blue cloth, keep pages, shape, outlines, hands, pencil, lighting, seed 18001",
+            "referenceIds": [
+              "ref-blue-book"
+            ],
+            "seed": 18001,
+            "mask": "quality-control/masks/m18_issue001_hard.png / _soft.png: book plus both hands to the cuffs",
+            "manual": false,
+            "note": null
+          },
+          "verdict": "Rejected. The editor reshaped the book (open page fan lost) and moved the hands, so the hands are cut at the mask edge. Changing the book shape changes the composition."
+        },
+        {
+          "id": "v-fix2",
+          "label": "Fix 2",
+          "kind": "fix",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m18-v-fix2.jpg",
+          "createdAt": "2026-12-08",
+          "provenance": {
+            "engine": "Local recolour script (no AI)",
+            "model": null,
+            "prompt": "No AI: comfy/scripts/Set-CoverColour.ps1 maps each cover pixel brightness onto the slate blue of the approved m07 cover (patch 150,770,40,40), so lines, shading and leaf shadows are kept exactly. Cover and skin hues are far apart (ratio 0.41 vs 1.57), so every pixel inside the board outline is judged by hue.",
+            "referenceIds": [
+              "ref-blue-book"
+            ],
+            "seed": null,
+            "mask": "quality-control/masks/m18_issue001_v2_recolour.png (exact pixels recoloured)",
+            "manual": true,
+            "note": "Pixels changed outside the mask: 0 of 1,028,105 pixels (every pixel checked)"
+          },
+          "verdict": "Improved. Blue cover with the original shape, page fan, hands and shading. Leftover (low): the cover is smooth, without the worn cloth texture seen in m07/m12; reads fine at viewing size."
+        }
+      ],
+      "qc": {
+        "status": "APPROVED",
+        "score": 90,
+        "originalScore": 80,
+        "scores": {
+          "anatomy_hands": 18,
+          "object_geometry": 17,
+          "character_consistency": 19,
+          "perspective_composition": 14,
+          "visual_artifacts": 9,
+          "lighting_colour": 9,
+          "text_cleanliness": 4
+        },
+        "issues": [
+          {
+            "id": "issue_001",
+            "category": "continuity",
+            "severity": "high",
+            "object": "book cover colour",
+            "description": "The outside cover is olive green, but the same book has a worn dusty-blue cloth cover in panels 4, 6, 7, 8 and others. Readers will think it is a different book.",
+            "fix": "Recolour the boards and spine to the worn slate-blue cloth of the reference, keeping the book shape, outlines, cream pages, hands and lighting.",
+            "location": {
+              "x": 0.32,
+              "y": 0.45,
+              "width": 0.28,
+              "height": 0.28
+            }
+          }
+        ],
+        "checkedOk": [
+          "Mira on model: black bob with blunt bangs, amber eyes, green hoodie",
+          "Both hands: five fingers each, natural grip on the boards",
+          "Book geometry: straight boards, believable spine and page block",
+          "No stray text, watermarks or bubbles"
+        ],
+        "approvedBy": "director (user), 2026-12-08: \"Approve all three\"",
+        "inspected": "2026-12-08"
+      },
+      "lettering": [
+        {
+          "id": "p18-t1",
+          "k": "think",
+          "t": "…She has a point.",
+          "x": 3,
+          "y": 4,
+          "sx": 41,
+          "sy": 25
+        }
+      ],
+      "gapBefore": false
+    },
+    {
+      "id": "p19",
+      "number": 19,
+      "sceneId": "s4",
+      "script": {
+        "shot": "Close-up",
+        "inIt": "Mira's hands",
+        "action": "She writes again, faster now.",
+        "expression": "—",
+        "text": "NOTE-M: You find out by reading it. That's the whole point."
+      },
+      "size": {
+        "width": 900,
+        "height": 900
+      },
+      "currentVersionId": "v-render",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m19-v-render.jpg",
+          "createdAt": "2026-12-07T08:18:04.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nClose-up of Mira's hands (dark green hoodie sleeves; image 2) writing quickly with a pencil in the margin of a worn paperback with a faded plain blue cover open on her knee, a little motion in the pencil. The page stays blank.",
+            "referenceIds": [
+              "ref-park",
+              "ref-mira"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": null
+        }
+      ],
+      "qc": null,
+      "lettering": [
+        {
+          "id": "p19-t1",
+          "k": "note-m card",
+          "t": "You find out by reading it. That’s the whole point.",
+          "x": 8,
+          "y": 78,
+          "w": 62,
+          "s": 13
+        }
+      ],
+      "gapBefore": false
+    },
+    {
+      "id": "p20",
+      "number": 20,
+      "sceneId": "s5",
+      "script": {
+        "shot": "Medium",
+        "inIt": "Mira",
+        "action": "Before putting the book back, she flips to the end out of habit, then stops.",
+        "expression": "neutral",
+        "text": ""
+      },
+      "size": {
+        "width": 900,
+        "height": 900
+      },
+      "currentVersionId": "v-render",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m20-v-render.jpg",
+          "createdAt": "2026-12-07T08:18:18.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nMedium shot on the park bench (image 1). Mira (image 2): young woman, jet black chin-length bob with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim black trousers, brown loafers. Out of habit she flips a worn paperback with a faded plain blue cover to its last pages, then pauses, very still.",
+            "referenceIds": [
+              "ref-park",
+              "ref-mira"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": null
+        }
+      ],
+      "qc": null,
+      "lettering": [],
+      "gapBefore": false
+    },
+    {
+      "id": "p21",
+      "number": 21,
+      "sceneId": "s5",
+      "script": {
+        "shot": "Close-up, tall, mostly empty page",
+        "inIt": "Book page",
+        "action": "One last line, freshly written, darker pencil.",
+        "expression": "—",
+        "text": "NOTE-H: Look up."
+      },
+      "size": {
+        "width": 900,
+        "height": 1350
+      },
+      "currentVersionId": "v-render",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m21-v-render.jpg",
+          "createdAt": "2026-12-07T08:18:34.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nTall close-up of the last page of a worn paperback with a faded plain blue cover: almost entirely empty cream paper, a few soft grey printed lines at the very top, a large empty area below. Soft sunlight, a quiet suspenseful emptiness.",
+            "referenceIds": [
+              "ref-park"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": null
+        }
+      ],
+      "qc": null,
+      "lettering": [
+        {
+          "id": "p21-t1",
+          "k": "ink",
+          "hand": "h",
+          "t": "Look up.",
+          "center": true,
+          "q": [
+            [
+              250,
+              420
+            ],
+            [
+              640,
+              470
+            ],
+            [
+              630,
+              590
+            ],
+            [
+              240,
+              540
+            ]
+          ]
+        }
+      ],
+      "gapBefore": true
+    },
+    {
+      "id": "p22",
+      "number": 22,
+      "sceneId": "s5",
+      "script": {
+        "shot": "Close-up",
+        "inIt": "Mira",
+        "action": "She lifts her head from the book.",
+        "expression": "surprised: wide eyes, lips parted",
+        "text": ""
+      },
+      "size": {
+        "width": 900,
+        "height": 900
+      },
+      "currentVersionId": "v-fix2",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "superseded",
+          "image": "/episodes/margin-notes/panels/m22-v-render.jpg",
+          "createdAt": "2026-12-07T08:18:48.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nClose-up on the park bench (image 1). Mira (image 2): young woman, jet black chin-length bob with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim black trousers, brown loafers. She lifts her head from the book, surprised: eyes wide, brows raised, lips parted.",
+            "referenceIds": [
+              "ref-park",
+              "ref-mira"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": "Replaced after quality control: The outside cover is plain beige, but the same book has a worn dusty-blue cloth cover in panels 4, 6, 7, 8 and others. Readers will think it is a different book."
+        },
+        {
+          "id": "v-fix1",
+          "label": "Fix 1",
+          "kind": "fix",
+          "origin": "ai",
+          "status": "rejected",
+          "image": "/episodes/margin-notes/panels/m22-v-fix1.jpg",
+          "createdAt": "2026-12-08",
+          "provenance": {
+            "engine": "GPT Image 2 masked edit via ComfyUI",
+            "model": "gpt-image-2",
+            "prompt": "GPT Image 2 (OpenAIGPTImage1), quality high, 1024x1024; prompt: recolour the boards and spine from plain beige to worn slate-blue cloth, keep pages, shape, outlines, hands, pencil, lighting, seed 22001",
+            "referenceIds": [
+              "ref-blue-book"
+            ],
+            "seed": 22001,
+            "mask": "quality-control/masks/m22_issue001_hard.png / _soft.png: book plus both hands to the cuffs",
+            "manual": false,
+            "note": null
+          },
+          "verdict": "Rejected. The editor reshaped the book and moved the hands; the right hand is cut off at the mask edge."
+        },
+        {
+          "id": "v-fix2",
+          "label": "Fix 2",
+          "kind": "fix",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m22-v-fix2.jpg",
+          "createdAt": "2026-12-08",
+          "provenance": {
+            "engine": "Local recolour script (no AI)",
+            "model": null,
+            "prompt": "No AI: comfy/scripts/Set-CoverColour.ps1 maps each cover pixel brightness onto the slate blue of the approved m07 cover (patch 150,770,40,40), so lines, shading and leaf shadows are kept exactly. Cover and skin hues are close (0.88 vs 1.05), so both hands were traced and kept, with a 3 px hue-tested band at their outlines.",
+            "referenceIds": [
+              "ref-blue-book"
+            ],
+            "seed": null,
+            "mask": "quality-control/masks/m22_issue001_v2_recolour.png (exact pixels recoloured)",
+            "manual": true,
+            "note": "Pixels changed outside the mask: 0 of 1,023,528 pixels (every pixel checked)"
+          },
+          "verdict": "Improved. Blue cover with the original shape, pages, hands and shading. Leftovers (low): a faint 1 px light rim along some finger outlines (reads as an edge highlight); smooth cover without cloth texture."
+        }
+      ],
+      "qc": {
+        "status": "APPROVED",
+        "score": 89,
+        "originalScore": 80,
+        "scores": {
+          "anatomy_hands": 18,
+          "object_geometry": 17,
+          "character_consistency": 19,
+          "perspective_composition": 14,
+          "visual_artifacts": 8,
+          "lighting_colour": 9,
+          "text_cleanliness": 4
+        },
+        "issues": [
+          {
+            "id": "issue_001",
+            "category": "continuity",
+            "severity": "high",
+            "object": "book cover colour",
+            "description": "The outside cover is plain beige, but the same book has a worn dusty-blue cloth cover in panels 4, 6, 7, 8 and others. Readers will think it is a different book.",
+            "fix": "Recolour the boards and spine to the worn slate-blue cloth of the reference, keeping the book shape, outlines, cream pages, hands and lighting.",
+            "location": {
+              "x": 0.19,
+              "y": 0.46,
+              "width": 0.35,
+              "height": 0.21
+            }
+          }
+        ],
+        "checkedOk": [
+          "Mira on model: black bob with blunt bangs, amber eyes, green hoodie",
+          "Both hands: five fingers each, natural grip on the boards",
+          "Book geometry: straight boards, believable spine and page block",
+          "No stray text, watermarks or bubbles"
+        ],
+        "approvedBy": "director (user), 2026-12-08: \"Approve all three\"",
+        "inspected": "2026-12-08"
+      },
+      "lettering": [],
+      "gapBefore": false
+    },
+    {
+      "id": "p23",
+      "number": 23,
+      "sceneId": "s5",
+      "script": {
+        "shot": "Extreme wide, tall reveal",
+        "inIt": "Mira (back, small), Hana (far, small)",
+        "action": "Over Mira's shoulder, across the lawn and the street: the café's big window. At the window table, a girl holds up a matching blue paperback and waves a pencil.",
+        "expression": "—",
+        "text": ""
+      },
+      "size": {
+        "width": 900,
+        "height": 1350
+      },
+      "currentVersionId": "v-render",
+      "versions": [
+        {
+          "id": "v-first",
+          "label": "First render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "superseded",
+          "image": "/episodes/margin-notes/panels/m23-v-first.jpg",
+          "createdAt": "2026-12-07T08:19:06.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nTall reveal shot over Mira's shoulder: Mira (image 3) seen from behind in the foreground, sitting on the park bench, black bob and dark green hoodie. Across the sunny lawn and the quiet street: the corner café with the green-and-cream striped awning and big front window (image 2). At the window table behind the glass sits Hana (image 4), small but recognisable, long wavy chestnut hair and cream turtleneck; she holds up a matching faded blue paperback and waves a pencil.",
+            "referenceIds": [
+              "ref-park",
+              "ref-cafe",
+              "ref-mira",
+              "ref-hana"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": "Re-rendered so Hana reads clearly at this size."
+        },
+        {
+          "id": "v-render",
+          "label": "Re-render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m23-v-render.jpg",
+          "createdAt": "2026-12-07T08:21:14.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nTall reveal shot over Mira's shoulder. Bottom of the frame: Mira (image 3) seen from behind, sitting on the wooden park bench, black bob and dark green hoodie, a faded blue paperback in her lap. Across a narrow strip of lawn and a quiet street, the corner café (image 2) fills the upper half of the frame: green-and-cream striped awning, big bright front window. Behind the glass at the round window table, Hana (image 4) is clearly visible and easy to read: long wavy chestnut-brown hair, cream ribbed turtleneck, a big happy smile; she holds up a matching faded blue paperback in one hand and waves a pencil high with the other. She is the focal point, lit by sunlight.",
+            "referenceIds": [
+              "ref-park",
+              "ref-cafe",
+              "ref-mira",
+              "ref-hana"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": null
+        }
+      ],
+      "qc": null,
+      "lettering": [],
+      "gapBefore": true
+    },
+    {
+      "id": "p24",
+      "number": 24,
+      "sceneId": "s5",
+      "script": {
+        "shot": "Medium-close",
+        "inIt": "Hana (behind the glass)",
+        "action": "Hana, closer, grinning, taps the pencil on the glass, then points to the empty chair across from her.",
+        "expression": "big happy smile",
+        "text": ""
+      },
+      "size": {
+        "width": 900,
+        "height": 900
+      },
+      "currentVersionId": "v-render",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m24-v-render.jpg",
+          "createdAt": "2026-12-07T08:19:24.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nMedium-close from outside the café window (image 1), looking in. Hana (image 2): young woman, long wavy chestnut-brown hair with swept side bangs, soft warm brown eyes, a small mole under her left eye, small gold hoop earrings, cream ribbed turtleneck sweater, long beige skirt, brown ankle boots. She sits at the round window table behind the glass, grinning a big happy smile, tapping a pencil on the glass and pointing to the empty chair across from her. a worn paperback with a faded plain blue cover lies on the table. Soft reflections of park trees on the glass.",
+            "referenceIds": [
+              "ref-cafe",
+              "ref-hana"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": null
+        }
+      ],
+      "qc": null,
+      "lettering": [],
+      "gapBefore": false
+    },
+    {
+      "id": "p25",
+      "number": 25,
+      "sceneId": "s6",
+      "script": {
+        "shot": "Medium",
+        "inIt": "Mira",
+        "action": "At the café's glass door, the blue book held to her chest, her hand on the handle. A hanging sign on the door.",
+        "expression": "nervous",
+        "text": "SIGN: OPEN"
+      },
+      "size": {
+        "width": 900,
+        "height": 900
+      },
+      "currentVersionId": "v-render",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m25-v-render.jpg",
+          "createdAt": "2026-12-07T08:19:40.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nMedium shot outside the corner café under the green-and-cream striped awning (images 1 and 2). Mira (image 3): young woman, jet black chin-length bob with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim black trousers, brown loafers. She stands at the glass-panelled wooden door, a worn paperback with a faded plain blue cover held to her chest, one hand on the door handle, nervous. A small blank sign hangs on the door.",
+            "referenceIds": [
+              "ref-park",
+              "ref-cafe",
+              "ref-mira"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": null
+        }
+      ],
+      "qc": null,
+      "lettering": [
+        {
+          "id": "p25-t1",
+          "k": "ink",
+          "hand": "sign",
+          "t": "OPEN",
+          "center": true,
+          "q": [
+            [
+              644,
+              186
+            ],
+            [
+              708,
+              185
+            ],
+            [
+              708,
+              226
+            ],
+            [
+              644,
+              227
+            ]
+          ]
+        }
+      ],
+      "gapBefore": false
+    },
+    {
+      "id": "p26",
+      "number": 26,
+      "sceneId": "s6",
+      "script": {
+        "shot": "Wide, inside the café",
+        "inIt": "Mira, Hana",
+        "action": "Sunlight through the big window. Hana nudges the empty chair out with her foot. Two cups are already on the table. Mira stays standing.",
+        "expression": "Hana delighted · Mira guarded",
+        "text": "SAY Hana: I ordered you tea. You looked like a tea person."
+      },
+      "size": {
+        "width": 900,
+        "height": 600
+      },
+      "currentVersionId": "v-fix2",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "superseded",
+          "image": "/episodes/margin-notes/panels/m26-v-render.jpg",
+          "createdAt": "2026-12-07T08:19:58.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nWide shot inside the café (image 1), sunlight pouring through the big front window. Hana (image 3): young woman, long wavy chestnut-brown hair with swept side bangs, soft warm brown eyes, a small mole under her left eye, small gold hoop earrings, cream ribbed turtleneck sweater, long beige skirt, brown ankle boots. She sits at the round window table and nudges the empty chair out with her foot, delighted; two cups of tea already wait on the table. Mira (image 2): young woman, jet black chin-length bob with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim black trousers, brown loafers. She stands beside the table holding a worn paperback with a faded plain blue cover, guarded.",
+            "referenceIds": [
+              "ref-cafe",
+              "ref-mira",
+              "ref-hana"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": "Replaced after quality control: The story beat is Hana pushing the chair out for Mira with her foot, but the chair sits square and tucked at the table and Hana's boot floats in the air beside its leg without touching it. It reads as Hana crossing her legs, not as an invitation."
+        },
+        {
+          "id": "v-fix1",
+          "label": "Fix 1",
+          "kind": "fix",
+          "origin": "ai",
+          "status": "rejected",
+          "image": "/episodes/margin-notes/panels/m26-v-fix1.jpg",
+          "createdAt": "2026-12-08",
+          "provenance": {
+            "engine": "GPT Image 2 masked edit via ComfyUI",
+            "model": "gpt-image-2",
+            "prompt": "GPT Image 2 (OpenAIGPTImage1), quality high, 1536x1024; prompt: slide and turn the empty chair toward Mira, Hana boot toe against its front leg, faint motion lines; seed 26001",
+            "referenceIds": [],
+            "seed": 26001,
+            "mask": "quality-control/masks/m26_issue001_hard.png / _soft.png: chair, floor and Hana boot up to the skirt hem",
+            "manual": false,
+            "note": null
+          },
+          "verdict": "Rejected. The chair turn reads well, but the redrawn boot is half see-through (table base shows through it), sits on the floor behind the pedestal and still does not touch the chair."
+        },
+        {
+          "id": "v-fix2",
+          "label": "Fix 2",
+          "kind": "fix",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m26-v-fix2.jpg",
+          "createdAt": "2026-12-08",
+          "provenance": {
+            "engine": "GPT Image 2 masked edit via ComfyUI",
+            "model": "gpt-image-2",
+            "prompt": "GPT Image 2 (OpenAIGPTImage1), quality high, 1536x1024; prompt: redraw only the chair, turned about 30 degrees toward Mira and slid out, its front leg touching the toe of the raised boot (kept outside the mask), faint motion lines; seed 26002",
+            "referenceIds": [],
+            "seed": 26002,
+            "mask": "quality-control/masks/m26_issue001_v2_hard.png / _soft.png: chair and floor only; Hana boot and skirt left out",
+            "manual": false,
+            "note": "Pixels changed outside the mask: 0 of 1,494,249 pixels (every pixel checked)"
+          },
+          "verdict": "Improved. The chair is pulled out and angled toward Mira, Hana original boot overlaps its front leg so the push reads, and three faint motion lines show it sliding. Leftovers (low): a faint ghost of the old top rail just above the new one and a slightly soft left end of the rail at the mask edge."
+        }
+      ],
+      "qc": {
+        "status": "APPROVED",
+        "score": 91,
+        "originalScore": 87,
+        "scores": {
+          "anatomy_hands": 18,
+          "object_geometry": 17,
+          "character_consistency": 19,
+          "perspective_composition": 14,
+          "visual_artifacts": 8,
+          "lighting_colour": 10,
+          "text_cleanliness": 5
+        },
+        "issues": [
+          {
+            "id": "issue_001",
+            "category": "composition",
+            "severity": "high",
+            "object": "empty chair and Hana's boot",
+            "description": "The story beat is Hana pushing the chair out for Mira with her foot, but the chair sits square and tucked at the table and Hana's boot floats in the air beside its leg without touching it. It reads as Hana crossing her legs, not as an invitation.",
+            "fix": "Slide the empty chair a little away from the table and angle its seat toward Mira; put Hana's boot toe against the chair's front leg; optionally add a few faint motion lines by the leg.",
+            "location": {
+              "x": 0.54,
+              "y": 0.59,
+              "width": 0.19,
+              "height": 0.38
+            }
+          }
+        ],
+        "checkedOk": [
+          "Mira on model: black bob with blunt bangs, amber eyes, green hoodie, blue book",
+          "Hana on model: long wavy auburn hair, cream knit and skirt, brown boots",
+          "Café matches the location bible: counter left, window table right, two cups",
+          "Hands: five fingers, natural grips",
+          "No stray text, watermarks or bubbles"
+        ],
+        "approvedBy": "director (user), 2026-12-08: \"Approve\"",
+        "inspected": "2026-12-08"
+      },
+      "lettering": [
+        {
+          "id": "p26-t1",
+          "k": "say",
+          "t": "I ordered you tea. You looked like a tea person.",
+          "r": 92,
+          "y": 3,
+          "pad": [
+            7,
+            9
+          ],
+          "sx": 80,
+          "sy": 38
+        }
+      ],
+      "gapBefore": false
+    },
+    {
+      "id": "p27",
+      "number": 27,
+      "sceneId": "s6",
+      "script": {
+        "shot": "Medium-close",
+        "inIt": "Mira, Hana",
+        "action": "Mira finally sits, setting the blue book on the table between them.",
+        "expression": "Mira small smile · Hana grin",
+        "text": "SAY Mira: …You really do read the last page first. · SAY Hana: Always. · CAPTION: Margin Notes · Episode 1 · end"
+      },
+      "size": {
+        "width": 900,
+        "height": 900
+      },
+      "currentVersionId": "v-render",
+      "versions": [
+        {
+          "id": "v-render",
+          "label": "Render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "accepted",
+          "image": "/episodes/margin-notes/panels/m27-v-render.jpg",
+          "createdAt": "2026-12-07T08:20:12.000Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nMedium-close at the café's window table (image 1). Mira (image 2): young woman, jet black chin-length bob with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim black trousers, brown loafers. She has just sat down and sets a worn paperback with a faded plain blue cover on the table between them, a small shy smile. Hana (image 3): young woman, long wavy chestnut-brown hair with swept side bangs, soft warm brown eyes, a small mole under her left eye, small gold hoop earrings, cream ribbed turtleneck sweater, long beige skirt, brown ankle boots. Across from her, she grins, chin resting on her hand. Two cups of tea, sunlight, the park visible through the window behind.",
+            "referenceIds": [
+              "ref-cafe",
+              "ref-mira",
+              "ref-hana"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": null
+        }
+      ],
+      "qc": null,
+      "lettering": [
+        {
+          "id": "p27-t1",
+          "k": "say",
+          "t": "…You really do read the last page first.",
+          "x": 26,
+          "y": 2,
+          "sx": 28,
+          "sy": 28
+        },
+        {
+          "id": "p27-t2",
+          "k": "say",
+          "t": "Always.",
+          "x": 76,
+          "y": 44,
+          "sx": 70,
+          "sy": 36
+        }
+      ],
+      "gapBefore": false
+    }
+  ],
+  "importedAt": "2026-12-09T05:12:56.022Z"
+}

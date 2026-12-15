@@ -1,0 +1,67 @@
+{
+  "panel_id": "m07",
+  "inspected": "2026-12-08",
+  "inspector": "Claude (in session), full panel plus book crop, against references/objects/blue_book_cover_m04.png; issue raised by the director",
+  "scene": "Mira on the park bench, frowning slightly as she reads the open book: '…Who writes in a book?'",
+  "status": "APPROVED",
+  "approved_by": "director (user), 2026-12-08: \"Approve both\"",
+  "approved_file": "panels/approved/m07.png (also now panels/m07.png; the original is in panels/originals/m07.png)",
+  "overall_score": 91,
+  "scores_note": "Scores are for the best candidate (attempt 2). The original scored 80 (character_consistency 12, lighting_colour 6).",
+  "scores": {
+    "anatomy_hands": 18,
+    "object_geometry": 17,
+    "character_consistency": 19,
+    "perspective_composition": 14,
+    "visual_artifacts": 9,
+    "lighting_colour": 10,
+    "text_cleanliness": 4
+  },
+  "best_candidate": "panels/candidates/m07_attempt2.png",
+  "attempt_log": [
+    {
+      "attempt": 1,
+      "date": "2026-12-08",
+      "fixes": "issue_001",
+      "engine": "OpenAI GPT Image 2 (OpenAIGPTImage1), quality high, 1024x1024, seed 7001; prompt: recolour the boards and spine to the worn slate-blue cloth of the reference, keep shape, outlines, fingers, pages and leaf shadows",
+      "mask": "quality-control/masks/m07_issue_001_hard.png / _soft.png, with both hands cut out of the mask",
+      "result": "panels/candidates/m07_attempt1.png (raw editor output: m07_attempt1_raw.png)",
+      "verdict": "Rejected. Cover is blue, but the finger cut-outs kept the original cream cover around both hands, leaving pale patches beside the fingers. The raw editor output itself was clean."
+    },
+    {
+      "attempt": 2,
+      "date": "2026-12-08",
+      "fixes": "issue_001",
+      "engine": "No new render: the attempt 1 raw output re-composited locally (comfy/scripts/Merge-MaskedImage.ps1)",
+      "mask": "quality-control/masks/m07_issue001_v2_soft.png: whole book plus both hands, feather 8",
+      "result": "panels/candidates/m07_attempt2.png",
+      "outside_mask_changed": "0 of 888,528 pixels (every pixel checked)",
+      "verdict": "Improved. Worn blue cloth cover and spine match the reference; hands keep five fingers and a natural grip (redrawn by the editor, very close to the original); no patches; no visible seam at the sleeves. No regressions found.",
+      "comparison": "quality-control/comparisons/m07_attempt2_before_after.png"
+    }
+  ],
+  "requires_correction": true,
+  "issues": [
+    {
+      "id": "issue_001",
+      "category": "continuity",
+      "severity": "high",
+      "confidence": 0.98,
+      "object": "book cover colour",
+      "location": { "x": 0.04, "y": 0.64, "width": 0.53, "height": 0.34 },
+      "description": "The outside cover is plain cream, but the same book has a worn dusty-blue cloth cover in panels 4, 6, 8 and others. Readers will think it is a different book.",
+      "correction_instruction": "Recolour the boards and spine to the worn slate-blue cloth of the reference, keeping the book shape, outlines, fingers and leaf shadows."
+    }
+  ],
+  "checked_ok": [
+    "Mira on model: black bob with blunt bangs, amber eyes, green hoodie",
+    "Hands: five fingers each, natural grip on the boards",
+    "Book geometry: straight boards, believable spine and open page fan",
+    "No stray text, watermarks or bubbles"
+  ],
+  "preserve": ["Mira's face, hair and expression", "hands and fingers", "page edges", "hoodie", "bench and background", "lighting"],
+  "recommendation": "Masked recolour of the cover (fingers and pages cut out of the mask).",
+  "correction_prompt": "See attempt_log.",
+  "attempts": 2,
+  "max_attempts": 3
+}

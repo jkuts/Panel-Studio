@@ -1,0 +1,599 @@
+﻿{
+    "4":  {
+              "class_type":  "CheckpointLoaderSimple",
+              "inputs":  {
+                             "ckpt_name":  "ManhwaStyleSDXLillusrious_NSFW+_v2.safetensors"
+                         }
+          },
+    "21":  {
+               "class_type":  "CLIPSetLastLayer",
+               "inputs":  {
+                              "clip":  [
+                                           "4",
+                                           1
+                                       ],
+                              "stop_at_clip_layer":  -2
+                          }
+           },
+    "41":  {
+               "class_type":  "IPAdapterModelLoader",
+               "inputs":  {
+                              "ipadapter_file":  "ip-adapter-plus_sdxl_vit-h.safetensors"
+                          }
+           },
+    "63":  {
+               "class_type":  "IPAdapterLoadEmbeds",
+               "inputs":  {
+                              "embeds":  "mara_pos.ipadpt"
+                          }
+           },
+    "64":  {
+               "class_type":  "IPAdapterLoadEmbeds",
+               "inputs":  {
+                              "embeds":  "mara_neg.ipadpt"
+                          }
+           },
+    "43":  {
+               "class_type":  "IPAdapterEmbeds",
+               "inputs":  {
+                              "weight_type":  "linear",
+                              "neg_embed":  [
+                                                "64",
+                                                0
+                                            ],
+                              "weight":  0.3,
+                              "pos_embed":  [
+                                                "63",
+                                                0
+                                            ],
+                              "end_at":  0.7,
+                              "ipadapter":  [
+                                                "41",
+                                                0
+                                            ],
+                              "embeds_scaling":  "V only",
+                              "model":  [
+                                            "4",
+                                            0
+                                        ],
+                              "start_at":  0.3
+                          }
+           },
+    "70":  {
+               "class_type":  "LoadImage",
+               "inputs":  {
+                              "image":  "mara_face.png"
+                          }
+           },
+    "71":  {
+               "class_type":  "ImageScale",
+               "inputs":  {
+                              "crop":  "center",
+                              "upscale_method":  "lanczos",
+                              "width":  1024,
+                              "height":  1024,
+                              "image":  [
+                                            "70",
+                                            0
+                                        ]
+                          }
+           },
+    "72":  {
+               "class_type":  "VAEEncode",
+               "inputs":  {
+                              "vae":  [
+                                          "4",
+                                          2
+                                      ],
+                              "pixels":  [
+                                             "75",
+                                             0
+                                         ]
+                          }
+           },
+    "50":  {
+               "class_type":  "PrimitiveStringMultiline",
+               "inputs":  {
+                              "value":  "solo, 1girl, jet black hair, short hair, bob cut, blunt bangs, dark brown eyes, pointed chin, bright mustard yellow rain cape, black shirt"
+                          }
+           },
+    "51":  {
+               "class_type":  "StringConcatenate",
+               "inputs":  {
+                              "string_a":  "masterpiece, best quality, webtoon, portrait, head and shoulders, looking at viewer, white background, simple background, detailed face, clean lineart, vivid colors, high contrast",
+                              "string_b":  [
+                                               "50",
+                                               0
+                                           ],
+                              "delimiter":  ", "
+                          }
+           },
+    "7":  {
+              "class_type":  "CLIPTextEncode",
+              "inputs":  {
+                             "clip":  [
+                                          "21",
+                                          0
+                                      ],
+                             "text":  "worst quality, low quality, 3d, realistic, lowres, bad anatomy, blurry, jpeg artifacts, text, speech bubble, watermark, signature, logo, scenery, multiple views, long hair, amber eyes, yellow eyes, glasses, emphasis lines, nsfw, nude, desaturated, muted colors, sepia, brown hair, beige"
+                         }
+          },
+    "110":  {
+                "class_type":  "PrimitiveStringMultiline",
+                "inputs":  {
+                               "value":  "neutral expression, relaxed eyes, calm, closed mouth"
+                           }
+            },
+    "111":  {
+                "class_type":  "StringConcatenate",
+                "inputs":  {
+                               "string_a":  [
+                                                "51",
+                                                0
+                                            ],
+                               "string_b":  [
+                                                "110",
+                                                0
+                                            ],
+                               "delimiter":  ", "
+                           }
+            },
+    "112":  {
+                "class_type":  "CLIPTextEncode",
+                "inputs":  {
+                               "clip":  [
+                                            "21",
+                                            0
+                                        ],
+                               "text":  [
+                                            "111",
+                                            0
+                                        ]
+                           }
+            },
+    "113":  {
+                "class_type":  "KSampler",
+                "inputs":  {
+                               "denoise":  0.72,
+                               "seed":  6201,
+                               "negative":  [
+                                                "7",
+                                                0
+                                            ],
+                               "cfg":  6,
+                               "sampler_name":  "euler_ancestral",
+                               "latent_image":  [
+                                                    "72",
+                                                    0
+                                                ],
+                               "scheduler":  "normal",
+                               "model":  [
+                                             "43",
+                                             0
+                                         ],
+                               "steps":  26,
+                               "positive":  [
+                                                "112",
+                                                0
+                                            ]
+                           }
+            },
+    "114":  {
+                "class_type":  "VAEDecode",
+                "inputs":  {
+                               "samples":  [
+                                               "113",
+                                               0
+                                           ],
+                               "vae":  [
+                                           "4",
+                                           2
+                                       ]
+                           }
+            },
+    "120":  {
+                "class_type":  "PrimitiveStringMultiline",
+                "inputs":  {
+                               "value":  "happy, big smile, smiling eyes, eyes crinkled, raised cheeks, open mouth"
+                           }
+            },
+    "121":  {
+                "class_type":  "StringConcatenate",
+                "inputs":  {
+                               "string_a":  [
+                                                "51",
+                                                0
+                                            ],
+                               "string_b":  [
+                                                "120",
+                                                0
+                                            ],
+                               "delimiter":  ", "
+                           }
+            },
+    "122":  {
+                "class_type":  "CLIPTextEncode",
+                "inputs":  {
+                               "clip":  [
+                                            "21",
+                                            0
+                                        ],
+                               "text":  [
+                                            "121",
+                                            0
+                                        ]
+                           }
+            },
+    "123":  {
+                "class_type":  "KSampler",
+                "inputs":  {
+                               "denoise":  0.72,
+                               "seed":  6201,
+                               "negative":  [
+                                                "7",
+                                                0
+                                            ],
+                               "cfg":  6,
+                               "sampler_name":  "euler_ancestral",
+                               "latent_image":  [
+                                                    "72",
+                                                    0
+                                                ],
+                               "scheduler":  "normal",
+                               "model":  [
+                                             "43",
+                                             0
+                                         ],
+                               "steps":  26,
+                               "positive":  [
+                                                "122",
+                                                0
+                                            ]
+                           }
+            },
+    "124":  {
+                "class_type":  "VAEDecode",
+                "inputs":  {
+                               "samples":  [
+                                               "123",
+                                               0
+                                           ],
+                               "vae":  [
+                                           "4",
+                                           2
+                                       ]
+                           }
+            },
+    "125":  {
+                "class_type":  "ImageStitch",
+                "inputs":  {
+                               "image1":  [
+                                              "114",
+                                              0
+                                          ],
+                               "direction":  "right",
+                               "match_image_size":  true,
+                               "spacing_color":  "white",
+                               "spacing_width":  24,
+                               "image2":  [
+                                              "124",
+                                              0
+                                          ]
+                           }
+            },
+    "130":  {
+                "class_type":  "PrimitiveStringMultiline",
+                "inputs":  {
+                               "value":  "sad, droopy eyes, raised inner eyebrows, teary eyes, looking down, frown"
+                           }
+            },
+    "131":  {
+                "class_type":  "StringConcatenate",
+                "inputs":  {
+                               "string_a":  [
+                                                "51",
+                                                0
+                                            ],
+                               "string_b":  [
+                                                "130",
+                                                0
+                                            ],
+                               "delimiter":  ", "
+                           }
+            },
+    "132":  {
+                "class_type":  "CLIPTextEncode",
+                "inputs":  {
+                               "clip":  [
+                                            "21",
+                                            0
+                                        ],
+                               "text":  [
+                                            "131",
+                                            0
+                                        ]
+                           }
+            },
+    "133":  {
+                "class_type":  "KSampler",
+                "inputs":  {
+                               "denoise":  0.72,
+                               "seed":  6201,
+                               "negative":  [
+                                                "7",
+                                                0
+                                            ],
+                               "cfg":  6,
+                               "sampler_name":  "euler_ancestral",
+                               "latent_image":  [
+                                                    "72",
+                                                    0
+                                                ],
+                               "scheduler":  "normal",
+                               "model":  [
+                                             "43",
+                                             0
+                                         ],
+                               "steps":  26,
+                               "positive":  [
+                                                "132",
+                                                0
+                                            ]
+                           }
+            },
+    "134":  {
+                "class_type":  "VAEDecode",
+                "inputs":  {
+                               "samples":  [
+                                               "133",
+                                               0
+                                           ],
+                               "vae":  [
+                                           "4",
+                                           2
+                                       ]
+                           }
+            },
+    "135":  {
+                "class_type":  "ImageStitch",
+                "inputs":  {
+                               "image1":  [
+                                              "125",
+                                              0
+                                          ],
+                               "direction":  "right",
+                               "match_image_size":  true,
+                               "spacing_color":  "white",
+                               "spacing_width":  24,
+                               "image2":  [
+                                              "134",
+                                              0
+                                          ]
+                           }
+            },
+    "140":  {
+                "class_type":  "PrimitiveStringMultiline",
+                "inputs":  {
+                               "value":  "angry, narrowed eyes, glaring, deeply furrowed brows, clenched teeth"
+                           }
+            },
+    "141":  {
+                "class_type":  "StringConcatenate",
+                "inputs":  {
+                               "string_a":  [
+                                                "51",
+                                                0
+                                            ],
+                               "string_b":  [
+                                                "140",
+                                                0
+                                            ],
+                               "delimiter":  ", "
+                           }
+            },
+    "142":  {
+                "class_type":  "CLIPTextEncode",
+                "inputs":  {
+                               "clip":  [
+                                            "21",
+                                            0
+                                        ],
+                               "text":  [
+                                            "141",
+                                            0
+                                        ]
+                           }
+            },
+    "143":  {
+                "class_type":  "KSampler",
+                "inputs":  {
+                               "denoise":  0.72,
+                               "seed":  6201,
+                               "negative":  [
+                                                "7",
+                                                0
+                                            ],
+                               "cfg":  6,
+                               "sampler_name":  "euler_ancestral",
+                               "latent_image":  [
+                                                    "72",
+                                                    0
+                                                ],
+                               "scheduler":  "normal",
+                               "model":  [
+                                             "43",
+                                             0
+                                         ],
+                               "steps":  26,
+                               "positive":  [
+                                                "142",
+                                                0
+                                            ]
+                           }
+            },
+    "144":  {
+                "class_type":  "VAEDecode",
+                "inputs":  {
+                               "samples":  [
+                                               "143",
+                                               0
+                                           ],
+                               "vae":  [
+                                           "4",
+                                           2
+                                       ]
+                           }
+            },
+    "145":  {
+                "class_type":  "ImageStitch",
+                "inputs":  {
+                               "image1":  [
+                                              "135",
+                                              0
+                                          ],
+                               "direction":  "right",
+                               "match_image_size":  true,
+                               "spacing_color":  "white",
+                               "spacing_width":  24,
+                               "image2":  [
+                                              "144",
+                                              0
+                                          ]
+                           }
+            },
+    "150":  {
+                "class_type":  "PrimitiveStringMultiline",
+                "inputs":  {
+                               "value":  "surprised, wide open eyes, small pupils, raised eyebrows, open mouth"
+                           }
+            },
+    "151":  {
+                "class_type":  "StringConcatenate",
+                "inputs":  {
+                               "string_a":  [
+                                                "51",
+                                                0
+                                            ],
+                               "string_b":  [
+                                                "150",
+                                                0
+                                            ],
+                               "delimiter":  ", "
+                           }
+            },
+    "152":  {
+                "class_type":  "CLIPTextEncode",
+                "inputs":  {
+                               "clip":  [
+                                            "21",
+                                            0
+                                        ],
+                               "text":  [
+                                            "151",
+                                            0
+                                        ]
+                           }
+            },
+    "153":  {
+                "class_type":  "KSampler",
+                "inputs":  {
+                               "denoise":  0.72,
+                               "seed":  6201,
+                               "negative":  [
+                                                "7",
+                                                0
+                                            ],
+                               "cfg":  6,
+                               "sampler_name":  "euler_ancestral",
+                               "latent_image":  [
+                                                    "72",
+                                                    0
+                                                ],
+                               "scheduler":  "normal",
+                               "model":  [
+                                             "43",
+                                             0
+                                         ],
+                               "steps":  26,
+                               "positive":  [
+                                                "152",
+                                                0
+                                            ]
+                           }
+            },
+    "154":  {
+                "class_type":  "VAEDecode",
+                "inputs":  {
+                               "samples":  [
+                                               "153",
+                                               0
+                                           ],
+                               "vae":  [
+                                           "4",
+                                           2
+                                       ]
+                           }
+            },
+    "155":  {
+                "class_type":  "ImageStitch",
+                "inputs":  {
+                               "image1":  [
+                                              "145",
+                                              0
+                                          ],
+                               "direction":  "right",
+                               "match_image_size":  true,
+                               "spacing_color":  "white",
+                               "spacing_width":  24,
+                               "image2":  [
+                                              "154",
+                                              0
+                                          ]
+                           }
+            },
+    "9":  {
+              "class_type":  "SaveImage",
+              "inputs":  {
+                             "images":  [
+                                            "155",
+                                            0
+                                        ],
+                             "filename_prefix":  "dungeon/characters/mara_expression_sheet"
+                         }
+          },
+    "73":  {
+               "class_type":  "LoadImage",
+               "inputs":  {
+                              "image":  "mara_turnaround.png"
+                          }
+           },
+    "74":  {
+               "class_type":  "ImageCrop",
+               "inputs":  {
+                              "x":  162,
+                              "y":  0,
+                              "width":  196,
+                              "height":  196,
+                              "image":  [
+                                            "73",
+                                            0
+                                        ]
+                          }
+           },
+    "75":  {
+               "class_type":  "ColorTransfer",
+               "inputs":  {
+                              "method":  "reinhard_lab",
+                              "image_ref":  [
+                                                "74",
+                                                0
+                                            ],
+                              "source_stats":  "per_frame",
+                              "strength":  1,
+                              "image_target":  [
+                                                   "71",
+                                                   0
+                                               ]
+                          }
+           }
+}

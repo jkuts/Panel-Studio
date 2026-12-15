@@ -1,0 +1,749 @@
+﻿{
+    "last_node_id":  21,
+    "last_link_id":  17,
+    "nodes":  [
+                  {
+                      "id":  4,
+                      "type":  "CheckpointLoaderSimple",
+                      "pos":  [
+                                  40,
+                                  40
+                              ],
+                      "size":  [
+                                   320,
+                                   164
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  0,
+                      "mode":  0,
+                      "inputs":  [
+
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "MODEL",
+                                          "type":  "MODEL",
+                                          "links":  [
+                                                        10
+                                                    ],
+                                          "slot_index":  0
+                                      },
+                                      {
+                                          "name":  "CLIP",
+                                          "type":  "CLIP",
+                                          "links":  [
+                                                        17
+                                                    ],
+                                          "slot_index":  1
+                                      },
+                                      {
+                                          "name":  "VAE",
+                                          "type":  "VAE",
+                                          "links":  [
+                                                        9,
+                                                        15
+                                                    ],
+                                          "slot_index":  2
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "CheckpointLoaderSimple"
+                                     },
+                      "widgets_values":  [
+                                             "prefect_pony_v6.fp16.safetensors"
+                                         ]
+                  },
+                  {
+                      "id":  5,
+                      "type":  "EmptyLatentImage",
+                      "pos":  [
+                                  40,
+                                  264
+                              ],
+                      "size":  [
+                                   320,
+                                   164
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  1,
+                      "mode":  0,
+                      "inputs":  [
+
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "LATENT",
+                                          "type":  "LATENT",
+                                          "links":  [
+                                                        13
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "EmptyLatentImage"
+                                     },
+                      "widgets_values":  [
+                                             1344,
+                                             768,
+                                             1
+                                         ]
+                  },
+                  {
+                      "id":  10,
+                      "type":  "LoadImage",
+                      "pos":  [
+                                  40,
+                                  488
+                              ],
+                      "size":  [
+                                   320,
+                                   380
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  2,
+                      "mode":  0,
+                      "inputs":  [
+
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "IMAGE",
+                                          "type":  "IMAGE",
+                                          "links":  [
+                                                        3
+                                                    ],
+                                          "slot_index":  0
+                                      },
+                                      {
+                                          "name":  "MASK",
+                                          "type":  "MASK",
+                                          "links":  [
+
+                                                    ],
+                                          "slot_index":  1
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "LoadImage"
+                                     },
+                      "widgets_values":  [
+                                             "turnaround_3view_pose.png",
+                                             "image"
+                                         ],
+                      "title":  "Turnaround pose template"
+                  },
+                  {
+                      "id":  13,
+                      "type":  "ControlNetLoader",
+                      "pos":  [
+                                  40,
+                                  928
+                              ],
+                      "size":  [
+                                   320,
+                                   112
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  3,
+                      "mode":  0,
+                      "inputs":  [
+
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "CONTROL_NET",
+                                          "type":  "CONTROL_NET",
+                                          "links":  [
+                                                        4
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "ControlNetLoader"
+                                     },
+                      "widgets_values":  [
+                                             "controlnetxlCNXL_xinsirCnUnionPromax.safetensors"
+                                         ]
+                  },
+                  {
+                      "id":  11,
+                      "type":  "ImageScale",
+                      "pos":  [
+                                  500,
+                                  40
+                              ],
+                      "size":  [
+                                   320,
+                                   190
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  4,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "image",
+                                         "type":  "IMAGE",
+                                         "link":  3
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "IMAGE",
+                                          "type":  "IMAGE",
+                                          "links":  [
+                                                        8
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "ImageScale"
+                                     },
+                      "widgets_values":  [
+                                             "lanczos",
+                                             1344,
+                                             768,
+                                             "disabled"
+                                         ]
+                  },
+                  {
+                      "id":  14,
+                      "type":  "SetUnionControlNetType",
+                      "pos":  [
+                                  500,
+                                  290
+                              ],
+                      "size":  [
+                                   320,
+                                   112
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  5,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "control_net",
+                                         "type":  "CONTROL_NET",
+                                         "link":  4
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "CONTROL_NET",
+                                          "type":  "CONTROL_NET",
+                                          "links":  [
+                                                        7
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "SetUnionControlNetType"
+                                     },
+                      "widgets_values":  [
+                                             "openpose"
+                                         ]
+                  },
+                  {
+                      "id":  21,
+                      "type":  "CLIPSetLastLayer",
+                      "pos":  [
+                                  500,
+                                  462
+                              ],
+                      "size":  [
+                                   320,
+                                   112
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  6,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "clip",
+                                         "type":  "CLIP",
+                                         "link":  17
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "CLIP",
+                                          "type":  "CLIP",
+                                          "links":  [
+                                                        1,
+                                                        2
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "CLIPSetLastLayer"
+                                     },
+                      "widgets_values":  [
+                                             -2
+                                         ]
+                  },
+                  {
+                      "id":  6,
+                      "type":  "CLIPTextEncode",
+                      "pos":  [
+                                  960,
+                                  40
+                              ],
+                      "size":  [
+                                   420,
+                                   180
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  7,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "clip",
+                                         "type":  "CLIP",
+                                         "link":  1
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "CONDITIONING",
+                                          "type":  "CONDITIONING",
+                                          "links":  [
+                                                        5
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "CLIPTextEncode"
+                                     },
+                      "widgets_values":  [
+                                             "score_9, score_8_up, score_7_up, source_anime, reference sheet, character sheet, three views, from front, from side, from behind, full body, standing, 1girl, (black hair:1.3), short hair, bob cut, blunt bangs, amber eyes, fair skin, oversized dark green hoodie, black pants, brown shoes, white background, simple background, clean lineart, flat colors"
+                                         ],
+                      "title":  "Positive (score tags + bible + sheet terms)"
+                  },
+                  {
+                      "id":  7,
+                      "type":  "CLIPTextEncode",
+                      "pos":  [
+                                  960,
+                                  280
+                              ],
+                      "size":  [
+                                   420,
+                                   180
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  8,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "clip",
+                                         "type":  "CLIP",
+                                         "link":  2
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "CONDITIONING",
+                                          "type":  "CONDITIONING",
+                                          "links":  [
+                                                        6
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "CLIPTextEncode"
+                                     },
+                      "widgets_values":  [
+                                             "score_6, score_5, score_4, source_pony, source_furry, source_cartoon, 3d, realistic, lowres, bad anatomy, bad hands, extra fingers, blurry, jpeg artifacts, text, speech bubble, watermark, signature, logo, scenery, detailed background, shadow, different outfits, extra figures, head only, portrait, upper body, close-up, chibi"
+                                         ]
+                  },
+                  {
+                      "id":  15,
+                      "type":  "ControlNetApplyAdvanced",
+                      "pos":  [
+                                  1420,
+                                  40
+                              ],
+                      "size":  [
+                                   320,
+                                   268
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  9,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "positive",
+                                         "type":  "CONDITIONING",
+                                         "link":  5
+                                     },
+                                     {
+                                         "name":  "negative",
+                                         "type":  "CONDITIONING",
+                                         "link":  6
+                                     },
+                                     {
+                                         "name":  "control_net",
+                                         "type":  "CONTROL_NET",
+                                         "link":  7
+                                     },
+                                     {
+                                         "name":  "image",
+                                         "type":  "IMAGE",
+                                         "link":  8
+                                     },
+                                     {
+                                         "name":  "vae",
+                                         "type":  "VAE",
+                                         "link":  9
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "positive",
+                                          "type":  "CONDITIONING",
+                                          "links":  [
+                                                        11
+                                                    ],
+                                          "slot_index":  0
+                                      },
+                                      {
+                                          "name":  "negative",
+                                          "type":  "CONDITIONING",
+                                          "links":  [
+                                                        12
+                                                    ],
+                                          "slot_index":  1
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "ControlNetApplyAdvanced"
+                                     },
+                      "widgets_values":  [
+                                             0.75,
+                                             0.0,
+                                             0.8
+                                         ],
+                      "title":  "Lock layout (pose strength)"
+                  },
+                  {
+                      "id":  3,
+                      "type":  "KSampler",
+                      "pos":  [
+                                  1880,
+                                  40
+                              ],
+                      "size":  [
+                                   320,
+                                   346
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  10,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "model",
+                                         "type":  "MODEL",
+                                         "link":  10
+                                     },
+                                     {
+                                         "name":  "positive",
+                                         "type":  "CONDITIONING",
+                                         "link":  11
+                                     },
+                                     {
+                                         "name":  "negative",
+                                         "type":  "CONDITIONING",
+                                         "link":  12
+                                     },
+                                     {
+                                         "name":  "latent_image",
+                                         "type":  "LATENT",
+                                         "link":  13
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "LATENT",
+                                          "type":  "LATENT",
+                                          "links":  [
+                                                        14
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "KSampler"
+                                     },
+                      "widgets_values":  [
+                                             3101,
+                                             "fixed",
+                                             28,
+                                             6.5,
+                                             "euler_ancestral",
+                                             "normal",
+                                             1
+                                         ]
+                  },
+                  {
+                      "id":  8,
+                      "type":  "VAEDecode",
+                      "pos":  [
+                                  2340,
+                                  40
+                              ],
+                      "size":  [
+                                   320,
+                                   112
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  11,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "samples",
+                                         "type":  "LATENT",
+                                         "link":  14
+                                     },
+                                     {
+                                         "name":  "vae",
+                                         "type":  "VAE",
+                                         "link":  15
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "IMAGE",
+                                          "type":  "IMAGE",
+                                          "links":  [
+                                                        16
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "VAEDecode"
+                                     },
+                      "widgets_values":  [
+
+                                         ]
+                  },
+                  {
+                      "id":  9,
+                      "type":  "SaveImage",
+                      "pos":  [
+                                  2800,
+                                  40
+                              ],
+                      "size":  [
+                                   320,
+                                   380
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  12,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "images",
+                                         "type":  "IMAGE",
+                                         "link":  16
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "images",
+                                          "type":  "IMAGE",
+                                          "links":  [
+
+                                                    ],
+                                          "slot_index":  0
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "SaveImage"
+                                     },
+                      "widgets_values":  [
+                                             "panelstudio/characters/turnaround"
+                                         ]
+                  }
+              ],
+    "links":  [
+                  [
+                      1,
+                      21,
+                      0,
+                      6,
+                      0,
+                      "CLIP"
+                  ],
+                  [
+                      2,
+                      21,
+                      0,
+                      7,
+                      0,
+                      "CLIP"
+                  ],
+                  [
+                      3,
+                      10,
+                      0,
+                      11,
+                      0,
+                      "IMAGE"
+                  ],
+                  [
+                      4,
+                      13,
+                      0,
+                      14,
+                      0,
+                      "CONTROL_NET"
+                  ],
+                  [
+                      5,
+                      6,
+                      0,
+                      15,
+                      0,
+                      "CONDITIONING"
+                  ],
+                  [
+                      6,
+                      7,
+                      0,
+                      15,
+                      1,
+                      "CONDITIONING"
+                  ],
+                  [
+                      7,
+                      14,
+                      0,
+                      15,
+                      2,
+                      "CONTROL_NET"
+                  ],
+                  [
+                      8,
+                      11,
+                      0,
+                      15,
+                      3,
+                      "IMAGE"
+                  ],
+                  [
+                      9,
+                      4,
+                      2,
+                      15,
+                      4,
+                      "VAE"
+                  ],
+                  [
+                      10,
+                      4,
+                      0,
+                      3,
+                      0,
+                      "MODEL"
+                  ],
+                  [
+                      11,
+                      15,
+                      0,
+                      3,
+                      1,
+                      "CONDITIONING"
+                  ],
+                  [
+                      12,
+                      15,
+                      1,
+                      3,
+                      2,
+                      "CONDITIONING"
+                  ],
+                  [
+                      13,
+                      5,
+                      0,
+                      3,
+                      3,
+                      "LATENT"
+                  ],
+                  [
+                      14,
+                      3,
+                      0,
+                      8,
+                      0,
+                      "LATENT"
+                  ],
+                  [
+                      15,
+                      4,
+                      2,
+                      8,
+                      1,
+                      "VAE"
+                  ],
+                  [
+                      16,
+                      8,
+                      0,
+                      9,
+                      0,
+                      "IMAGE"
+                  ],
+                  [
+                      17,
+                      4,
+                      1,
+                      21,
+                      0,
+                      "CLIP"
+                  ]
+              ],
+    "groups":  [
+
+               ],
+    "config":  {
+
+               },
+    "extra":  {
+
+              },
+    "version":  0.4
+}

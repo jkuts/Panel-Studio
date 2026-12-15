@@ -1,0 +1,8 @@
+{
+  "40": {"class_type": "CLIPVisionLoader", "inputs": {"clip_name": "model.safetensors"}},
+  "41": {"class_type": "IPAdapterModelLoader", "inputs": {"ipadapter_file": "ip-adapter-plus_sdxl_vit-h.safetensors"}},
+  "42": {"class_type": "LoadImage", "inputs": {"image": "test-mira_ref_face.png"}},
+  "60": {"class_type": "IPAdapterEncoder", "inputs": {"ipadapter": ["41", 0], "image": ["42", 0], "clip_vision": ["40", 0], "weight": 1.0}},
+  "61": {"class_type": "IPAdapterSaveEmbeds", "inputs": {"embeds": ["60", 0], "filename_prefix": "test-mira_pos"}},
+  "62": {"class_type": "IPAdapterSaveEmbeds", "inputs": {"embeds": ["60", 1], "filename_prefix": "test-mira_neg"}}
+}

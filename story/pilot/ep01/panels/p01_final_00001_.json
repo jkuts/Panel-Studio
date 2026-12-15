@@ -1,0 +1,15 @@
+﻿{
+    "panel":  "p01",
+    "stage":  "finish",
+    "workflow":  "panel_finish",
+    "sketch":  "ep01_p01_sketch.png",
+    "sketch_source":  "synthetic (make_sketch, see sketches/README.md)",
+    "character":  null,
+    "ipadapter_weight":  0,
+    "seed":  11001,
+    "model":  "prefect_pony_v6.fp16.safetensors",
+    "controlnet":  "xinsir union promax, lineart 0.65 / end 0.8",
+    "prompt":  "score_9, score_8_up, score_7_up, source_anime, scenery, no humans, small city park seen from above, high angle, apartment towers, large leafy tree, old iron street lamp, wooden park bench, wooden crate of books beside the bench, paved path, bushes, afternoon sunlight, dappled light, clean lineart, cel shading",
+    "negative":  "score_6, score_5, score_4, source_pony, source_furry, source_cartoon, 3d, realistic, lowres, bad anatomy, bad hands, extra fingers, blurry, jpeg artifacts, grainy, sketch, monochrome, text, speech bubble, watermark, signature, logo, people, 1girl, 1boy",
+    "created":  "2026-12-01T13:13:08"
+}

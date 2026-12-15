@@ -1,0 +1,146 @@
+# Decision log
+
+Newest first. One entry per decision: what, why, who decided.
+
+## 2026-12-15: Rebuild the app from the hi-fi Classic designs
+- **Decision:** Start a new app in `app/`, built from the 42 hi-fi Classic mockups in `Panel Studio X.pen`. The old app is saved first and moved to `app-v1/`. Only the data model, the Margin Notes import, lettering and the reader test carry over. Classic is the only theme. Every screen runs on ready-made Margin Notes demo data; live ComfyUI and LLM come later. shadcn/ui + Tailwind + Lucide match the Pencil kit. Plan and milestones: `docs/case-study/app-rebuild.md`.
+- **Why:** The old app follows the pre-redesign tab layout and dark-first tokens and has no screens for most of the journey, so restyling it would replace most of it anyway. Demo data lets the whole flow be clicked through without the PC and the T7 drive.
+- **Trade-off:** M0–M8 screens are rebuilt rather than reused. Classic replaces the "art screens stay dark" rule from 2026-12-09 and the dark-first default in the design-system skill.
+- **Decided by:** user
+
+## 2026-12-10: App UI moves to shadcn/ui
+- **Decision:** Build the app's components on shadcn/ui (Radix primitives + Tailwind), restyled with the Panel Studio tokens, for the hi-fi prototype. Replaces the hand-built components and CSS modules in `app/src/components/ui/`.
+- **Why:** A modern, calm look that we fully own (the components are copied into the project and edited), so the Panel Studio look and the AI-provenance patterns sit on top instead of competing with a library's style. Radix gives keyboard and screen-reader behaviour for menus, dialogs, popovers and tooltips. Matching Figma kits exist for the hi-fi screens.
+- **Considered:** HeroUI (polished out of the box, but its rounded, playful style competes with ours and deep changes fight the package); Radix Themes, Mantine (more generic); keeping plain CSS with Radix primitives only (less migration, but fewer ready parts).
+- **Trade-off:** Adds Tailwind and a migration of 14 components used by 19 files. The tokens, `--ai` reserved for AI, and the dark-first workspace stay as they are.
+- **Decided by:** user
+
+## 2026-12-10: "Create with AI" places use a local background workflow
+- **Decision:** The Places and props step (wireframe 15a) renders empty backgrounds with `comfy/workflows/place_background` (local, free): description + view + time of day + optional layout sketch → 4 people-free options; the picked one becomes the place's reference. Manhwa Illustrious checkpoint, sketch through ControlNet Union scribble 0.6 (end 0.6), palette matched to the approved café reference. The 4 options are rendered one after another in one run (~33 s each, ~40 s with a sketch, RTX 2070).
+- **Why:** Tested on the *Margin Notes* secondhand bookshop. Without a sketch it gave 4 consistent bookshops (counter, register, armchair, shelves, plants, lamps); with a synthetic layout sketch the room layout followed the drawing in all 4. A true batch of 4 overflowed 8 GB (~60 s each). An IPAdapter style reference from the café image tinted everything yellow and flattened it, so palette matching is done by colour transfer instead.
+- **Trade-off:** Flatter and less detailed than the GPT Image locations the episode was drawn with; good enough to judge layout and mood, and complex locations can still come from the GPT route (2026-12-07). Small sketched objects can be misread (a counter box became a sofa). Evening and night presets tested the same day (wide view, ~25–28 s per image): evening gives sunset skies and long sun patches, night gives dark blue windows and lamp-lit rooms, all people-free. Lighting words in the description fight the preset, so the description should leave light to the time setting. Night rooms stay fairly bright because the palette match pulls toward the daytime café reference; the user kept them as is. Close-up and outside views are untested.
+- **Decided by:** user (approved the results 2026-12-10); workflow by Claude. Candidates in `story/margin-notes/locations/bookshop/candidates/`.
+
+## 2026-12-08: Panel quality control setup (from the user's QC guide)
+- **What:** Claude inspects panels in session for the m06 pilot; corrections use GPT Image 2 with a mask (only the defect region changes); at most 3 attempts per panel, then manual review, asking before any batch; dialogue text is 24 units. Phase 1 findings: `docs/quality-control-phase1.md`.
+- **Why:** Free, visible inspection for the pilot. GPT Image 2.6 has no mask input, and the mask protects the rest of the art. The attempt cap keeps credits bounded. 24 is the guide's phone-readable size.
+- **Who:** User chose all four (recommended options).
+
+## 2026-12-02: Dungeon Delivery Service uses the Manhwa Style Illustrious look
+- **Decision:** The pilot renders with `ManhwaStyleSDXLillusrious_NSFW+_v2` (style B in the bake-off), **without** the manhwa-style LoRA. Mara's approved design: bake-off B, seed 5101. Prefect Pony stays installed for other work.
+- **Why:** B gave the most grounded, consistent design (a hip-length rain cape rather than a heroic cape) and suits the story's everyday tone. The LoRA changed almost nothing. The user looked at a Pony-color version (same design, brighter colors) and chose to stay with B.
+- **Open:** the action-panel test (ep 1 panel 9) still has to confirm B holds up in motion.
+- **Decided by:** user
+
+## 2026-12-02: Episode 1 script locked (25 panels)
+- **Decision:** Lock `story/dungeon-delivery/03-script-ep01.md` after six changes: power-introduction close-ups, Mara's dry joke, Oren's clean intro, the Stairback planted early, a kitchen establishing shot, a merged quiet beat.
+- **Why:** Clearer storytelling (each power gets a moment, the tone gets its humor) and an easier render: the panels combining two characters, the creature and an effect drop from 3 to 1, and the reference panels (stairwell, kitchen, hook, brace, creature) are now explicit.
+- **Decided by:** user (changes proposed by Claude)
+
+## 2026-12-01: Pilot story is "Dungeon Delivery Service" (action fantasy)
+- **Decision:** The demo pilot is *Dungeon Delivery Service* (idea and prose in `story/dungeon-delivery/`), kept as warm action fantasy with **no regression twist**. Supersedes *Margin Notes* and *The Table by the Window* (kept on file).
+- **Why:** The user chose action fantasy on purpose as the hardest genre for AI, to stress-test and rebuild the pipeline. The story keeps action to a few key panels, has two very distinct characters, simple single-color powers, three reusable locations, and a tall stairwell that suits vertical scroll.
+- **Known hard targets:** the Stairback (an original creature disguised as stairs), the multi-element action panel, consistent hook/brace effects.
+- **Decided by:** user
+
+## 2026-12-01: Panel Studio is a webtoon prototyping tool
+- **Decision:** Reposition from "AI production tool for creators" to **"prototype a webtoon before you commit to making it."** Primary users: storytellers who need to show a story (writers, novelists, solo creators); secondary: PDs, editors, adaptation studios. Production help for artists becomes the longer-term vision.
+- **Why:** The industry commits months of art (or a studio team) before knowing if a story works. A prototype is a test, so the AI-replaces-artists objection mostly goes away, the quality bar suits today's AI, and testing with readers adds the data-validation part of product work. The user is the target persona.
+- **Kept:** everything built (character bible, sketch → render, draft/finish, repaint, strip). New in the flow: style options, shareable preview + reader signals, handoff export.
+- **Risk:** demand is a hypothesis → added prototyping questions to the interview plan.
+- **Decided by:** user
+
+## 2026-12-01: The story's book exchange is a wooden crate, not a box on a post
+- **Decision:** Replace the "little free library box on a post" with a **wooden crate of free books** beside the bench, plus a sign *TAKE ONE · LEAVE ONE* lettered on the text layer.
+- **Why:** Prefect Pony couldn't draw the box at the right scale (five tries: a full-size house, a library room, building doors). The crate rendered correctly first try. Same story function: take one, leave one, notes passed through it.
+- **Trade-off:** The story adapted to the tool's limits. Fine for a demo pilot; in production a creator would sketch the prop. That's an honest case-study point about where human sketches are needed.
+- **Decided by:** user
+
+## 2026-12-01: Pilot story is "Margin Notes"
+- **Decision:** Demo pilot is *Margin Notes*, a slice-of-life with a gentle mystery: Mira writes back to a stranger's pencil notes in a free-library book; ep 1 ends with "Look up." and the reveal of Hana. 24 panels. Series bible and ep 1 breakdown in `story/pilot/`.
+- **Why:** Reuses tested assets (Mira's bible, the park bench, reading poses). Low-action and expression-driven, which suits mannequin sketches and the 8 GB pipeline. The handwritten notes make the translatable text layer a visible story element.
+- **Considered:** "Bench 47" (comedy), "Ink After Dark" (urban fantasy; riskier for consistency).
+- **Decided by:** user
+
+## 2026-11-30: Prefect Pony XL for all rendering
+- **Decision:** Every workflow (panels, character sheets, expressions, text-to-panel) uses Prefect Pony XL with Pony settings. Illustrious is retired from the pipeline.
+- **Why:** Side-by-side on a real pencil sketch, Pony matched the target look (crisp lines, polished lighting) and was more faithful to the drawing. One model keeps style consistent across bible and panels.
+- **Trade-off accepted:** ~160 s per upscaled panel vs ~60 s. The app must queue renders and keep the creator working meanwhile.
+- **Considered:** Illustrious for drafts + Pony for finals. Rejected: two looks in one project, and drafts wouldn't predict the final.
+- **Decided by:** user
+
+## 2026-11-30: Sketch → render is the headline feature
+- **Decision:** Panel rendering is built around the artist's own sketch driving composition (ControlNet lineart/scribble), not text-to-image.
+- **Why:** Positions AI as labor-saving, not art-replacing, which is the main concern of creators and webtoon platforms. Mirrors Naver's AI Painter approach (creator directs, AI fills).
+- **Note:** The user doesn't draw, so test sketches come from line-art extraction of generated images and simple in-app sketches.
+- **Decided by:** user
+
+## 2026-11-30: Focus on the creator workflow first
+- **Decision:** Build the creator-side tool before reader-side features (character chat, discovery).
+- **Why:** Matches creator-tool hiring (CANVAS, AI Painter, auto-translation) and best demonstrates design judgment about AI.
+- **Decided by:** user
+
+## 2026-11-30: Generalised portfolio, not company-specific
+- **Decision:** No real company IP or branding; original story and characters.
+- **Decided by:** user
+
+## 2026-12-07: Location concepts come from ChatGPT by hand, styled locally
+- **Decision:** Complex locations (stairwell, kitchen) are drafted in ChatGPT under the user's existing subscription, saved into the ComfyUI input folder, and redrawn in the episode's style with `creature_sheet_from_concept`.
+- **Why:** The local manhwa model can't invent unusual layouts (the stairwell's open shaft) and its scenes look generic; a two-pass clean-up helped little and was about 7× slower on 8 GB. Comfy's GPT Image node needs paid Comfy credits, and a ChatGPT subscription doesn't cover API use.
+- **Trade-off:** One manual download step per concept, in exchange for no extra cost and art direction in ChatGPT's chat. A candidate "import a concept" step for the app.
+- **Decided by:** user
+
+## 2026-12-07: Panels render with GPT Image from the creator's sketch and references
+- **Decision:** Episode panels go sketch → `Panel Studio - panel_render_gpt` (GPT Image 2.6, medium), fed the panel sketch plus the relevant bible references (character turnarounds, creature sheet, effect sheet, location reference). Local models stay for the repaint/fix pass and for character bibles.
+- **Why:** Panel 9 bake-off (two characters + creature + effect). The local manhwa render kept faces on-model but swapped colours between subjects (crystal-blue creature, grey hook, beige cape, washing-machine stove); a tuning attempt got worse. GPT Image followed the sketch exactly and matched every reference in one run, in the same look as the chosen locations.
+- **Trade-off:** Costs Comfy credits per panel and must be run by the user (their sign-in); less control over seeds. Small reference slips (a glowing door ring, uniform cups) are fixed with the local repaint pass.
+- **Decided by:** user
+
+## 2026-12-07: Pilot panels rendered from the script, without sketches
+- **Decision:** For the rest of the pilot (every panel except 9), Claude ran `Panel Studio - panel_render_gpt` itself on the user's credits, from a written brief per script panel plus the bible references. There was no sketch step. Slips were then fixed with the local `panel_fix` repaint (p03, p04, p15, p18).
+- **Why:** The user asked to see the whole concept quickly without doing each run by hand. With strong references, GPT Image held the characters, creature, locations and effects across 24 panels.
+- **Trade-off:** This bends principle 2 (the creator's sketch drives the composition). Here the compositions are the model's reading of the script, which is fine for judging "does this read?" but not the intended product flow. p11 (double doors) and p08 (pale, oversized hand) were fixed afterwards; p12 and p13 still share a framing.
+- **Decided by:** user (asked for it); flow by Claude
+## 2026-12-07: Second story: Margin Notes merged with the café
+- **Decision:** Make a second full prototype episode alongside *Dungeon Delivery Service*: *Margin Notes* (park, Mira and Hana) merged with the café from *The Table by the Window*, which becomes Hana's lookout across the street. The memory twist is dropped. 27 panels; script in `story/margin-notes/ep01-script.md` (Claude's draft, approved by the user).
+- **Why:** A quiet slice-of-life next to the action pilot shows the tool handles both genres, and this story shows off the text layer (handwritten notes in two hands).
+- **Trade-off:** Mira and Hana were designed on the old Pony model, so their references need redoing in the current flow before panels.
+- **Decided by:** user
+## 2026-12-08: Lettering standard
+- **Decision:** Previews use the lettering standard in `docs/lettering.md`: Comic Neue Bold for dialogue, captions and thoughts, Bangers for sound effects, sizes scaled from an 800 px strip (dialogue 26, outline 3), smooth thin-outline ovals. Fonts are kept in `assets/fonts/` with their licences.
+- **Why:** The user's reference and lettering guide; thick hand-drawn outlines read as too heavy.
+- **Trade-off:** Free fonts instead of CC Wild Words (paid), which is the usual standard for English manhwa.
+- **Decided by:** user
+
+## 2026-12-09: Margin Notes is the only pilot
+- **Decision:** Drop *Dungeon Delivery Service*. The café manhwa *Margin Notes* (episode 1, 27 panels, quality-checked) is the only demo story for the app, the case study and interviews.
+- **Why:** One finished, polished episode shows the flow better than two uneven ones, and Margin Notes is the one that has been through quality control and lettering.
+- **Trade-off:** The portfolio no longer shows an action genre. The Dungeon files stay in `story/dungeon-delivery/` as an archive, unused.
+- **Decided by:** user
+
+## 2026-12-09: Primary users are publisher stakeholders
+- **Decision:** The primary users are stakeholders inside a webtoon publisher (PDs, editors, IP/adaptation teams, studio leads), not individual creators. Panel Studio is a proof-of-concept tool for greenlight and adaptation decisions: story → readable pilot → reader test → greenlight summary. Creators pitching to publishers become the secondary users.
+- **Why:** The portfolio targets webtoon publishers, and the costly decision (committing a team to 100+ episodes from a synopsis) sits with them. It also frames AI as a test before human production, not a replacement for artists.
+- **Effect:** The MVP plan (`docs/case-study/app-mvp.md`) adds a reader test and a greenlight summary screen; style comparison moves to first after the MVP.
+- **Decided by:** user
+
+## 2026-12-09: Reader test answers are owner-only and counted once
+- **Decision:** The reader test on the published *Margin Notes* page stores one record per reader in the artifact's database, at `responses/<opaque account id>`: furthest panel, seconds on each panel, whether they reached the end, the "Would you read episode 2?" answer and an optional comment. Each reader can write only their own record; only the owner and editors can read results. No name or profile is stored, and the page tells readers this (including that the owner can see who opened the page and when). Readers can opt out, which deletes their record.
+- **Why:** The artifact database can't let readers write answers while hiding everyone else's, so "fully anonymous" would have meant any signed-in reader could read all answers and comments. Owner-only results also count each reader once.
+- **Constraints:** Readers must be signed in to Claude, and be shared the page with Contributor access (view-only viewers can't write). On the local preview and in the app, the question is shown but nothing is recorded.
+- **Replaces:** the standing policy "Reader test data is anonymous" (now: pseudonymous, owner-only).
+- **Decided by:** user
+
+## 2026-12-09: Site map follows the workflow (direction A)
+- **Decision:** The app is reorganised around the prototyping flow: Projects → Episode overview → six stages (Story, Characters, Panels, Lettering, Test, Decide), with a stage bar showing each stage's status. Reading and deciding screens are light; art-editing screens (Panels, Lettering) stay dark. Chosen over a Studio/Review split and over a restyle of the current tabs.
+- **Why:** The current tabs follow build order, the home page is a developer index, the reader test has no screen in the app, and nothing shows progress. The stage flow matches the product brief and gives live rendering an obvious home in Panels.
+- **Status:** Site map drawn on the OpenPencil canvas and approved. Lettering is its own stage. Test keeps the manual results sync until the app has its own database (decided by user, 2026-12-09). Lo-fi wireframes and the user journey are done; see the next entry.
+- **Decided by:** user
+
+## 2026-12-09: User journey and lo-fi wireframes approved
+- **Decision:** The redesign follows a 19-step user journey (OpenPencil page "User journey"). The journey is drawn as 21 lo-fi frames (page "Wireframes (lo-fi)"): 01–08 are the main screens, and 09–21 are the journey states those screens don't show. Each frame name gives its journey step.
+- **New in the journey:** script and source text are linked sentence by sentence (panel numbers in the margin, drag to attach, "Split here", a "not used yet" marker, "Leave out on purpose"). Also new: a "Read it on a phone" step in Lettering, "Test A vs B with readers" from Compare styles, and a handoff export whose provenance report is always included.
+- **Also set up (reference only, not adopted for the app):** an Ant Design component kit (tokens, 16 components, 96 icons) in a separate OpenPencil document. The app keeps its own design system unless decided otherwise.
+- **Added 2026-12-10 (user):** "View on your phone" in step 14 (frame 20b). A QR code opens the episode in the phone's web browser: "Same Wi-Fi" uses the local server, and "Anywhere" uses a private preview link that expires after 24 hours. Your own preview views never count as reader results.
+- **Next:** visual design of the screens (hi-fi) using the Panel Studio design system, then the local live-render milestone.
+- **Decided by:** user

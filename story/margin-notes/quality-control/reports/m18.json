@@ -1,0 +1,78 @@
+{
+  "panel_id": "m18",
+  "inspected": "2026-12-08",
+  "inspector": "Claude (in session), full panel plus book crop, against references/objects/blue_book_cover_m04.png; issue raised by the director",
+  "scene": "Mira on the bench, book held low in both hands, looking up and away, thinking.",
+  "status": "APPROVED",
+  "approved_by": "director (user), 2026-12-08: \"Approve all three\"",
+  "approved_file": "panels/approved/m18.png (also now panels/m18.png; the original is in panels/originals/m18.png)",
+  "overall_score": 90,
+  "scores_note": "Scores are for the best candidate. The original scored 80 (character_consistency 12, lighting_colour 6).",
+  "scores": {
+    "anatomy_hands": 18,
+    "object_geometry": 17,
+    "character_consistency": 19,
+    "perspective_composition": 14,
+    "visual_artifacts": 9,
+    "lighting_colour": 9,
+    "text_cleanliness": 4
+  },
+  "best_candidate": "panels/candidates/m18_attempt2.png",
+  "attempt_log": [
+    {
+      "attempt": 1,
+      "date": "2026-12-08",
+      "fixes": "issue_001",
+      "engine": "GPT Image 2 (OpenAIGPTImage1), quality high, 1024x1024; prompt: recolour the boards and spine from olive green to worn slate-blue cloth, keep pages, shape, outlines, hands, pencil, lighting, seed 18001",
+      "mask": "quality-control/masks/m18_issue001_hard.png / _soft.png: book plus both hands to the cuffs",
+      "result": "panels/candidates/m18_attempt1.png (raw: m18_attempt1_raw.png)",
+      "verdict": "Rejected. The editor reshaped the book (open page fan lost) and moved the hands, so the hands are cut at the mask edge. Changing the book shape changes the composition."
+    },
+    {
+      "attempt": 2,
+      "date": "2026-12-08",
+      "fixes": "issue_001",
+      "engine": "No AI: comfy/scripts/Set-CoverColour.ps1 maps each cover pixel brightness onto the slate blue of the approved m07 cover (patch 150,770,40,40), so lines, shading and leaf shadows are kept exactly. Cover and skin hues are far apart (ratio 0.41 vs 1.57), so every pixel inside the board outline is judged by hue.",
+      "mask": "quality-control/masks/m18_issue001_v2_recolour.png (exact pixels recoloured)",
+      "result": "panels/candidates/m18_attempt2.png",
+      "outside_mask_changed": "0 of 1,028,105 pixels (every pixel checked)",
+      "verdict": "Improved. Blue cover with the original shape, page fan, hands and shading. Leftover (low): the cover is smooth, without the worn cloth texture seen in m07/m12; reads fine at viewing size."
+    }
+  ],
+  "requires_correction": true,
+  "issues": [
+    {
+      "id": "issue_001",
+      "category": "continuity",
+      "severity": "high",
+      "confidence": 0.98,
+      "object": "book cover colour",
+      "location": {
+        "x": 0.32,
+        "y": 0.45,
+        "width": 0.28,
+        "height": 0.28
+      },
+      "description": "The outside cover is olive green, but the same book has a worn dusty-blue cloth cover in panels 4, 6, 7, 8 and others. Readers will think it is a different book.",
+      "correction_instruction": "Recolour the boards and spine to the worn slate-blue cloth of the reference, keeping the book shape, outlines, cream pages, hands and lighting."
+    }
+  ],
+  "checked_ok": [
+    "Mira on model: black bob with blunt bangs, amber eyes, green hoodie",
+    "Both hands: five fingers each, natural grip on the boards",
+    "Book geometry: straight boards, believable spine and page block",
+    "No stray text, watermarks or bubbles"
+  ],
+  "preserve": [
+    "Mira face, hair and expression",
+    "hands and fingers (may be redrawn inside the mask, must keep the grip)",
+    "cream pages",
+    "hoodie",
+    "bench and background",
+    "lighting"
+  ],
+  "recommendation": "Masked recolour of the cover; the mask takes in the hands down to the cuffs so no seam crosses a hand (lesson from m07/m08).",
+  "correction_prompt": "See attempt_log.",
+  "attempts": 2,
+  "max_attempts": 3
+}
