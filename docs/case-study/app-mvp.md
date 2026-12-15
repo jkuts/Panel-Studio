@@ -87,6 +87,8 @@ The PD's path, built in this order:
 
 **Status (2026-12-09):** M0–M8 built and approved. M7 and M8 were approved before any real reader answered: storage on the published page and the summary were checked with test data only. Still open: a first real test (readers shared as Contributors), then sync the results with `app/scripts/import-results.mjs` and check them in the summary.
 
+**Rebuilt 2026-12-15 (R0–R12, `app-rebuild.md`):** the M0–M8 app was replaced by a new one that follows the Classic hi-fi mockups, with a stage per step of the flow: Overview, Story, Characters, Places and props, Panels (storyboard, render, inspector with versions, quality report and area fixes), Lettering (with read-as-a-reader), Test (share page) and Decide (results, the call, a meeting summary and a handoff ZIP with a provenance report). AI steps replay real Margin Notes outputs; reader results show labelled example data until real answers are synced. Handoff export moved from "later" into the MVP; style comparison is still later (one look exists, shown as an honest empty state).
+
 **Tech:** Next.js, React and TypeScript in `app/`. Static data (`episode.json` plus images in `public/`), and edits saved in the browser (localStorage). No accounts in the MVP. The share page and its reader results use the artifact's built-in data store (where the current preview already lives), so there's no server of our own.
 
 ## 6. Policy decisions

@@ -3,95 +3,68 @@ name: design-system
 description: Panel Studio's design system: tokens, components, layout and interaction patterns, including how AI suggestions vs creator work are shown. Use whenever building or changing any UI in app/, or designing a new screen, component, or interaction.
 ---
 
-# Panel Studio design system
+# Panel Studio design system (Classic theme)
+
+Source of truth: the "Mockups (hi-fi . classic)" page and the Handover in `Documents/Panel Studio X.pen` (Pencil). Where a mockup and the handover disagree, follow the handover and say so. The app in `app/` is built from them (rebuild R0–R12, see `docs/case-study/app-rebuild.md`).
 
 ## Character of the UI
-A **professional creative tool**, not a consumer app. Reference points: Figma, Clip Studio, Procreate.
-- **The art is the hero.** Neutral, low-chroma chrome so artwork colors read true.
-- Dense but calm. Panels and tools stay put; no layout jumps.
-- Dark workspace by default (artists work long sessions); light theme supported.
+A calm, professional creative tool. Light workspace, white cards, one blue accent. **The art is the hero:** chrome stays neutral so panel colours read true. Dense but steady: panels and tools don't jump around.
 
-## The provenance rule (most important pattern)
-Every piece of content is either **creator-made** or an **AI proposal**. The UI must always make this visible.
+## Stack
+Next.js (App Router) + TypeScript + Tailwind 4 + shadcn/ui (Radix) + Lucide icons + `motion/react`. Use the house components before anything new:
+- `src/components/ui/*`: shadcn components restyled to Classic (button, input, textarea, checkbox, radio-group, tabs, dialog, tooltip, badge, card, progress, skeleton, slider, separator, breadcrumb, label).
+- `src/components/studio/*`: Panel Studio parts: `ProposalFrame` (AI provenance outline), `selectableVariants` (cards and rows), `StatCard`, `PanelNumber`, `StageRailItem`.
+- `/components` shows them all.
+
+## Tokens
+CSS variables in `app/src/app/globals.css` (`:root`), mapped to Tailwind colours (`bg-card`, `text-muted-foreground`, `border-primary`, `bg-ai-soft`…). Use the classes, never raw hex. Exception: the reader page (`components/reader`) keeps its own paper-and-ink colours, because it is the episode as readers see it, not app chrome.
+
+| Token | Value | Use |
+|---|---|---|
+| `--canvas` | #F0F2F5 | Workspace behind cards |
+| `--card` / `--background` | #FFFFFF | Cards, panels, top bar |
+| `--foreground` | #242A31 | Text |
+| `--muted-foreground` | #5A6572 | Secondary text (5.3:1 on canvas) |
+| `--border` / `--border-strong` | #DCE0E5 / #BFC8D2 | Outlines, outline buttons |
+| `--primary` | #0D75D9 | The one accent: primary buttons, selected, focus ring, AI tools |
+| `--ai-soft` / `--ai-foreground` | #E0EFFF / #0964BD | Selected fill; blue text on that fill |
+| `--success` `--warning` `--destructive` | #2D7040 / #8A6200 / #B33636 | With their `-soft` fills |
+| Shadows | `shadow-card`, `shadow-raised` | Cards; popovers and the stage rail |
+
+Type: the shadcn sans stack; page titles 24 px (`tracking-[-0.45px]`), card titles 13–15 px, notes 11–12 px.
+
+## Layout
+- **Top bar (60 px):** logo, document tabs (Home + the open episode), account. Hidden on `/share/*`.
+- **Stage rail:** floating vertical bar on the left: Overview, Story, Characters, Places and props, Panels, Lettering, Test, Decide, More. Active item: light blue with a blue ring (shared-layout motion).
+- **Workspace:** content starts at 84 px from the left (clears the rail). Art-heavy stages use list | canvas | side panel columns.
+- Desktop-first at 1280×800.
+
+## Provenance (the most important pattern)
+Every piece of content is creator-made or AI-made, and the UI always shows which.
 
 | State | Treatment |
 |---|---|
-| Creator-made | Normal display, no badge |
-| AI proposal (not yet accepted) | `--ai` accent dashed 1.5px outline, small "AI" chip, actions: Accept / Variants / Discard |
-| AI-made, accepted | Solid subtle outline on hover only + "AI-assisted" in the layer/inspector panel; provenance sidecar viewable |
-| AI working | Skeleton in the panel's real aspect ratio + progress; creator can keep working elsewhere |
+| AI proposal, not accepted | `ProposalFrame state="proposal"`: dashed outline, plus an "AI proposal" chip |
+| The creator's current pick | `state="selected"`: blue border and ring |
+| Accepted | `state="accepted"`: outline on hover only; the side panel says how it was made |
+| Replayed demo result | Labelled as pre-generated; waiting states are real-looking but honest |
 
-Rules:
-- AI never overwrites creator content in place. It proposes next to it or as a new layer.
-- Every AI action is undoable and every proposal is discardable in one step.
-- Show *what the AI used* (sketch, character refs, strength) in the inspector: no black boxes.
-- "Faithfulness" controls are phrased from the artist's side ("Follow my sketch: strict ↔ loose"), not model jargon ("ControlNet strength").
+Rules: AI never overwrites accepted work in place (new versions, "Use X", reset). Every AI step can be undone. Show what the AI used (references, sketch, mask). Example or synthetic data is always labelled ("example numbers for layout only", "synthetic stand-in"). Exports carry "AI prototype · not final art".
 
-## Tokens
-Define as CSS custom properties in `app/src/styles/tokens.css`. Components use tokens only, never raw values.
-
-```css
-:root {
-  /* neutrals (dark workspace) */
-  --bg:          #141416;   /* app background */
-  --surface-1:   #1c1c1f;   /* panels, sidebars */
-  --surface-2:   #26262a;   /* raised: popovers, inputs */
-  --border:      #34343a;
-  --text:        #ececef;
-  --text-muted:  #9a9aa3;
-  --canvas:      #0e0e10;   /* behind the webtoon strip */
-
-  /* accents */
-  --primary:     #f2f2f5;   /* creator actions: high-contrast neutral */
-  --ai:          #9b8cff;   /* AI proposals, AI actions: only used for AI */
-  --ai-soft:     rgba(155, 140, 255, 0.14);
-  --success:     #4fc48a;
-  --warning:     #e8b04a;
-  --danger:      #ef6461;
-
-  /* type */
-  --font-ui: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --text-xs: 11px; --text-sm: 12px; --text-md: 13px; --text-lg: 15px; --text-xl: 18px; --text-2xl: 24px;
-
-  /* space (4px grid) */
-  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px;
-
-  /* shape & motion */
-  --radius-sm: 4px; --radius-md: 6px; --radius-lg: 10px;
-  --ease: cubic-bezier(0.2, 0, 0, 1);
-  --dur-fast: 120ms; --dur: 200ms;
-}
-```
-Light theme overrides the neutrals only under `[data-theme="light"]`. `--ai` stays the same hue in both themes.
-
-`--ai` purple is reserved for AI. Never use it for decoration, links, or creator actions.
-
-## Layout
-Editor shell, desktop-first (min 1280px; tablet read-only is fine):
-```
-┌ top bar: project / episode / save state / export ──────────────┐
-├ left: panels list ─┬ center: vertical strip canvas ─┬ right: inspector ┤
-│ (storyboard order) │ (800px strip, zoomable,        │ (selected panel:  │
-│                    │  phone preview toggle)         │  sketch, render,  │
-│                    │                                │  lettering, prov.)│
-└────────────────────┴────────────────────────────────┴──────────────────┘
-```
-- Phone preview: strip at 360px wide in a device frame. Pacing is judged here.
-- Sidebars 240–320px, collapsible.
-
-## Components (build in this order)
-Button (primary / secondary / ghost / ai), IconButton, Input, Textarea, Slider (with artist-language labels), Segmented control, Chip / AI chip, Tooltip, Popover, Dialog, Toast, Panel card (thumbnail + state), Layer row, Inspector section, Skeleton, Progress, Empty state.
-Each component: keyboard accessible, visible focus ring (`2px solid var(--primary)` offset 2px), hover/active/disabled states, uses tokens only.
+## Selected and interactive states
+- Selected card or row: `selectableVariants({ selected })`: light blue fill + blue border. Never the black outlines some mockups still show.
+- Focus: a visible 2 px blue ring (`focus-visible:ring-2 ring-ring`) on everything focusable; for a card with a full-card link, use `focus-within` on the card.
+- Disabled features that need the live version stay visible, disabled, with a tooltip that says why.
 
 ## Interaction rules
-- Long AI jobs (30–60 s) never block the UI. Queue them, show per-panel progress, notify on done.
-- Show variants as a row of 2–4 thumbnails; the creator picks, the rest are discarded.
-- Keyboard shortcuts for core actions (accept `Enter`, discard `Backspace`, next panel `J`, previous `K`); list them in a `?` overlay.
-- Empty states teach the workflow ("Add a sketch to this panel. AI will render it in your character's style.").
+- Long AI jobs never block the UI: per-item progress, keep working elsewhere.
+- Variants as a row of 2–4 thumbnails; the creator picks.
+- Keys: J / K next and previous panel, T toggles the text layer, arrows nudge lettering (Shift for bigger steps).
+- Edits are saved in the browser (`useStored` in `lib/stored.ts`, keys `ps-*:{episodeId}`), with a way back to the original.
+- Empty states say what to do next ("No text in this panel. Add a bubble, caption or SFX if it needs one.").
 
 ## Accessibility
-WCAG 2.2 AA: text contrast ≥ 4.5:1 against its surface, controls ≥ 24px target, never rely on color alone (the AI state uses outline style + chip text, not just purple).
+WCAG 2.2 AA: text ≥ 4.5:1 on its surface (checked 2026-12-15 for every token pair above), targets ≥ 24 px, never colour alone (AI = dashed outline + chip text). Every control has a name; charts get a text alternative (`role="img"` + summary).
 
 ## UX writing
-Short, direct, creator-first. "Render", "Accept", "Try again", not "Generate magic ✨". No hype words about AI.
+Short, plain, creator-first: "Render", "Use this version", "Try again". No hype about AI.

@@ -1,6 +1,6 @@
 # Panel Studio app rebuild: plan
 
-Status: **draft for review** (2026-12-15). Nothing is built yet.
+Status: **built** (2026-12-15). R0–R12 are done and committed; each was shown and approved in turn. Still open: deleting `app-v1/` (needs approval), the example pilot card, the rail "More" menu, and the "Later" list below.
 
 ## Why rebuild
 The current app (`app/`, about 4,200 lines, milestones M0–M8 in `app-mvp.md`) was built before the redesign. It follows the old tab layout, uses custom components with dark-first tokens, and has no screens for most of the new journey. The redesign is now finished in Pencil (`Documents/Panel Studio X.pen`):
@@ -61,7 +61,7 @@ One at a time, each shown to you before the next. Frame numbers refer to the "Mo
 **Later, not in this rebuild:** live LLM script breakdown, live ComfyUI rendering and repaint, the A/B reader test, and deployment with a hosted demo mode.
 
 ## Open questions (not blocking R0)
-1. **Contrast.** Blue text on light blue is 3.9:1, and grey text on the workspace is 4.4:1. Both are under AA for small text. *Recommendation:* use #0964BD for text on light blue, and #5A6572 for grey text on the workspace.
+1. **Contrast.** Blue text on light blue is 3.9:1, and grey text on the workspace is 4.4:1. Both are under AA for small text. *Recommendation:* use #0964BD for text on light blue, and #5A6572 for grey text on the workspace. **Done in R12:** both applied, plus green #2D7040 and red #B33636 for status text on their light fills; every token pair now passes 4.5:1.
 2. **Navigation.** One frame, "Prototype · Story navigation — floating menu test", tries a different menu. *Recommendation:* build the stage rail used on the other 41 screens.
 3. **Leftover black outlines.** Some mockups still show black outlines on selected items (the Panel 3 card on 02.04 and 05.02, "Your call" on 08.01). *Recommendation:* build them blue, following the handover's selected-state rule.
 4. **"Example pilot".** The second project card (train station) has no data. *Recommendation:* keep it as a demo card that opens at the Characters stage with the script only.

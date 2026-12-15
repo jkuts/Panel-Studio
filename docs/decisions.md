@@ -168,3 +168,6 @@ The mockup 03.06 shows three fresh turnaround variants to pick from. The demo ca
 - **Meeting summary:** no frame shows its contents. It is a Markdown page with the figures, the biggest drop, the comments, the decision, and the example-data notice when there is one.
 - **Dialog vs mockup 08.02:** Lettering is ticked by default, the format select is replaced by a line of text (there is one format), and "Layered panels" is shown as unavailable next to a new "Panel images" row.
 - **Decision:** "Your call" is saved in this browser and notes whether it was made on example numbers.
+
+## 2026-12-15: Contrast fixes in the Classic tokens (from the rebuild plan's recommendation)
+Grey text #65717E → #5A6572, blue text on light blue #0D75D9 → #0964BD, green #347D46 → #2D7040, red #C43D3D → #B33636. Each failed 4.5:1 on its usual surface (lowest 3.9:1); all now pass. The Pencil tokens still have the old values and should be updated to match.

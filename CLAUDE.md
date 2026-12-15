@@ -48,8 +48,8 @@ People commit months of art, or a studio team for 100+ episodes, **before knowin
 2. Foundations: design system, skills, model setup (done)
 3. ComfyUI workflows, tested → `comfy/workflows/` (done: bible, sketch → render, draft/finish, repaint)
 4. **Pilot assets:** story, characters, sketches and panels for the demo episode (done: *Margin Notes*, café slice-of-life, the only pilot; *Dungeon Delivery Service* dropped 2026-12-09)
-5. App MVP: story → script, characters, storyboard, render, assemble, preview
-6. Test and hand off: share link, reader signals, style comparison, export
+5. App MVP: story → script, characters, storyboard, render, assemble, preview (done: rebuilt as R0–R12 on demo data, 2026-12-15)
+6. Test and hand off: share link, reader signals, style comparison, export (done: share page, reader test, Decide, handoff ZIP; to do: style comparison, a first real reader test)
 7. Demo mode (pre-generated assets for a hosted version), deploy, case study
 
 ## Skills (use them)
@@ -58,8 +58,8 @@ People commit months of art, or a studio team for 100+ episodes, **before knowin
 - `product-case-study`: writing up features, hypotheses, policies, research
 
 ## Layout
-- `app/`: the rebuilt web app (Next.js + TypeScript + Tailwind + shadcn/ui, Classic theme), built milestone by milestone from `docs/case-study/app-rebuild.md`
-- `app-v1/`: the previous app (M0–M8), kept for reference and porting until R12; runs on port 3001
+- `app/`: the rebuilt web app (Next.js + TypeScript + Tailwind + shadcn/ui, Classic theme), built in milestones R0–R12 (`docs/case-study/app-rebuild.md`); every stage runs on Margin Notes demo data, edits are saved in the browser
+- `app-v1/`: the previous app (M0–M8), kept for reference until its deletion is approved; runs on port 3001
 - `comfy/workflows/`: ComfyUI workflows (`*.json` UI format, `*_api.json` API format)
 - `story/`: demo stories, character bibles, scripts (`story/margin-notes/` is the only pilot; `story/dungeon-delivery/` is archived, unused)
 - `docs/`: research, case studies, decisions

@@ -157,10 +157,10 @@ export function LetteringStage({ episodeId, panels }: { episodeId: string; panel
           )}
           <nav aria-label="Panels" className="mt-auto flex justify-between pt-4 text-[13px]">
             <Button variant="ghost" size="sm" disabled={index === 0} onClick={() => go(index - 1)}>
-              <ChevronLeft /> {index > 0 && `Panel ${panel.number - 1}`}
+              <ChevronLeft /> {index > 0 ? `Panel ${panel.number - 1}` : <span className="sr-only">No previous panel</span>}
             </Button>
             <Button variant="ghost" size="sm" disabled={index === panels.length - 1} onClick={() => go(index + 1)}>
-              {index < panels.length - 1 && `Panel ${panel.number + 1}`} <ChevronRight />
+              {index < panels.length - 1 ? `Panel ${panel.number + 1}` : <span className="sr-only">No next panel</span>} <ChevronRight />
             </Button>
           </nav>
         </section>
