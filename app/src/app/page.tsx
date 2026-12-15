@@ -1,18 +1,20 @@
-import { Plus } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
+import { EPISODES } from "@/lib/demo"
 
-// shortcut: R0 placeholder, replaced by the Projects screen in R4
+// shortcut: placeholder Projects page, replaced by 01.01 in R4
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-4">
-      <h1 className="text-xl font-semibold">Panel Studio</h1>
-      <p className="text-sm text-muted-foreground">Rebuild in progress · Classic theme</p>
+    <main className="flex flex-1 flex-col gap-4 px-[76px] pt-6">
+      <h1 className="text-lg">Projects</h1>
       <div className="flex gap-2">
-        <Button>
-          <Plus /> New pilot
-        </Button>
-        <Button variant="outline">Open Margin Notes</Button>
+        {EPISODES.map((e) => (
+          <Button key={e.id} variant="outline" asChild>
+            <Link href={`/episodes/${e.id}`}>{e.title}</Link>
+          </Button>
+        ))}
+        <Button variant="ghost" asChild><Link href="/components">Components</Link></Button>
       </div>
     </main>
-  );
+  )
 }

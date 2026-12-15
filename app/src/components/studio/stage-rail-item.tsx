@@ -1,39 +1,49 @@
-import type { LucideIcon } from "lucide-react"
+"use client"
+
+import Link from "next/link"
+import { motion } from "motion/react"
 import { cn } from "@/lib/utils"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
 export type StageState = "idle" | "visited" | "active"
 
-const stateClass: Record<StageState, string> = {
-  idle: "border-transparent text-muted-foreground hover:bg-accent",
-  visited: "border-border bg-background text-muted-foreground hover:bg-accent",
-  active: "border-primary bg-ai-soft text-primary",
-}
-
 // One item of the floating stage rail (30 px circle, 16 px icon), measured on the Classic mockups.
+// The active fill is a shared-layout element, so it slides to the new stage on navigation.
 export function StageRailItem({
-  icon: Icon,
+  icon,
   label,
   state = "idle",
+  href,
   className,
-  ...props
-}: React.ComponentProps<"button"> & { icon: LucideIcon; label: string; state?: StageState }) {
+}: { icon: React.ReactNode; label: string; state?: StageState; href?: string; className?: string }) {
+  const active = state === "active"
+  const itemClass = cn(
+    "relative flex size-[30px] items-center justify-center rounded-full border transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
+    state === "visited" ? "border-border bg-background" : "border-transparent",
+    active ? "text-primary" : "text-muted-foreground hover:bg-accent",
+    className
+  )
+  const content = (
+    <>
+      {active && (
+        <motion.span layoutId="stage-rail-active" className="absolute -inset-px rounded-full border border-primary bg-ai-soft" />
+      )}
+      <span className="relative [&_svg]:size-4">{icon}</span>
+    </>
+  )
+
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <button
-          type="button"
-          aria-label={label}
-          aria-current={state === "active" ? "page" : undefined}
-          className={cn(
-            "flex size-[30px] items-center justify-center rounded-full border transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
-            stateClass[state],
-            className
-          )}
-          {...props}
-        >
-          <Icon className="size-4" />
-        </button>
+        {href ? (
+          <Link href={href} aria-label={label} aria-current={active ? "page" : undefined} className={itemClass}>
+            {content}
+          </Link>
+        ) : (
+          <button type="button" aria-label={label} aria-current={active ? "page" : undefined} className={itemClass}>
+            {content}
+          </button>
+        )}
       </TooltipTrigger>
       <TooltipContent side="right">{label}</TooltipContent>
     </Tooltip>

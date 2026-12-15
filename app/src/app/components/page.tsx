@@ -127,7 +127,7 @@ export default function ComponentsPage() {
 
       <Section title="Stage rail" note="Idle, visited and active. The More button sits below the rail.">
         <nav aria-label="Stages" className="flex w-[38px] flex-col items-center gap-[3px] rounded-2xl border border-border bg-background p-1">
-          {stages.map((s) => <StageRailItem key={s.label} icon={s.icon} label={s.label} state={s.state} />)}
+          {stages.map((s) => <StageRailItem key={s.label} icon={<s.icon />} label={s.label} state={s.state} />)}
         </nav>
       </Section>
 
