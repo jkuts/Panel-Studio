@@ -298,7 +298,7 @@ function Reader({
               <a href={`/share/${episodeId}`} target="_blank" rel="noreferrer">View on your phone</a>
             </Button>
           </TooltipTrigger>
-          <TooltipContent className="max-w-[280px]">Opens the reader page. On a phone on the same Wi-Fi, use this computer's address instead of localhost.</TooltipContent>
+          <TooltipContent className="max-w-[280px]">Opens the reader page. On a phone on the same Wi-Fi, use this computer&apos;s address instead of localhost.</TooltipContent>
         </Tooltip>
         <Button variant="outline" onClick={() => onBack()}>Back to Lettering</Button>
       </div>
