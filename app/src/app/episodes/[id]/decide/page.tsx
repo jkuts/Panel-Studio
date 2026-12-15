@@ -39,7 +39,7 @@ async function Decide({ params }: { params: Promise<{ id: string }> }) {
     exampleLabel: results.example || null,
     sheets: episode.cast.map((c) => {
       const sheet = studio.characters[c.id]?.sheet.find((s) => s.status === "current")
-      return { name: c.name, image: sheet?.image ?? episode.references.find((r) => r.id === c.referenceIds[0])!.image, made: sheet ? `${sheet.label}, ${sheet.made}` : "Reference image", expressions: c.expressions }
+      return { name: c.name, image: sheet?.image ?? episode.references.find((r) => r.id === c.referenceIds[0])!.image, made: sheet ? `${sheet.label}, ${sheet.made}` : "Reference image", expressions: c.expressions, expressionsNote: c.expressionsNote }
     }),
     panels: episode.panels.map((p) => ({
       id: p.id,

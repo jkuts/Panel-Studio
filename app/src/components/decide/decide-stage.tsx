@@ -78,6 +78,7 @@ export function DecideStage(props: {
           <div className="flex items-center justify-between">
             <h2 id="reach-h" className="text-[13px]">Readers who reached each panel</h2>
             {dropTo && (
+              // shortcut: assumes panel ids are pNN, pass real ids in Summary if that changes
               <Link href={`${stageHref(episodeId, "panels")}?panel=p${pad(dropTo.number)}`} className="flex items-center gap-1 text-[13px] font-medium hover:text-primary">
                 Inspect panel {dropTo.number} <ArrowRight className="size-3.5" />
               </Link>

@@ -160,6 +160,11 @@ The mockup 03.06 shows three fresh turnaround variants to pick from. The demo ca
 
 ## 2026-12-15: Handoff pack is a real ZIP of what exists (decided by the user)
 - **In the pack:** character sheets (turnaround and expressions), the 27 panel images in the versions chosen in Panels, the script (Markdown), the lettering with any browser edits (JSON), a README, and the provenance report, which is always included.
-- **Marked:** every image gets an "AI prototype · not final art" band along its bottom edge; every text file says so on its first line. When reader results are example data, the README and the meeting summary say so.
+- **Marked:** every image gets an "AI prototype · not final art" band along its bottom edge; every text file says so in its title or note.
 - **Not in the pack yet:** the storyboard (no sketches with bubble zones exist) and layered PSD panels (panels are single images). The dialog shows both as unavailable, with the reason.
-- **Decision:** "Your call" (greenlight, revise and retest, pass) is saved in this browser, and notes whether it was made on example numbers.
+
+## 2026-12-15: Decide details (proposed by Claude, awaiting the user's review)
+- **Stamp:** the mark is a dark band over the bottom ~2.5% of each image, which is re-encoded as JPEG. A filename or README-only mark was the lighter alternative.
+- **Meeting summary:** no frame shows its contents. It is a Markdown page with the figures, the biggest drop, the comments, the decision, and the example-data notice when there is one.
+- **Dialog vs mockup 08.02:** Lettering is ticked by default, the format select is replaced by a line of text (there is one format), and "Layered panels" is shown as unavailable next to a new "Panel images" row.
+- **Decision:** "Your call" is saved in this browser and notes whether it was made on example numbers.

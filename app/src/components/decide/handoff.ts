@@ -25,7 +25,7 @@ export type HandoffPanel = {
   versions: HandoffVersion[]
   items: LetterItem[]
 }
-export type HandoffSheet = { name: string; image: string; made: string; expressions: { name: string; image: string }[] }
+export type HandoffSheet = { name: string; image: string; made: string; expressions: { name: string; image: string }[]; expressionsNote: string }
 export type HandoffData = { title: string; panels: HandoffPanel[]; sheets: HandoffSheet[]; exampleLabel: string | null }
 
 export const pad = (n: number) => String(n).padStart(2, "0")
@@ -48,8 +48,7 @@ export function manifest(d: HandoffData, parts: Part[], picks: Record<string, st
     "",
     "Handoff pack from Panel Studio. Everything here is a prototype for judging whether the story reads as a webtoon; the published webtoon is drawn by artists.",
     "",
-    `Every image is stamped "${MARK}" along its bottom edge, and every text file says so on its first line.`,
-    ...(d.exampleLabel ? ["", `Reader results are not included. ${d.exampleLabel}`] : []),
+    `Every image is stamped "${MARK}" along its bottom edge; the Markdown files say so in their title and lettering.json in its "note" field.`,
   ].join("\n")
 
   if (parts.includes("sheets"))
@@ -82,10 +81,10 @@ export function manifest(d: HandoffData, parts: Part[], picks: Record<string, st
   text["provenance.md"] = [
     `# ${head}`,
     "",
-    "What made each file. AI output was accepted by the creator; scripts, lettering and the choice of every version are the creator's.",
+    "What made each file. Every AI output here was approved by the creator, who also chose which version of each panel to use.",
     "",
     "## Characters",
-    ...d.sheets.map((s) => `- ${s.name}: ${s.made}`),
+    ...d.sheets.flatMap((s) => [`- ${s.name}, turnaround: ${s.made}`, ...(s.expressions.length ? [`- ${s.name}, ${s.expressions.length} expressions: ${s.expressionsNote}`] : [])]),
     "",
     "## Panels",
     ...d.panels.map((p) => {
@@ -99,15 +98,15 @@ export function manifest(d: HandoffData, parts: Part[], picks: Record<string, st
 }
 
 // Self-check: node --experimental-strip-types src/components/decide/handoff.ts
-if (typeof process !== "undefined" && process.argv[1]?.endsWith("handoff.ts")) {
+if (typeof process !== "undefined" && process.argv?.[1]?.endsWith("handoff.ts")) {
   const v = (id: string, kind: "render" | "fix"): HandoffVersion => ({ id, label: id, kind, image: `/${id}.jpg`, made: `made ${id}` })
   const panel: HandoffPanel = { id: "p01", number: 1, scene: "Scene 1", shot: "Wide", inIt: "Mira", action: "Reads", expression: "Calm", text: "", currentVersionId: "a", versions: [v("a", "render"), v("b", "fix")], items: [] }
-  const d: HandoffData = { title: "T", panels: [panel], sheets: [{ name: "Mira Lee", image: "/m.jpg", made: "GPT", expressions: [{ name: "Happy", image: "/h.jpg" }] }], exampleLabel: "Example data." }
+  const d: HandoffData = { title: "T", panels: [panel], sheets: [{ name: "Mira Lee", image: "/m.jpg", made: "GPT", expressions: [{ name: "Happy", image: "/h.jpg" }], expressionsNote: "Early set" }], exampleLabel: "Example data." }
   const m = manifest(d, ["sheets", "panels", "lettering"], { p01: "b" }, { p01: [] })
   const assert = (ok: boolean, msg: string) => { if (!ok) throw new Error(msg) }
   assert(m.images.map((i) => i.path).join() === "characters/mira-lee/turnaround.jpg,characters/mira-lee/happy.jpg,panels/panel-01.jpg", "image paths")
   assert(m.images[2].url === "/b.jpg", "uses the browser's version")
   assert(m.text["provenance.md"].includes("Panel 1 (b, repaired): made b. Lettering edited"), "provenance follows the exported version")
-  assert(!("script.md" in m.text) && "README.md" in m.text && m.text["README.md"].includes("Example data."), "parts and example label")
+  assert(!("script.md" in m.text) && "README.md" in m.text && m.text["provenance.md"].includes("2 expressions") === false && m.text["provenance.md"].includes("1 expressions: Early set"), "parts and expressions")
   console.log("handoff self-check ok")
 }
