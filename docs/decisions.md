@@ -149,3 +149,6 @@ Newest first. One entry per decision: what, why, who decided.
 - **Added 2026-12-10 (user):** "View on your phone" in step 14 (frame 20b). A QR code opens the episode in the phone's web browser: "Same Wi-Fi" uses the local server, and "Anywhere" uses a private preview link that expires after 24 hours. Your own preview views never count as reader results.
 - **Next:** visual design of the screens (hi-fi) using the Panel Studio design system, then the local live-render milestone.
 - **Decided by:** user
+
+## 2026-12-15: Characters demo shows sheet history, not new variants (proposed by Claude, awaiting the user's review)
+The mockup 03.06 shows three fresh turnaround variants to pick from. The demo can't render, and both leads are already approved, so the rebuilt app shows each sheet's real history instead: version 1 (Prefect Pony) and version 2 (the manhwa redraw used in every panel). "Generate AI proposal" and "New expression" are shown but disabled with a note that they need the live version. Revisit if the hosted demo gets pre-made variants.
