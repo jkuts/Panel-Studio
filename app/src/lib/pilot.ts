@@ -51,6 +51,7 @@ export type PlaceOrProp = {
   note?: string
   options: PlaceOption[]
 }
+export type Sketch = { panelId: string; image: string; width: number; height: number; origin: "synthetic" | "creator"; note: string }
 export type Studio = {
   episodeId: string
   story: {
@@ -63,9 +64,9 @@ export type Studio = {
   characters: Record<string, CharacterFacts>
   characterSuggestions: { id: string; name: string; panels: string[]; why: string }[]
   places: PlaceOrProp[]
-  /** No style tests exist for this pilot; sketches are not imported yet (see sketchesNote). */
+  /** No style tests exist for this pilot. */
   styleLooks: unknown[]
-  sketches: unknown[]
+  sketches: Sketch[]
   sketchesNote: string
   /** `at` is a day (YYYY-MM-DD). */
   activity: { at: string; text: string }[]

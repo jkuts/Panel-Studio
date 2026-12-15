@@ -478,8 +478,41 @@
     }
   ],
   "styleLooks": [],
-  "sketches": [],
-  "sketchesNote": "Not imported yet: story/pilot/ep01/sketches has pose sketches for panels 1-4 of the earlier 24-panel draft (same scene 1 beats). Decide in R8.",
+  "sketches": [
+    {
+      "panelId": "p01",
+      "image": "/episodes/margin-notes/sketches/p01.jpg",
+      "width": 900,
+      "height": 1575,
+      "origin": "synthetic",
+      "note": "Synthetic stand-in: line art pulled from an AI render for an earlier draft of this beat. Not used for the current render."
+    },
+    {
+      "panelId": "p02",
+      "image": "/episodes/margin-notes/sketches/p02.jpg",
+      "width": 900,
+      "height": 616,
+      "origin": "synthetic",
+      "note": "Synthetic stand-in: line art pulled from an AI render for an earlier draft of this beat. Not used for the current render."
+    },
+    {
+      "panelId": "p03",
+      "image": "/episodes/margin-notes/sketches/p03.jpg",
+      "width": 900,
+      "height": 1157,
+      "origin": "synthetic",
+      "note": "Synthetic stand-in: line art pulled from an AI render for an earlier draft of this beat. Not used for the current render."
+    },
+    {
+      "panelId": "p04",
+      "image": "/episodes/margin-notes/sketches/p04.jpg",
+      "width": 900,
+      "height": 900,
+      "origin": "synthetic",
+      "note": "Synthetic stand-in: line art pulled from an AI render for an earlier draft of this beat. Not used for the current render."
+    }
+  ],
+  "sketchesNote": "Panels 1-4 have synthetic stand-in sketches from the earlier 24-panel draft (story/pilot/ep01/sketches). Every current render was made from the script text, not from a sketch.",
   "activity": [
     {
       "at": "2026-12-09",

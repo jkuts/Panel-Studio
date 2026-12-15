@@ -152,3 +152,8 @@ Newest first. One entry per decision: what, why, who decided.
 
 ## 2026-12-15: Characters demo shows sheet history, not new variants (proposed by Claude, awaiting the user's review)
 The mockup 03.06 shows three fresh turnaround variants to pick from. The demo can't render, and both leads are already approved, so the rebuilt app shows each sheet's real history instead: version 1 (Prefect Pony) and version 2 (the manhwa redraw used in every panel). "Generate AI proposal" and "New expression" are shown but disabled with a note that they need the live version. Revisit if the hosted demo gets pre-made variants.
+
+## 2026-12-15: Panels stage on the real pilot (decided by the user)
+- **Sketches:** the 4 synthetic stand-in sketches (panels 1–4, earlier draft) are shown in the Storyboard, labelled "synthetic stand-in, not used for this render". The other 23 panels say they were rendered from the script. Every current render came from the script text.
+- **Style looks:** Compare episode styles shows an honest empty state (one look exists). Rendering real Look A/C is a later art task.
+- **Drawing:** the Storyboard has a simple pencil and eraser pad saved in the browser; Pose and Mannequin stay disabled until the live version.

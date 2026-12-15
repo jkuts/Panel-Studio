@@ -481,7 +481,7 @@ function Reference({
         )}
         {item.panels > 0 && (
           <Button size="lg" asChild>
-            <Link href={stageHref(episodeId, "panels")}>
+            <Link href={`${stageHref(episodeId, "panels")}?place=${item.id}`}>
               View matching panels ({item.panels})
             </Link>
           </Button>
