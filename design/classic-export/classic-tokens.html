@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      tailwind = { config: { corePlugins: { preflight: false } } };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter%3Awght%40100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *, ::before, ::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body style="background-color: #FFFFFF">
+    <div
+      data-pencil-name="Tokens · Classic"
+      class="box-border w-[960px] h-fit flex flex-col gap-[20px] p-[32px] justify-start items-start bg-[#FFFFFF] rounded-[14px]"
+    >
+      <div
+        data-pencil-name="Sheet Title"
+        class="text-[24px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+      >
+        Colour tokens · Classic
+      </div>
+      <div
+        data-pencil-name="Sheet Note"
+        class="text-[13px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+      >
+        shadcn/ui names, Classic values. AI uses the same blue as every other tool. Below: the
+        classic/* tokens.
+      </div>
+      <div
+        data-pencil-name="Swatch Row"
+        class="box-border w-full h-fit shrink-0 flex flex-row gap-[16px] justify-start items-start"
+      >
+        <div
+          data-pencil-name="Swatch --background"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#FFFFFF] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --background
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#242A31] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --foreground
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --card"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#FFFFFF] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --card
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --card-foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#242A31] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --card-foreground
+          </div>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Swatch Row"
+        class="box-border w-full h-fit shrink-0 flex flex-row gap-[16px] justify-start items-start"
+      >
+        <div
+          data-pencil-name="Swatch --popover"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#FFFFFF] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --popover
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --muted"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#F7F8FA] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --muted
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --muted-foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#65717E] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --muted-foreground
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --accent"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#F0F4F8] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --accent
+          </div>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Swatch Row"
+        class="box-border w-full h-fit shrink-0 flex flex-row gap-[16px] justify-start items-start"
+      >
+        <div
+          data-pencil-name="Swatch --border"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#DCE0E5] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --border
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --input"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#DCE0E5] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --input
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --primary"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#0D75D9] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --primary
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --primary-foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#FFFFFF] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --primary-foreground
+          </div>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Swatch Row"
+        class="box-border w-full h-fit shrink-0 flex flex-row gap-[16px] justify-start items-start"
+      >
+        <div
+          data-pencil-name="Swatch --secondary"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#FFFFFF] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --secondary
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --secondary-foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#242A31] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --secondary-foreground
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --ring"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#0D75D9] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --ring
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --canvas"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#F0F2F5] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --canvas
+          </div>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Swatch Row"
+        class="box-border w-full h-fit shrink-0 flex flex-row gap-[16px] justify-start items-start"
+      >
+        <div
+          data-pencil-name="Swatch --ai"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#0D75D9] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --ai
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --ai-soft"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#E0EFFF] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --ai-soft
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --ai-foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#0D75D9] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --ai-foreground
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --success"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#347D46] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --success
+          </div>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Swatch Row"
+        class="box-border w-full h-fit shrink-0 flex flex-row gap-[16px] justify-start items-start"
+      >
+        <div
+          data-pencil-name="Swatch --warning"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#8A6200] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --warning
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --destructive"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#C43D3D] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --destructive
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --popover-foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#242A31] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --popover-foreground
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --accent-foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#242A31] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --accent-foreground
+          </div>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Swatch Row"
+        class="box-border w-full h-fit shrink-0 flex flex-row gap-[16px] justify-start items-start"
+      >
+        <div
+          data-pencil-name="Swatch --destructive-foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#FFFFFF] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --destructive-foreground
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --sidebar"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#FFFFFF] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --sidebar
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --sidebar-foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#242A31] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --sidebar-foreground
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --sidebar-primary"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#0D75D9] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --sidebar-primary
+          </div>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Swatch Row"
+        class="box-border w-full h-fit shrink-0 flex flex-row gap-[16px] justify-start items-start"
+      >
+        <div
+          data-pencil-name="Swatch --sidebar-primary-foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#FFFFFF] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --sidebar-primary-foreground
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --sidebar-accent"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#E0EFFF] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --sidebar-accent
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --sidebar-accent-foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#242A31] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --sidebar-accent-foreground
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --sidebar-border"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#DCE0E5] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --sidebar-border
+          </div>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Swatch Row"
+        class="box-border w-full h-fit shrink-0 flex flex-row gap-[16px] justify-start items-start"
+      >
+        <div
+          data-pencil-name="Swatch --sidebar-ring"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#0D75D9] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --sidebar-ring
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --chart-1"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#0D75D9] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --chart-1
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --chart-2"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#BFC8D2] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --chart-2
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --chart-3"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#00b894] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --chart-3
+          </div>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Swatch Row"
+        class="box-border w-full h-fit shrink-0 flex flex-row gap-[16px] justify-start items-start"
+      >
+        <div
+          data-pencil-name="Swatch --chart-4"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#f2a600] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --chart-4
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --chart-5"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#ee7fac] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --chart-5
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch Spacer"
+          class="box-border [flex:1_1_0] h-[1px] flex flex-row gap-0 justify-start items-start"
+        ></div>
+        <div
+          data-pencil-name="Swatch Spacer"
+          class="box-border [flex:1_1_0] h-[1px] flex flex-row gap-0 justify-start items-start"
+        ></div>
+      </div>
+      <div
+        data-pencil-name="Radius Row"
+        class="box-border w-fit h-fit shrink-0 flex flex-row gap-[16px] justify-start items-end"
+      >
+        <div
+          data-pencil-name="Radius --radius-sm"
+          class="box-border w-fit shrink-0 h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Radius Chip"
+            class="box-border w-[64px] h-[40px] shrink-0 bg-[#F7F8FA] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[8px]"
+          ></div>
+          <div
+            data-pencil-name="Radius Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --radius-sm
+          </div>
+        </div>
+        <div
+          data-pencil-name="Radius --radius-md"
+          class="box-border w-fit shrink-0 h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Radius Chip"
+            class="box-border w-[64px] h-[40px] shrink-0 bg-[#F7F8FA] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Radius Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --radius-md
+          </div>
+        </div>
+        <div
+          data-pencil-name="Radius --radius-lg"
+          class="box-border w-fit shrink-0 h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Radius Chip"
+            class="box-border w-[64px] h-[40px] shrink-0 bg-[#F7F8FA] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[14px]"
+          ></div>
+          <div
+            data-pencil-name="Radius Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --radius-lg
+          </div>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Sheet Title"
+        class="text-[24px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+      >
+        Classic tokens · classic/*
+      </div>
+      <div
+        data-pencil-name="Classic Swatch Row"
+        class="box-border w-full h-fit shrink-0 flex flex-row gap-[16px] justify-start items-start"
+      >
+        <div
+          data-pencil-name="Swatch --background"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#F0F2F5] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/background/workspace
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#FFFFFF] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/background/surface
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --card"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#FFFFFF] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/background/navigation
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --card-foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#F7F8FA] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/background/subtle
+          </div>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Classic Swatch Row"
+        class="box-border w-full h-fit shrink-0 flex flex-row gap-[16px] justify-start items-start"
+      >
+        <div
+          data-pencil-name="Swatch --background"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#F0F4F8] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/background/hover
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#DCE0E5] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/border/default
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --card"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#BFC8D2] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/border/strong
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --card-foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#242A31] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/text/primary
+          </div>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Classic Swatch Row"
+        class="box-border w-full h-fit shrink-0 flex flex-row gap-[16px] justify-start items-start"
+      >
+        <div
+          data-pencil-name="Swatch --background"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#65717E] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/text/secondary
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#9CA5AF] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/text/disabled
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --card"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#0D75D9] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/accent/primary
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --card-foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#0964BD] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/accent/hover
+          </div>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Classic Swatch Row"
+        class="box-border w-full h-fit shrink-0 flex flex-row gap-[16px] justify-start items-start"
+      >
+        <div
+          data-pencil-name="Swatch --background"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#0855A1] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/accent/pressed
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#E0EFFF] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/accent/subtle
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --card"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#0D75D9] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/accent/focus
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --card-foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#FFFFFF] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/accent/on-primary
+          </div>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Classic Swatch Row"
+        class="box-border w-full h-fit shrink-0 flex flex-row gap-[16px] justify-start items-start"
+      >
+        <div
+          data-pencil-name="Swatch --background"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#E4F1E5] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/status/success/surface
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#347D46] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/status/success/ink
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --card"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#FFF0CC] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/status/warning/surface
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --card-foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#8A6200] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/status/warning/ink
+          </div>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Classic Swatch Row"
+        class="box-border w-full h-fit shrink-0 flex flex-row gap-[16px] justify-start items-start"
+      >
+        <div
+          data-pencil-name="Swatch --background"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#FCE5E5] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/status/error/surface
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#C43D3D] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/status/error/ink
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --card"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#E0EFFF] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/status/info/surface
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --card-foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#0D75D9] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/status/info/ink
+          </div>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Classic Swatch Row"
+        class="box-border w-full h-fit shrink-0 flex flex-row gap-[16px] justify-start items-start"
+      >
+        <div
+          data-pencil-name="Swatch --background"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#F0F2F5] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/status/disabled/surface
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --foreground"
+          class="box-border [flex:1_1_0] h-fit flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#9CA5AF] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            classic/status/disabled/ink
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --card"
+          class="box-border [flex:1_1_0] h-fit opacity-[0] flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#FFFFFF] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --card
+          </div>
+        </div>
+        <div
+          data-pencil-name="Swatch --card-foreground"
+          class="box-border [flex:1_1_0] h-fit opacity-[0] flex flex-col gap-[6px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Swatch Chip"
+            class="box-border w-full h-[44px] shrink-0 bg-[#242A31] [outline:2px_solid_#DCE0E5] [outline-offset:-1px] rounded-[12px]"
+          ></div>
+          <div
+            data-pencil-name="Swatch Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            --card-foreground
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

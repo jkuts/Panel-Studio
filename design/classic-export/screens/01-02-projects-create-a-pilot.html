@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      tailwind = { config: { corePlugins: { preflight: false } } };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter%3Awght%40100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *, ::before, ::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body style="background-color: #F0F2F5">
+    <div
+      data-pencil-name="01.02 Projects · Create a pilot"
+      class="box-border w-[1280px] h-[800px] flex flex-col gap-0 justify-start items-start bg-[#F0F2F5] overflow-hidden relative"
+    >
+      <div
+        data-pencil-name="Top bar"
+        class="[box-sizing:content-box] w-[1280px] h-[75.5px] shrink-0 flex flex-row gap-0 p-[0px_24px] justify-center items-center bg-[#FFFFFF] [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#DCE0E5] [margin:0px_0px_-0.5px_0px] relative [z-index:0]"
+      >
+        <div
+          data-pencil-name="Workspace tabs"
+          class="box-border w-fit shrink-0 h-[38px] flex flex-row gap-[2px] p-[0px_5px] justify-start items-center bg-[#F7F8FA] [border:1px_solid_#DCE0E5] rounded-[8px] relative [z-index:0]"
+        >
+          <div
+            data-pencil-name="Home tab"
+            class="box-border w-fit shrink-0 h-[28px] flex flex-row gap-[6px] p-[0px_9px] justify-center items-center bg-[#F7F8FA] [border:1px_solid_#DCE0E5] rounded-[6px]"
+          >
+            <svg
+              data-pencil-name="Home icon"
+              viewBox="0 0 14 14"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="house"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+            >
+              <path
+                d="M6.819 .602q-.479 .027-.855 .321-.126 .099-2.211 1.89l-1.61 1.388q-.448 .389-.588 .56-.113 .11-.198 .28v.014q-.082 .154-.127 .308l-.054 .154 .013 5.458q0 .434 .028 .52 .14 .488 .468 .82 .332 .328 .82 .468 .086 .028 .715 .028l3.78 .013 3.78-.013q.629 0 .715-.028 .488-.14 .817-.468 .331-.332 .471-.82 .028-.086 .028-.52l.013-5.458-.054-.154q-.045-.154-.127-.308v-.014q-.085-.17-.184-.28-.141-.171-.588-.547l-3.781-3.247q-.529-.434-1.271-.365zM7.253 1.818q.082 .045 2.119 1.781 2.037 1.736 2.15 1.859l.027 .031q.072 .069 .086 .168 .013 .126 .027 .588v4.969l-.041 .099q-.14 .277-.434 .335-.099 .028-.981 .028h-.882v-3.835q0-.393-.027-.533-.014-.1-.072-.209l-.027-.044q-.099-.222-.301-.376-.202-.154-.441-.226-.099-.027-.308-.027h-1.148-1.148q-.209 0-.308 .027-.239 .072-.441 .226-.202 .154-.301 .376l-.027 .044q-.058 .109-.072 .209-.027 .14-.027 .533v3.835h-.882q-.882 0-.981-.028-.294-.058-.434-.335l-.041-.099v-4.997q.014-.447 .041-.588 .014-.099 .085-.153l.055-.059q.086-.082 2.085-1.797 2.003-1.716 2.088-1.771 .113-.085 .274-.092 .16-.007 .287 .061zM8.176 9.618v2.058h-2.352v-4.102h2.352z"
+                fill="#65717e"
+              />
+            </svg>
+            <div
+              data-pencil-name="Home"
+              class="text-[12px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+            >
+              Home
+            </div>
+          </div>
+          <div
+            data-pencil-name="New tab"
+            class="box-border w-[28px] shrink-0 h-[28px] flex flex-row gap-[6px] justify-center items-center rounded-[14px]"
+          >
+            <svg
+              data-pencil-name="Add tab icon"
+              viewBox="0 0 14 14"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="plus"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+            >
+              <path
+                d="M6.901 2.352q-.096 .013-.174 .051-.076 .034-.154 .126-.075 .089-.113 .168-.034 .075-.034 .328v3.401h-3.668l-.085 .041q-.222 .113-.301 .338-.075 .222 .007 .434 .058 .096 .14 .181 .086 .082 .168 .12 .085 .034 .338 .034h3.401v3.401q0 .253 .034 .338 .038 .083 .12 .168 .085 .082 .188 .133 .106 .048 .232 .048 .126 0 .229-.048 .106-.051 .188-.133 .085-.085 .12-.168 .037-.085 .037-.338v-3.401h3.401q.253 0 .335-.034 .086-.038 .168-.12 .085-.085 .133-.188 .051-.106 .051-.232 0-.126-.041-.239-.099-.195-.294-.294l-.085-.041h-3.668v-3.387q0-.267-.027-.322-.072-.198-.253-.301-.181-.105-.393-.064z"
+                fill="#65717e"
+              />
+            </svg>
+          </div>
+        </div>
+        <div
+          data-pencil-name="Avatar"
+          class="box-border w-[28px] h-[28px] absolute left-[1176px] top-[24px] flex flex-col gap-0 justify-center items-center bg-[#F7F8FA] [border:1px_solid_#DCE0E5] rounded-[14px] [z-index:1]"
+        >
+          <svg
+            data-pencil-name="Account"
+            viewBox="0 0 14 14"
+            preserveAspectRatio="xMidYMid meet"
+            data-icon-name="user-round"
+            data-icon-set="lucide"
+            xmlns="http://www.w3.org/2000/svg"
+            class="box-border w-[14px] h-[14px] shrink-0 overflow-visible"
+          >
+            <path
+              d="M6.539 1.203q-1.176 .154-2.017 .995-.52 .519-.786 1.193-.263 .67-.236 1.411 .027 .742 .355 1.402 .332 .656 .92 1.158l.096 .086-.195 .099q-.896 .448-1.583 1.203-.683 .755-1.022 1.695-.253 .684-.307 1.398-.041 .492 .041 .66 .126 .267 .42 .314 .294 .048 .506-.147 .109-.112 .144-.208 .037-.099 .051-.352 .013-.362 .061-.629 .052-.267 .164-.574 .376-1.094 1.292-1.836 .92-.741 2.082-.868 .714-.082 1.418 .086 .708 .167 1.309 .56 .199 .127 .301 .219 .106 .089 .287 .256 .325 .322 .568 .687 .246 .363 .413 .803 .168 .441 .226 .875 .014 .141 .027 .421 .014 .253 .048 .352 .038 .096 .147 .208 .212 .195 .506 .147 .294-.047 .42-.314 .028-.085 .035-.133 .006-.052 .006-.287 0-.787-.287-1.59-.287-.806-.806-1.463-.363-.475-.869-.882-.502-.406-1.004-.628l-.141-.072 .096-.086q.714-.601 1.036-1.425 .366-.954 .171-1.976-.199-.981-.906-1.715-.708-.735-1.685-.971-.294-.072-.653-.092-.355-.021-.649 .02zM7.335 2.365q.646 .086 1.155 .52 .513 .434 .721 1.063 .127 .365 .12 .779-.007 .41-.147 .749-.225 .601-.721 1.001-.496 .397-1.128 .496-.489 .082-.995-.072-.502-.154-.864-.475-.588-.516-.759-1.275-.028-.154-.034-.417-.007-.267 .02-.421 .113-.728 .602-1.247 .324-.335 .741-.533 .592-.263 1.289-.168z"
+              fill="#65717e"
+            />
+          </svg>
+        </div>
+        <div
+          data-pencil-name="Panel Studio identity"
+          class="box-border w-fit h-[30px] absolute left-[24px] top-[23px] flex flex-row gap-[10px] justify-start items-center [z-index:2]"
+        >
+          <div
+            data-pencil-name="Studio mark"
+            class="box-border w-[30px] shrink-0 h-[30px] flex flex-row gap-0 justify-center items-center bg-[#0D75D9] rounded-[8px]"
+          >
+            <svg
+              data-pencil-name="Panels icon"
+              viewBox="0 0 17 17"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="panels-top-left"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[17px] shrink-0 h-[17px] overflow-visible"
+            >
+              <path
+                d="M3.163 1.461q-.615 .104-1.067 .531-.448 .424-.618 1.05-.034 .104-.034 .868l-.016 4.59 .016 4.59q0 .764 .034 .868 .17 .593 .568 .996 .403 .398 .996 .568 .104 .034 .868 .034l4.59 .016 4.59-.016q.764 0 .868-.034 .593-.17 .992-.568 .402-.403 .573-.996 .033-.104 .033-.868l.016-4.59-.016-4.59q0-.764-.033-.868-.154-.593-.557-.992-.398-.402-.975-.572l-.17-.05h-5.255q-5.266 0-5.403 .033zM13.738 2.889q.253 .12 .373 .373l.05 .121 .017 2.295h-11.356l.017-2.295 .05-.121q.087-.17 .228-.278 .145-.112 .315-.145 .104 0 5.134 0h5.051zM5.678 10.625v3.553h-1.071q-1.071 0-1.191-.033-.357-.071-.527-.407l-.05-.121-.017-6.545h2.856zM14.161 10.334v3.283l-.05 .121q-.17 .336-.527 .407-.12 .033-3.316 .033h-3.196v-7.106h7.106z"
+                fill="#ffffff"
+              />
+            </svg>
+          </div>
+          <div
+            data-pencil-name="Studio name"
+            class="text-[16px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal tracking-[-0.4px] text-left [white-space:nowrap]"
+          >
+            Panel Studio
+          </div>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Project browser toolbar"
+        class="box-border w-full h-[76px] shrink-0 flex flex-row gap-[20px] p-[16px_76px_0px_76px] justify-between items-center relative [z-index:1]"
+      >
+        <div
+          data-pencil-name="Project heading and filters"
+          class="box-border w-fit shrink-0 h-fit flex flex-row gap-[24px] justify-start items-center"
+        >
+          <div
+            data-pencil-name="Projects"
+            class="text-[16px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+          >
+            Projects
+          </div>
+          <div
+            data-pencil-name="Filters"
+            class="box-border w-fit shrink-0 h-fit flex flex-row gap-[5px] justify-start items-start"
+          >
+            <div
+              data-pencil-name="Frame"
+              class="box-border w-[65px] shrink-0 h-[28px] [box-shadow:0px_1px_4px_#00000020] flex flex-row gap-[4px] p-[0px_4px] justify-center items-center bg-[#FFFFFF] rounded-[8px]"
+            >
+              <div
+                data-pencil-name="Label"
+                class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+              >
+                Recent
+              </div>
+            </div>
+            <div
+              data-pencil-name="Frame"
+              class="box-border w-[88px] shrink-0 h-[28px] flex flex-row gap-[4px] p-[0px_4px] justify-center items-center rounded-[8px]"
+            >
+              <div
+                data-pencil-name="Label"
+                class="text-[12px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+              >
+                In progress
+              </div>
+            </div>
+            <div
+              data-pencil-name="Frame"
+              class="box-border w-[59px] shrink-0 h-[28px] flex flex-row gap-[4px] p-[0px_4px] justify-center items-center rounded-[8px]"
+            >
+              <div
+                data-pencil-name="Label"
+                class="text-[12px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+              >
+                In test
+              </div>
+            </div>
+            <div
+              data-pencil-name="Frame"
+              class="box-border w-[72px] shrink-0 h-[28px] flex flex-row gap-[4px] p-[0px_4px] justify-center items-center rounded-[8px]"
+            >
+              <div
+                data-pencil-name="Label"
+                class="text-[12px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+              >
+                Decided
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          data-pencil-name="Button · New pilot"
+          class="box-border w-[98px] shrink-0 h-[30px] flex flex-row gap-[4px] p-[0px_4px] justify-center items-center bg-[#0D75D9] rounded-[12px]"
+        >
+          <svg
+            data-pencil-name="Icon"
+            viewBox="0 0 14 14"
+            preserveAspectRatio="xMidYMid meet"
+            data-icon-name="plus"
+            data-icon-set="lucide"
+            xmlns="http://www.w3.org/2000/svg"
+            class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+          >
+            <path
+              d="M6.901 2.352q-.096 .013-.174 .051-.076 .034-.154 .126-.075 .089-.113 .168-.034 .075-.034 .328v3.401h-3.668l-.085 .041q-.222 .113-.301 .338-.075 .222 .007 .434 .058 .096 .14 .181 .086 .082 .168 .12 .085 .034 .338 .034h3.401v3.401q0 .253 .034 .338 .038 .083 .12 .168 .085 .082 .188 .133 .106 .048 .232 .048 .126 0 .229-.048 .106-.051 .188-.133 .085-.085 .12-.168 .037-.085 .037-.338v-3.401h3.401q.253 0 .335-.034 .086-.038 .168-.12 .085-.085 .133-.188 .051-.106 .051-.232 0-.126-.041-.239-.099-.195-.294-.294l-.085-.041h-3.668v-3.387q0-.267-.027-.322-.072-.198-.253-.301-.181-.105-.393-.064z"
+              fill="#ffffff"
+            />
+          </svg>
+          <div
+            data-pencil-name="Label"
+            class="text-[13px]/[normal] box-border text-[#FFFFFF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+          >
+            New pilot
+          </div>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Body"
+        class="box-border w-full [flex:1_1_0] flex flex-col gap-0 p-[16px_76px_48px_76px] justify-start items-start relative [z-index:2]"
+      >
+        <div
+          data-pencil-name="Grid"
+          class="box-border w-full h-fit shrink-0 flex flex-row gap-[24px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Project card · Margin Notes · Ep. 1"
+            class="box-border [flex:1_1_0] h-fit flex flex-col gap-0 justify-start items-start bg-[#FFFFFF] [border:2px_solid_#5285D6] rounded-[12px] overflow-hidden"
+          >
+            <div
+              data-pencil-name="Cover"
+              class="box-border w-full h-[208px] shrink-0 flex flex-col gap-0 justify-center items-center bg-[url('generated.png')] bg-no-repeat bg-cover bg-center [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#DCE0E5] overflow-hidden"
+            ></div>
+            <div
+              data-pencil-name="Project details"
+              class="box-border w-full h-fit shrink-0 flex flex-col gap-[8px] p-[11px_16px] justify-start items-center relative"
+            >
+              <div
+                data-pencil-name="Project title row"
+                class="box-border w-full h-fit shrink-0 flex flex-row gap-[7px] justify-start items-center relative [z-index:0]"
+              >
+                <svg
+                  data-pencil-name="Project file"
+                  viewBox="0 0 14 14"
+                  preserveAspectRatio="xMidYMid meet"
+                  data-icon-name="file"
+                  data-icon-set="lucide"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+                >
+                  <path
+                    d="M3.333 .602q-.588 .041-1.022 .447-.435 .407-.534 .995-.027 .167-.027 4.956 0 4.789 .027 4.956 .099 .533 .469 .926 .372 .39 .905 .503 .11 .013 .67 .027h3.179 3.179q.56-.014 .67-.027 .533-.113 .902-.503 .373-.393 .472-.926 .027-.167 .027-3.801 0-3.633-.027-3.801-.086-.519-.407-.922-.113-.141-1.248-1.275-.895-.882-1.107-1.07-.209-.192-.417-.291-.308-.153-.673-.194-.14-.028-2.492-.028-2.352 0-2.546 .028zM7.588 3.025v1.271l.041 .141q.085 .225 .246 .406 .161 .181 .356 .281 .14 .071 .225 .085 .127 .027 .407 .041h2.211v6.118q0 .434-.037 .52-.035 .082-.12 .174-.082 .089-.164 .133l-.099 .041h-7.308l-.099-.041q-.082-.044-.167-.133-.082-.092-.12-.174-.034-.086-.034-.701v-4.187-4.187q0-.615 .027-.684 .058-.126 .168-.232 .112-.106 .239-.133 .085-.014 2.143-.014h2.071zM9.799 3.039l1.036 1.035h-2.085v-1.035q0-1.036 0-1.05z"
+                    fill="#65717e"
+                  />
+                </svg>
+                <div
+                  data-pencil-name="Margin Notes · Ep. 1"
+                  class="text-[13px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                >
+                  Margin Notes · Ep. 1
+                </div>
+              </div>
+              <div
+                data-pencil-name="Test · Waiting for readers"
+                class="text-[12px]/[normal] box-border w-full text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left relative [z-index:1]"
+              >
+                Test · Waiting for readers
+              </div>
+              <div
+                data-pencil-name="27 panels · 0 readers"
+                class="text-[11px]/[normal] box-border w-full text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left relative [z-index:2]"
+              >
+                27 panels · 0 readers
+              </div>
+              <div
+                data-pencil-name="Open reader test"
+                class="box-border w-fit h-[26px] shrink-0 flex flex-row gap-[4px] p-[0px_4px] justify-center items-center bg-[#00000000] [border:2px_solid_#DCE0E5] rounded-[12px] relative [z-index:3]"
+              >
+                <svg
+                  data-pencil-name="Icon"
+                  viewBox="0 0 14 14"
+                  preserveAspectRatio="xMidYMid meet"
+                  data-icon-name="arrow-right"
+                  data-icon-set="lucide"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+                >
+                  <path
+                    d="M6.901 2.352q-.181 .027-.321 .167-.113 .113-.147 .28-.035 .168 .02 .322 .027 .085 .26 .324 .232 .236 1.364 1.371 1.582 1.582 1.582 1.596 0 .014-3.455 .014h-3.446l-.085 .041q-.222 .113-.301 .338-.075 .222 .007 .434 .058 .096 .14 .181 .086 .082 .168 .12 .085 .034 .533 .034h3.011q3.428 0 3.428 .014 0 .014-1.582 1.596-1.132 1.135-1.364 1.374-.233 .236-.26 .321-.055 .154-.02 .322 .034 .167 .147 .28 .181 .181 .42 .181h.041q.113 0 .198-.055 .14-.099 .516-.464l1.682-1.679q2.112-2.102 2.153-2.184 .072-.126 .072-.28 0-.154-.072-.28-.041-.082-2.15-2.181-2.105-2.102-2.177-2.136-.068-.038-.236-.065-.041 0-.126 .014z"
+                    fill="#242a31"
+                  />
+                </svg>
+                <div
+                  data-pencil-name="Label"
+                  class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+                >
+                  Open reader test
+                </div>
+              </div>
+              <div
+                data-pencil-name="Project options"
+                class="box-border w-[28px] h-[28px] absolute left-[316px] top-[10px] flex flex-row gap-0 justify-center items-center bg-[#F7F8FA] rounded-[7px] [z-index:4]"
+              >
+                <svg
+                  data-pencil-name="Project options icon"
+                  viewBox="0 0 15 15"
+                  preserveAspectRatio="xMidYMid meet"
+                  data-icon-name="ellipsis"
+                  data-icon-set="lucide"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="box-border w-[15px] shrink-0 h-[15px] overflow-visible"
+                >
+                  <path
+                    d="M2.97 6.27q-.286 .014-.538 .194-.363 .241-.491 .64-.125 .396 .007 .795 .136 .396 .498 .652 .282 .194 .674 .194 .271 0 .473-.08 .201-.085 .402-.286 .205-.205 .286-.407 .084-.201 .084-.472 0-.271-.084-.472-.081-.202-.275-.4-.164-.164-.315-.238-.329-.164-.721-.12zM7.365 6.27q-.224 .014-.403 .106-.257 .121-.429 .337-.172 .216-.249 .472-.029 .121-.029 .315 0 .194 .029 .315 .092 .33 .33 .571 .241 .238 .571 .33 .121 .029 .315 .029 .194 0 .315-.029 .33-.092 .568-.33 .241-.241 .333-.571 .029-.121 .029-.315 0-.194-.029-.315-.077-.256-.249-.472-.172-.216-.429-.337-.282-.15-.673-.106zM11.73 6.27q-.421 .029-.751 .358-.179 .198-.264 .4-.08 .201-.08 .472 0 .271 .08 .48 .085 .208 .286 .406 .205 .194 .407 .279 .201 .08 .472 .08 .392 0 .674-.194 .362-.256 .494-.652 .136-.399 .007-.795-.124-.399-.494-.644-.366-.249-.831-.19z"
+                    fill="#242a31"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div
+            data-pencil-name="Project card · Example pilot · Ep. 1"
+            class="box-border [flex:1_1_0] h-fit flex flex-col gap-0 justify-start items-start bg-[#FFFFFF] [border:1px_solid_#DCE0E5] rounded-[12px] overflow-hidden"
+          >
+            <div
+              data-pencil-name="Cover"
+              class="box-border w-full h-[208px] shrink-0 flex flex-col gap-0 justify-center items-center bg-[url('generated-1.png')] bg-no-repeat bg-cover bg-center [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#DCE0E5] overflow-hidden"
+            ></div>
+            <div
+              data-pencil-name="Project details"
+              class="box-border w-full h-fit shrink-0 flex flex-col gap-[8px] p-[11px_16px] justify-start items-center"
+            >
+              <div
+                data-pencil-name="Project title row"
+                class="box-border w-full h-fit shrink-0 flex flex-row gap-[7px] justify-start items-center"
+              >
+                <svg
+                  data-pencil-name="Project file"
+                  viewBox="0 0 14 14"
+                  preserveAspectRatio="xMidYMid meet"
+                  data-icon-name="file"
+                  data-icon-set="lucide"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+                >
+                  <path
+                    d="M3.333 .602q-.588 .041-1.022 .447-.435 .407-.534 .995-.027 .167-.027 4.956 0 4.789 .027 4.956 .099 .533 .469 .926 .372 .39 .905 .503 .11 .013 .67 .027h3.179 3.179q.56-.014 .67-.027 .533-.113 .902-.503 .373-.393 .472-.926 .027-.167 .027-3.801 0-3.633-.027-3.801-.086-.519-.407-.922-.113-.141-1.248-1.275-.895-.882-1.107-1.07-.209-.192-.417-.291-.308-.153-.673-.194-.14-.028-2.492-.028-2.352 0-2.546 .028zM7.588 3.025v1.271l.041 .141q.085 .225 .246 .406 .161 .181 .356 .281 .14 .071 .225 .085 .127 .027 .407 .041h2.211v6.118q0 .434-.037 .52-.035 .082-.12 .174-.082 .089-.164 .133l-.099 .041h-7.308l-.099-.041q-.082-.044-.167-.133-.082-.092-.12-.174-.034-.086-.034-.701v-4.187-4.187q0-.615 .027-.684 .058-.126 .168-.232 .112-.106 .239-.133 .085-.014 2.143-.014h2.071zM9.799 3.039l1.036 1.035h-2.085v-1.035q0-1.036 0-1.05z"
+                    fill="#65717e"
+                  />
+                </svg>
+                <div
+                  data-pencil-name="Example pilot · Ep. 1"
+                  class="text-[13px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                >
+                  Example pilot · Ep. 1
+                </div>
+              </div>
+              <div
+                data-pencil-name="Characters · Building the cast"
+                class="text-[12px]/[normal] box-border w-full text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left"
+              >
+                Characters · Building the cast
+              </div>
+              <div
+                data-pencil-name="Script ready"
+                class="text-[11px]/[normal] box-border w-full text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left"
+              >
+                Script ready
+              </div>
+              <div
+                data-pencil-name="Continue with characters"
+                class="box-border w-fit h-[26px] shrink-0 flex flex-row gap-[4px] p-[0px_4px] justify-center items-center bg-[#00000000] [border:2px_solid_#DCE0E5] rounded-[12px]"
+              >
+                <svg
+                  data-pencil-name="Icon"
+                  viewBox="0 0 14 14"
+                  preserveAspectRatio="xMidYMid meet"
+                  data-icon-name="arrow-right"
+                  data-icon-set="lucide"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+                >
+                  <path
+                    d="M6.901 2.352q-.181 .027-.321 .167-.113 .113-.147 .28-.035 .168 .02 .322 .027 .085 .26 .324 .232 .236 1.364 1.371 1.582 1.582 1.582 1.596 0 .014-3.455 .014h-3.446l-.085 .041q-.222 .113-.301 .338-.075 .222 .007 .434 .058 .096 .14 .181 .086 .082 .168 .12 .085 .034 .533 .034h3.011q3.428 0 3.428 .014 0 .014-1.582 1.596-1.132 1.135-1.364 1.374-.233 .236-.26 .321-.055 .154-.02 .322 .034 .167 .147 .28 .181 .181 .42 .181h.041q.113 0 .198-.055 .14-.099 .516-.464l1.682-1.679q2.112-2.102 2.153-2.184 .072-.126 .072-.28 0-.154-.072-.28-.041-.082-2.15-2.181-2.105-2.102-2.177-2.136-.068-.038-.236-.065-.041 0-.126 .014z"
+                    fill="#242a31"
+                  />
+                </svg>
+                <div
+                  data-pencil-name="Label"
+                  class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+                >
+                  Continue with characters
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            data-pencil-name="New pilot card"
+            class="box-border [flex:1_1_0] h-[324px] flex flex-col gap-[8px] justify-center items-center [border:1px_dashed_#DCE0E5] rounded-[12px]"
+          >
+            <svg
+              data-pencil-name="Add pilot icon"
+              viewBox="0 0 22 22"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="plus"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[22px] h-[22px] shrink-0 overflow-visible"
+            >
+              <path
+                d="M10.844 3.695q-.15 .022-.274 .081-.118 .054-.241 .199-.119 .139-.178 .263-.053 .118-.053 .515v5.345h-5.764l-.134 .064q-.349 .177-.472 .532-.119 .349 .01 .682 .092 .15 .221 .285 .134 .129 .263 .188 .134 .053 .531 .053h5.345v5.345q0 .397 .053 .531 .059 .129 .188 .264 .135 .128 .296 .209 .166 .075 .365 .075 .199 0 .36-.075 .166-.081 .295-.209 .135-.135 .188-.264 .059-.134 .059-.531v-5.345h5.345q.397 0 .526-.053 .134-.059 .263-.188 .134-.135 .21-.296 .08-.166 .08-.365 0-.199-.064-.376-.156-.306-.462-.462l-.134-.064h-5.764v-5.323q0-.419-.043-.505-.112-.312-.397-.473-.285-.166-.618-.102z"
+                fill="#65717e"
+              />
+            </svg>
+            <div
+              data-pencil-name="New pilot"
+              class="text-[14px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+            >
+              New pilot
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Projects (dimmed)"
+        class="box-border w-[1280px] h-[800px] absolute left-0 top-0 flex flex-col gap-0 justify-center items-center bg-[#00000060] [z-index:3]"
+      >
+        <div
+          data-pencil-name="Dialog · New pilot"
+          class="box-border w-[560px] h-fit shrink-0 [box-shadow:0px_2px_7px_#18181b0a] flex flex-col gap-[16px] p-[24px] justify-start items-start bg-[#FFFFFF] [border:1px_solid_#DCE0E5] rounded-[14px] relative"
+        >
+          <div
+            data-pencil-name="Frame"
+            class="box-border w-full h-fit shrink-0 flex flex-col gap-[4px] justify-start items-start relative [z-index:0]"
+          >
+            <div
+              data-pencil-name="New pilot"
+              class="text-[18px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              New pilot
+            </div>
+            <div
+              data-pencil-name="A pilot is one test episode. You can change all of this later."
+              class="text-[11px]/[normal] box-border w-full text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              A pilot is one test episode. You can change all of this later.
+            </div>
+          </div>
+          <div
+            data-pencil-name="Frame"
+            class="box-border w-full h-fit shrink-0 flex flex-col gap-[4px] justify-start items-start relative [z-index:1]"
+          >
+            <div
+              data-pencil-name="Working title"
+              class="text-[11px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Working title
+            </div>
+            <div
+              data-pencil-name="Frame"
+              class="box-border w-full h-[32px] shrink-0 flex flex-row gap-0 p-[0px_10px] justify-start items-center bg-[#FFFFFF] [border:1px_solid_#DCE0E5] rounded-[6px]"
+            >
+              <div
+                data-pencil-name="Margin Notes"
+                class="text-[12px]/[normal] box-border [flex:1_1_0] text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left"
+              >
+                Margin Notes
+              </div>
+            </div>
+          </div>
+          <div
+            data-pencil-name="Frame"
+            class="box-border w-full h-fit shrink-0 flex flex-col gap-[4px] justify-start items-start relative [z-index:2]"
+          >
+            <div
+              data-pencil-name="Logline · one sentence"
+              class="text-[11px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Logline · one sentence
+            </div>
+            <div
+              data-pencil-name="Frame"
+              class="box-border w-full h-[56px] shrink-0 flex flex-row gap-0 p-[8px_10px] justify-start items-start bg-[#FFFFFF] [border:1px_solid_#DCE0E5] rounded-[6px]"
+            >
+              <div
+                data-pencil-name="Two strangers argue about endings in the margins of a secondhand book."
+                class="text-[12px]/[normal] box-border [flex:1_1_0] text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left"
+              >
+                Two strangers argue about endings in the margins of a secondhand book.
+              </div>
+            </div>
+          </div>
+          <div
+            data-pencil-name="Frame"
+            class="box-border w-full h-fit shrink-0 flex flex-col gap-[4px] justify-start items-start relative [z-index:3]"
+          >
+            <div
+              data-pencil-name="Format"
+              class="text-[11px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Format
+            </div>
+            <div
+              data-pencil-name="Frame"
+              class="box-border w-fit h-fit shrink-0 flex flex-row gap-[2px] p-[2px] justify-start items-start bg-[#F7F8FA] rounded-[6px]"
+            >
+              <div
+                data-pencil-name="Frame"
+                class="box-border w-fit shrink-0 h-fit flex flex-col gap-0 p-[5px_12px] justify-start items-start bg-[#FFFFFF] rounded-[4px]"
+              >
+                <div
+                  data-pencil-name="Vertical strip"
+                  class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  Vertical strip
+                </div>
+              </div>
+              <div
+                data-pencil-name="Frame"
+                class="box-border w-fit shrink-0 h-fit flex flex-col gap-0 p-[5px_12px] justify-start items-start rounded-[4px]"
+              >
+                <div
+                  data-pencil-name="Page comic (later)"
+                  class="text-[12px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  Page comic (later)
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            data-pencil-name="Frame"
+            class="box-border w-full h-fit shrink-0 flex flex-col gap-[6px] justify-start items-start relative [z-index:4]"
+          >
+            <div
+              data-pencil-name="Start from"
+              class="text-[11px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Start from
+            </div>
+            <div
+              data-pencil-name="Frame"
+              class="box-border w-full h-fit shrink-0 flex flex-row gap-[10px] p-[10px] justify-start items-center [border:1px_solid_#242A31] rounded-[6px]"
+            >
+              <div
+                data-pencil-name="Frame"
+                class="box-border w-[16px] shrink-0 h-[16px] flex flex-row gap-0 justify-center items-center [border:1px_solid_#242A31] rounded-[8px]"
+              >
+                <div
+                  data-pencil-name="Frame"
+                  class="box-border w-[8px] shrink-0 h-[8px] bg-[#0D75D9] rounded-[4px]"
+                ></div>
+              </div>
+              <div
+                data-pencil-name="Frame"
+                class="box-border [flex:1_1_0] h-fit flex flex-col gap-[2px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="Paste a story or chapter"
+                  class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  Paste a story or chapter
+                </div>
+                <div
+                  data-pencil-name="Recommended. The AI can propose a panel breakdown from it."
+                  class="text-[11px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  Recommended. The AI can propose a panel breakdown from it.
+                </div>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Frame"
+              class="box-border w-full h-fit shrink-0 flex flex-row gap-[10px] p-[10px] justify-start items-center [border:1px_solid_#DCE0E5] rounded-[6px]"
+            >
+              <div
+                data-pencil-name="Frame"
+                class="box-border w-[16px] shrink-0 h-[16px] flex flex-row gap-0 justify-center items-center [border:1px_solid_#242A31] rounded-[8px]"
+              ></div>
+              <div
+                data-pencil-name="Frame"
+                class="box-border [flex:1_1_0] h-fit flex flex-col gap-[2px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="Blank script"
+                  class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  Blank script
+                </div>
+                <div
+                  data-pencil-name="Write every panel yourself."
+                  class="text-[11px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  Write every panel yourself.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            data-pencil-name="Frame"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] justify-end items-start relative [z-index:5]"
+          >
+            <div
+              data-pencil-name="Frame"
+              class="box-border w-[64px] shrink-0 h-[30px] flex flex-row gap-[4px] p-[0px_4px] justify-center items-center bg-[#00000000] [border:2px_solid_#DCE0E5] rounded-[12px]"
+            >
+              <div
+                data-pencil-name="Label"
+                class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+              >
+                Cancel
+              </div>
+            </div>
+            <div
+              data-pencil-name="Frame"
+              class="box-border w-[90px] shrink-0 h-[30px] flex flex-row gap-[4px] p-[0px_4px] justify-center items-center bg-[#0D75D9] rounded-[12px]"
+            >
+              <div
+                data-pencil-name="Label"
+                class="text-[12px]/[normal] box-border text-[#FFFFFF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+              >
+                Create pilot
+              </div>
+            </div>
+          </div>
+          <div
+            data-pencil-name="Close dialog"
+            class="box-border w-[32px] h-[32px] absolute left-[504px] top-[22px] flex flex-row gap-0 justify-center items-center bg-[#FFFFFF] rounded-[6px] [z-index:6]"
+          >
+            <div data-pencil-name="x" class="box-border w-[18px] shrink-0 h-[18px] relative">
+              <svg
+                data-pencil-name="path"
+                viewBox="0 0 9 9"
+                preserveAspectRatio="none"
+                xmlns="http://www.w3.org/2000/svg"
+                class="box-border w-[9px] h-[9px] absolute left-[4.5px] top-[4.5px] overflow-visible [z-index:0]"
+              >
+                <path
+                  d="M-.53 8.47l9-9q.105-.106 .243-.163 .138-.057 .287-.057 .149 0 .287 .057 .138 .057 .243 .163 .106 .105 .163 .243 .057 .138 .057 .287 0 .149-.057 .287-.057 .138-.163 .243l-9 9q-.105 .106-.243 .163-.138 .057-.287 .057-.149 0-.287-.057-.138-.057-.243-.163-.106-.105-.163-.243-.057-.138-.057-.287 0-.149 .057-.287 .057-.138 .163-.243zM8.47 9.53l-9-9q-.106-.105-.163-.243-.057-.138-.057-.287 0-.149 .057-.287 .057-.138 .163-.243 .105-.106 .243-.163 .138-.057 .287-.057 .149 0 .287 .057 .138 .057 .243 .163l9 9q.106 .105 .163 .243 .057 .138 .057 .287 0 .149-.057 .287-.057 .138-.163 .243-.105 .106-.243 .163-.138 .057-.287 .057-.149 0-.287-.057-.138-.057-.243-.163z"
+                  fill="#242a31"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

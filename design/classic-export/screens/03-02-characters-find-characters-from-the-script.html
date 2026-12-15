@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      tailwind = { config: { corePlugins: { preflight: false } } };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter%3Awght%40100..900&family=JetBrains+Mono%3Awght%40100..800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *, ::before, ::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body style="background-color: #F0F2F5">
+    <div
+      data-pencil-name="03.02 Characters · Find characters from the script"
+      class="box-border w-[1280px] h-[800px] flex flex-col gap-0 justify-start items-start bg-[#F0F2F5] overflow-hidden relative"
+    >
+      <div
+        data-pencil-name="Top bar"
+        class="[box-sizing:content-box] w-[1280px] h-[59.5px] shrink-0 flex flex-row gap-0 p-[0px_24px] justify-center items-center bg-[#FFFFFF] [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#DCE0E5] [margin:0px_0px_-0.5px_0px] relative [z-index:0]"
+      >
+        <div
+          data-pencil-name="Workspace tabs"
+          class="box-border w-fit shrink-0 h-[38px] flex flex-row gap-[2px] p-[0px_5px] justify-start items-center bg-[#F7F8FA] [border:1px_solid_#DCE0E5] rounded-[8px] relative [z-index:0]"
+        >
+          <div
+            data-pencil-name="Home tab"
+            class="box-border w-fit shrink-0 h-[28px] flex flex-row gap-[6px] p-[0px_9px] justify-center items-center rounded-[14px]"
+          >
+            <svg
+              data-pencil-name="Home icon"
+              viewBox="0 0 14 14"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="house"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+            >
+              <path
+                d="M6.819 .602q-.479 .027-.855 .321-.126 .099-2.211 1.89l-1.61 1.388q-.448 .389-.588 .56-.113 .11-.198 .28v.014q-.082 .154-.127 .308l-.054 .154 .013 5.458q0 .434 .028 .52 .14 .488 .468 .82 .332 .328 .82 .468 .086 .028 .715 .028l3.78 .013 3.78-.013q.629 0 .715-.028 .488-.14 .817-.468 .331-.332 .471-.82 .028-.086 .028-.52l.013-5.458-.054-.154q-.045-.154-.127-.308v-.014q-.085-.17-.184-.28-.141-.171-.588-.547l-3.781-3.247q-.529-.434-1.271-.365zM7.253 1.818q.082 .045 2.119 1.781 2.037 1.736 2.15 1.859l.027 .031q.072 .069 .086 .168 .013 .126 .027 .588v4.969l-.041 .099q-.14 .277-.434 .335-.099 .028-.981 .028h-.882v-3.835q0-.393-.027-.533-.014-.1-.072-.209l-.027-.044q-.099-.222-.301-.376-.202-.154-.441-.226-.099-.027-.308-.027h-1.148-1.148q-.209 0-.308 .027-.239 .072-.441 .226-.202 .154-.301 .376l-.027 .044q-.058 .109-.072 .209-.027 .14-.027 .533v3.835h-.882q-.882 0-.981-.028-.294-.058-.434-.335l-.041-.099v-4.997q.014-.447 .041-.588 .014-.099 .085-.153l.055-.059q.086-.082 2.085-1.797 2.003-1.716 2.088-1.771 .113-.085 .274-.092 .16-.007 .287 .061zM8.176 9.618v2.058h-2.352v-4.102h2.352z"
+                fill="#65717e"
+              />
+            </svg>
+            <div
+              data-pencil-name="Home"
+              class="text-[12px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+            >
+              Home
+            </div>
+          </div>
+          <div
+            data-pencil-name="Active episode tab"
+            class="box-border w-fit shrink-0 h-[28px] flex flex-row gap-[6px] p-[0px_9px] justify-center items-center bg-[#FFFFFF] [border:1px_solid_#DCE0E5] rounded-[6px]"
+          >
+            <svg
+              data-pencil-name="Episode icon"
+              viewBox="0 0 14 14"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="panels-left-bottom"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+            >
+              <path
+                d="M2.605 1.203q-.506 .086-.879 .438-.369 .348-.509 .864-.028 .086-.028 .715l-.013 3.78 .013 3.78q0 .629 .028 .715 .14 .488 .468 .82 .332 .328 .82 .468 .086 .028 .715 .028l3.78 .013 3.78-.013q.629 0 .715-.028 .488-.14 .817-.468 .331-.332 .471-.82 .028-.086 .028-.715l.013-3.78-.013-3.78q0-.629-.028-.715-.126-.488-.458-.817-.328-.331-.803-.471l-.14-.041h-4.327q-4.338 0-4.45 .027zM4.676 7v4.676h-.882q-.882 0-.981-.028-.294-.058-.434-.335l-.041-.099v-8.428l.041-.099q.072-.141 .188-.23 .12-.092 .26-.119 .085 0 .967-.014h.882zM11.314 2.379q.208 .099 .307 .308l.041 .099 .014 5.39h-5.852v-5.852l5.39 .014zM11.676 10.261l-.014 .953-.041 .099q-.14 .277-.434 .335-.099 .028-2.731 .028h-2.632v-2.352h5.852z"
+                fill="#242a31"
+              />
+            </svg>
+            <div
+              data-pencil-name="Margin Notes · Episode 1"
+              class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+            >
+              Margin Notes · Episode 1
+            </div>
+            <div
+              data-pencil-name="Active tab indicator"
+              class="box-border w-[7px] shrink-0 h-[7px] bg-[#0D75D9] rounded-[50%]"
+            ></div>
+          </div>
+          <div
+            data-pencil-name="New tab"
+            class="box-border w-[28px] shrink-0 h-[28px] flex flex-row gap-[6px] justify-center items-center rounded-[14px]"
+          >
+            <svg
+              data-pencil-name="Add tab icon"
+              viewBox="0 0 14 14"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="plus"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+            >
+              <path
+                d="M6.901 2.352q-.096 .013-.174 .051-.076 .034-.154 .126-.075 .089-.113 .168-.034 .075-.034 .328v3.401h-3.668l-.085 .041q-.222 .113-.301 .338-.075 .222 .007 .434 .058 .096 .14 .181 .086 .082 .168 .12 .085 .034 .338 .034h3.401v3.401q0 .253 .034 .338 .038 .083 .12 .168 .085 .082 .188 .133 .106 .048 .232 .048 .126 0 .229-.048 .106-.051 .188-.133 .085-.085 .12-.168 .037-.085 .037-.338v-3.401h3.401q.253 0 .335-.034 .086-.038 .168-.12 .085-.085 .133-.188 .051-.106 .051-.232 0-.126-.041-.239-.099-.195-.294-.294l-.085-.041h-3.668v-3.387q0-.267-.027-.322-.072-.198-.253-.301-.181-.105-.393-.064z"
+                fill="#65717e"
+              />
+            </svg>
+          </div>
+        </div>
+        <div
+          data-pencil-name="Panel Studio identity"
+          class="box-border w-fit h-[30px] absolute left-[24px] top-[15px] flex flex-row gap-[10px] justify-start items-center [z-index:1]"
+        >
+          <div
+            data-pencil-name="Studio mark"
+            class="box-border w-[30px] shrink-0 h-[30px] flex flex-row gap-0 justify-center items-center bg-[#0D75D9] rounded-[8px]"
+          >
+            <svg
+              data-pencil-name="Panels icon"
+              viewBox="0 0 17 17"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="panels-top-left"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[17px] shrink-0 h-[17px] overflow-visible"
+            >
+              <path
+                d="M3.163 1.461q-.615 .104-1.067 .531-.448 .424-.618 1.05-.034 .104-.034 .868l-.016 4.59 .016 4.59q0 .764 .034 .868 .17 .593 .568 .996 .403 .398 .996 .568 .104 .034 .868 .034l4.59 .016 4.59-.016q.764 0 .868-.034 .593-.17 .992-.568 .402-.403 .573-.996 .033-.104 .033-.868l.016-4.59-.016-4.59q0-.764-.033-.868-.154-.593-.557-.992-.398-.402-.975-.572l-.17-.05h-5.255q-5.266 0-5.403 .033zM13.738 2.889q.253 .12 .373 .373l.05 .121 .017 2.295h-11.356l.017-2.295 .05-.121q.087-.17 .228-.278 .145-.112 .315-.145 .104 0 5.134 0h5.051zM5.678 10.625v3.553h-1.071q-1.071 0-1.191-.033-.357-.071-.527-.407l-.05-.121-.017-6.545h2.856zM14.161 10.334v3.283l-.05 .121q-.17 .336-.527 .407-.12 .033-3.316 .033h-3.196v-7.106h7.106z"
+                fill="#ffffff"
+              />
+            </svg>
+          </div>
+          <div
+            data-pencil-name="Studio name"
+            class="text-[16px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal tracking-[-0.4px] text-left [white-space:nowrap]"
+          >
+            Panel Studio
+          </div>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Floating stage navigation"
+        class="box-border w-[38px] h-fit absolute left-[16px] top-[246px] flex flex-col gap-[8px] justify-start items-center [z-index:1]"
+      >
+        <div
+          data-pencil-name="Stage menu"
+          class="box-border w-[38px] h-fit shrink-0 flex flex-col gap-[3px] p-[4px] justify-center items-center bg-[#FFFFFF] [border:1px_solid_#DCE0E5] rounded-[19px]"
+        >
+          <div
+            data-pencil-name="Overview"
+            class="box-border w-[30px] h-[30px] shrink-0 flex flex-col gap-0 justify-center items-center rounded-[15px]"
+          >
+            <svg
+              data-pencil-name="Overview icon"
+              viewBox="0 0 16 16"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="layout-dashboard"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[16px] h-[16px] shrink-0 overflow-visible"
+            >
+              <path
+                d="M2.32 1.375q-.257 .082-.488 .266-.23 .183-.344 .421l-.031 .051q-.066 .125-.082 .239-.031 .16-.031 .64v4.016q0 .48 .031 .64 .016 .114 .082 .239l.031 .05q.114 .254 .352 .438 .238 .184 .512 .25 .128 .047 1.976 .039 1.848-.008 1.992-.039 .336-.082 .61-.352 .14-.144 .218-.265 .083-.121 .133-.313l.047-.144v-5.102l-.047-.144q-.05-.192-.133-.313-.078-.121-.218-.265-.176-.176-.336-.254l-.02-.016q-.14-.066-.254-.082-.144-.031-.543-.031h-1.312-1.746q-.285 .015-.399 .031zM9.68 1.375q-.321 .066-.61 .352-.14 .144-.222 .265-.078 .121-.129 .313l-.047 .144v2.461l.047 .16q.097 .258 .281 .465 .184 .207 .406 .32l.02 .016q.156 .082 .254 .098 .16 .015 .558 .031l3.344-.016 .16-.047q.305-.097 .535-.328 .235-.234 .332-.519 .032-.098 .032-.289l.015-1.09v-.992q0-.27-.031-.399-.016-.082-.098-.242l-.015-.016q-.114-.253-.344-.429-.23-.176-.504-.258-.113-.031-.383-.031h-1.617q-1.855 0-1.984 .031zM6 4.992v2.352h-3.344v-4.688h3.344zM13.344 3.664v.992h-3.344v-2h3.344zM9.68 7.375q-.321 .066-.61 .352-.14 .144-.222 .265-.078 .121-.129 .313l-.047 .144v5.102l.047 .144q.051 .192 .129 .313 .082 .121 .222 .265 .274 .27 .61 .352 .144 .031 1.992 .039 1.848 .008 1.976-.039 .352-.082 .622-.352 .273-.273 .355-.625 .031-.128 .039-2.648 .008-2.52-.039-2.648-.082-.352-.348-.614-.261-.265-.613-.363-.113-.031-.383-.031h-1.617q-1.855 0-1.984 .031zM13.344 10.992v2.352h-3.344v-4.688h3.344zM2.434 10.016q-.356 .062-.645 .312-.285 .246-.398 .582-.032 .098-.032 .289l-.015 1.09v.992q0 .27 .031 .399 .016 .082 .098 .242l.015 .016q.114 .253 .352 .437 .238 .184 .512 .25 .128 .047 1.976 .039 1.848-.008 1.992-.039 .336-.082 .61-.352 .14-.144 .218-.265 .083-.121 .133-.313l.047-.144v-2.461l-.047-.16q-.097-.258-.281-.465-.184-.207-.406-.32l-.02-.016q-.14-.066-.254-.098-.16-.015-.558-.031h-1.442q-1.777 0-1.886 .016zM6 12.336v1.008h-3.344v-2h3.344z"
+                fill="#65717e"
+              />
+            </svg>
+          </div>
+          <div
+            data-pencil-name="Story"
+            class="box-border w-[30px] h-[30px] shrink-0 flex flex-col gap-0 justify-center items-center bg-[#FFFFFF] [border:1px_solid_#DCE0E5] rounded-[15px]"
+          >
+            <svg
+              data-pencil-name="Story icon"
+              viewBox="0 0 16 16"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="file-pen-line"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[16px] h-[16px] shrink-0 overflow-visible"
+            >
+              <path
+                d="M3.809 .687q-.672 .047-1.168 .512-.496 .465-.61 1.137-.031 .191-.031 5.664 0 5.473 .031 5.664 .114 .609 .535 1.059 .426 .445 1.036 .574 .125 .016 .765 .031h3.633 3.633q.64-.015 .765-.031 .625-.145 1.055-.602 .434-.457 .531-1.093 .016-.161 .008-.399-.008-.242-.051-.355-.039-.114-.148-.223-.258-.242-.594-.176-.336 .063-.465 .383-.046 .078-.054 .145-.008 .062-.016 .257-.008 .192-.023 .254-.016 .063-.047 .129-.113 .223-.336 .336l-.082 .031h-8.352l-.113-.046q-.094-.051-.191-.153-.094-.105-.137-.199-.039-.098-.039-.801v-4.785-4.785q0-.703 .039-.797 .043-.098 .137-.199 .097-.106 .191-.157l.113-.046 2.801-.016q2.781 0 2.895 .016 .113 .015 .242 .082 .078 .047 .261 .214 .184 .168 .809 .793 .945 .926 1.024 .973 .289 .145 .574 .004 .289-.145 .371-.465 .047-.191-.047-.418-.035-.062-.203-.246-.168-.183-.742-.762-.914-.894-1.039-1.007-.547-.45-1.266-.512-.207-.016-2.848-.016-2.64 0-2.847 .031zM12.816 5.375q-.464 .113-.832 .402-.113 .078-1.586 1.551l-1.101 1.121q-.336 .352-.449 .496-.094 .125-.168 .313-.071 .183-.367 1.207-.297 1.023-.313 1.137-.016 .269 .113 .527 .094 .176 .285 .32 .196 .145 .387 .184 .192 .039 .414 0 .227-.039 1.024-.281 .929-.274 1.144-.352 .215-.078 .41-.207 .125-.098 1.575-1.535 1.449-1.442 1.558-1.602 .274-.351 .367-.789 .098-.441 .004-.875-.113-.574-.531-1.008-.414-.433-1.008-.593-.176-.047-.457-.047-.277 0-.469 .031zM13.566 6.734q.098 .051 .2 .157 .105 .101 .156 .179 .078 .145 .078 .332 0 .184-.078 .34-.051 .082-.285 .332-.231 .246-1.207 1.223-.973 .976-1.215 1.199-.238 .223-.32 .258-.11 .047-.743 .23-.632 .184-.64 .168-.008-.015 .199-.711 .211-.699 .25-.761 .039-.063 1.453-1.477 1.418-1.418 1.516-1.469 .14-.062 .324-.062 .187 0 .312 .062zM5.121 11.375q-.211 .066-.332 .242-.117 .176-.117 .383 0 .273 .207 .48 .129 .129 .258 .153 .129 .023 .558 .023 .352 0 .438-.008 .09-.007 .16-.046 .074-.043 .168-.137 .098-.098 .144-.184 .051-.09 .051-.281 0-.191-.047-.289-.113-.191-.32-.305-.082-.047-.156-.054-.07-.008-.438-.008-.511 0-.574 .031z"
+                fill="#65717e"
+              />
+            </svg>
+          </div>
+          <div
+            data-pencil-name="Characters"
+            class="box-border w-[30px] h-[30px] shrink-0 flex flex-col gap-0 justify-center items-center bg-[#E0EFFF] [border:1px_solid_#0D75D9] rounded-[15px]"
+          >
+            <svg
+              data-pencil-name="Characters icon"
+              viewBox="0 0 16 16"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="users"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[16px] h-[16px] shrink-0 overflow-visible"
+            >
+              <path
+                d="M5.535 1.375q-.926 .129-1.633 .707-.703 .574-1.023 1.422-.207 .558-.207 1.168 0 .32 .047 .578 .051 .254 .16 .559 .176 .527 .535 .968 .363 .438 .824 .727 .418 .258 .84 .371 .426 .109 .922 .109 .258 0 .414-.015 .16-.016 .402-.067 .688-.175 1.262-.636 .578-.465 .914-1.121 .223-.45 .305-1.008 .031-.16 .031-.465 0-.305-.031-.465-.113-.75-.531-1.375-.414-.625-1.071-1.023-.496-.305-1.121-.418-.176-.032-.519-.039-.344-.008-.52 .023zM10.496 1.441q-.16 .047-.289 .161-.129 .109-.176 .304-.047 .192 0 .367 .047 .176 .176 .289 .129 .11 .387 .208 .285 .093 .461 .199 .176 .101 .351 .297 .387 .382 .52 .879 .137 .496 .015 .992-.117 .496-.476 .879-.359 .382-.891 .558-.222 .082-.328 .164-.101 .078-.183 .239-.063 .113-.063 .273 0 .156 .063 .27 .097 .222 .32 .335 .144 .067 .289 .059 .144-.012 .383-.09 .402-.129 .695-.312 .297-.184 .586-.489 .895-.894 .977-2.113 .113-1.359-.801-2.43-.559-.671-1.457-.976-.383-.129-.559-.063zM6.223 2.687q.465 .032 .894 .329 .434 .296 .664 .754 .235 .453 .211 1.007-.023 .551-.328 .985-.176 .269-.433 .472-.254 .2-.528 .309-.223 .066-.328 .09-.102 .023-.375 .023-.273 0-.379-.023-.101-.024-.324-.09-.449-.16-.777-.535-.329-.375-.457-.84-.125-.527 .015-1.039 .145-.512 .52-.879 .379-.371 .906-.516 .098-.031 .281-.054 .184-.024 .246-.008zM3.535 9.375q-1.101 .16-1.887 .945-.625 .625-.863 1.504-.082 .274-.097 .504-.016 .231-.016 .938v.879l.047 .128q.066 .11 .16 .207 .242 .223 .578 .168 .336-.054 .481-.359l.046-.113 .016-.91q.016-.707 .031-.883 .016-.176 .082-.399 .16-.433 .535-.777 .375-.344 .84-.473 .176-.046 .614-.062 .441-.016 1.898-.016 1.457 0 1.895 .016 .441 .016 .617 .062 .48 .129 .863 .493 .387 .359 .527 .82 .067 .191 .075 .371 .007 .176 .023 .848l.016 .91 .047 .113q.144 .305 .48 .359 .336 .055 .578-.168 .094-.097 .16-.207l.047-.128v-.879q0-.707-.015-.938-.016-.23-.098-.504-.094-.367-.27-.703-.304-.594-.843-1.031-.536-.442-1.172-.617l-.051-.016q-.191-.066-.336-.082-.176-.016-.641-.016l-1.839-.015q-2.352 0-2.528 .031zM12.512 9.441q-.274 .063-.418 .313-.141 .246-.063 .519 .067 .223 .242 .352 .079 .047 .321 .145 .285 .093 .461 .199 .176 .101 .371 .312 .383 .399 .512 .895 .031 .129 .039 .281 .007 .152 .023 .809l.016 .91 .047 .113q.144 .305 .48 .359 .336 .055 .578-.168 .094-.097 .16-.207l.047-.128 .016-.739q0-.734-.031-1.093-.032-.36-.145-.68-.16-.481-.488-.926-.328-.449-.742-.754-.356-.258-.797-.41-.438-.152-.629-.102z"
+                fill="#0d75d9"
+              />
+            </svg>
+          </div>
+          <div
+            data-pencil-name="Places and props"
+            class="box-border w-[30px] h-[30px] shrink-0 flex flex-col gap-0 justify-center items-center rounded-[15px]"
+          >
+            <svg
+              data-pencil-name="Places and props icon"
+              viewBox="0 0 16 16"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="images"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[16px] h-[16px] shrink-0 overflow-visible"
+            >
+              <path
+                d="M6.465 .687q-.336 .032-.672 .192-.336 .16-.578 .418-.352 .383-.496 .926l-.047 .195v7.199l.047 .192q.082 .289 .207 .504 .129 .214 .336 .425 .211 .207 .426 .336 .214 .125 .503 .207l.192 .047h7.234l.192-.047q.289-.082 .504-.207 .214-.129 .421-.336 .211-.211 .336-.425 .129-.215 .211-.504l.047-.192v-7.234l-.047-.192q-.144-.527-.496-.894-.512-.543-1.297-.625-.191-.016-3.504-.016-3.312 0-3.519 .031zM13.602 2.062q.222 .114 .336 .336l.046 .114 .016 3.25-.176-.114q-.304-.175-.656-.257-.145-.047-.512-.047-.258 0-.347 .015-.086 .016-.211 .047-.196 .051-.371 .129l-.016 .016q-.207 .097-.352 .191-.175 .145-.625 .594l-3.679 3.664h-.239q-.207 0-.312-.023-.106-.024-.215-.09-.144-.11-.242-.301l-.031-.098v-6.976l.047-.114q.128-.285 .433-.367 .098-.031 3.551-.031l3.441 .016zM8.32 3.375q-.273 .082-.496 .266-.222 .183-.336 .421-.097 .176-.121 .313-.023 .137-.015 .355 .007 .215 .039 .36 .097 .285 .328 .519 .234 .231 .519 .321 .289 .086 .602 .054 .312-.031 .535-.191 .098-.066 .215-.176 .121-.113 .187-.226 .176-.239 .215-.543 .039-.305-.058-.598-.094-.297-.328-.527-.231-.235-.516-.332-.16-.047-.395-.047-.23 0-.375 .031zM2.465 4.687q-.336 .016-.672 .184-.336 .168-.578 .426-.352 .383-.496 .926l-.047 .195v7.199l.047 .192q.082 .289 .207 .504 .129 .214 .336 .425 .211 .207 .426 .336 .214 .125 .503 .207l.192 .047h7.234l.192-.047q.718-.211 1.136-.769 .254-.336 .348-.782 .098-.449-.039-.703-.133-.257-.43-.328-.297-.074-.519 .086-.145 .094-.219 .223-.07 .129-.086 .336-.047 .496-.48 .625-.094 .031-3.52 .031-3.426 0-3.52-.031-.289-.082-.433-.383l-.031-.098v-6.976l.062-.145q.16-.32 .594-.367 .289-.031 .465-.207 .144-.145 .183-.352 .039-.211-.066-.418-.102-.207-.309-.289-.097-.047-.195-.054-.094-.008-.285 .007zM12.848 6.687q.175 .032 .304 .122 .129 .086 .45 .406l.398 .402v.926q-.016 .687-.016 .832 0 .145-.031 .211-.097 .191-.242 .301l-.031 .015q-.078 .051-.176 .067-.129 .015-.559 .031h-4l2.817-2.801q.336-.32 .461-.414 .097-.066 .226-.098h.016q.191-.046 .383 0z"
+                fill="#65717e"
+              />
+            </svg>
+          </div>
+          <div
+            data-pencil-name="Panels"
+            class="box-border w-[30px] h-[30px] shrink-0 flex flex-col gap-0 justify-center items-center rounded-[15px]"
+          >
+            <svg
+              data-pencil-name="Panels icon"
+              viewBox="0 0 16 16"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="panels-left-bottom"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[16px] h-[16px] shrink-0 overflow-visible"
+            >
+              <path
+                d="M2.977 1.375q-.579 .098-1.004 .5-.422 .398-.582 .988-.032 .098-.032 .817l-.015 4.32 .015 4.32q0 .719 .032 .817 .16 .558 .535 .937 .379 .375 .937 .535 .098 .032 .817 .032l4.32 .015 4.32-.015q.719 0 .817-.032 .558-.16 .933-.535 .379-.379 .539-.937 .032-.098 .032-.817l.015-4.32-.015-4.32q0-.719-.032-.817-.144-.558-.523-.933-.375-.379-.918-.539l-.16-.047h-4.945q-4.958 0-5.086 .031zM5.344 8v5.344h-1.008q-1.008 0-1.121-.031-.336-.067-.496-.383l-.047-.114v-9.632l.047-.114q.082-.16 .215-.261 .136-.106 .296-.137 .098 0 1.106-.016h1.008zM12.93 2.719q.238 .113 .351 .351l.047 .114 .016 6.16h-6.688v-6.688l6.16 .016zM13.344 11.727l-.016 1.089-.047 .114q-.16 .316-.496 .383-.113 .031-3.121 .031h-3.008v-2.688h6.688z"
+                fill="#65717e"
+              />
+            </svg>
+          </div>
+          <div
+            data-pencil-name="Lettering"
+            class="box-border w-[30px] h-[30px] shrink-0 flex flex-col gap-0 justify-center items-center rounded-[15px]"
+          >
+            <svg
+              data-pencil-name="Lettering icon"
+              viewBox="0 0 16 16"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="message-square-text"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[16px] h-[16px] shrink-0 overflow-visible"
+            >
+              <path
+                d="M2.258 1.375q-.449 .098-.82 .387-.368 .285-.575 .703-.144 .32-.191 .672-.016 .191 0 5.726v4.77q.016 .781 .031 .863 .129 .383 .426 .609 .297 .223 .664 .223 .27 0 .527-.129 .114-.047 .254-.183 .145-.137 .754-.727 .848-.848 .945-.898l.094-.047 9.25-.016 .192-.047q.289-.082 .504-.207 .214-.129 .421-.336 .211-.211 .336-.425 .129-.215 .211-.504l.047-.192 .016-7.199q-.016-.93-.031-1.234-.016-.223-.047-.383-.16-.543-.578-.926-.415-.387-.961-.5-.125-.031-.926-.031h-4.817-4.769q-.832 .015-.957 .031zM13.441 2.687q.352 .047 .497 .368l.046 .113v8.32l-.031 .098q-.144 .285-.402 .383-.063 .015-4.688 .031l-4.605 .016-.18 .031q-.156 .051-.301 .113-.242 .098-.418 .242-.175 .141-.687 .668l-.672 .657 .016-10.559 .047-.113q.066-.145 .191-.246 .129-.106 .266-.129 .136-.024 5.464-.024 5.329 0 5.457 .031zM4.512 4.016q-.16 .046-.297 .175-.137 .129-.184 .289-.062 .223 .032 .45 .097 .222 .304 .336 .082 .046 .227 .046 .207 .016 .812 .032l4.739-.016 .128-.047q.239-.129 .333-.367 .097-.242 .007-.48-.086-.243-.324-.372l-.113-.046-2.801-.016q-2.781 0-2.863 .016zM4.543 6.687q-.207 .032-.367 .208-.16 .175-.176 .402 0 .16 .07 .32 .075 .16 .219 .254l.031 .031q.063 .051 .207 .067 .176 .015 .786 .031h5.375q.609-.016 .785-.031 .144-.016 .207-.067l.031-.031q.242-.16 .281-.422 .039-.265-.113-.496-.152-.234-.438-.266-.128-.031-3.457-.031-3.328 0-3.441 .031zM4.434 9.375q-.114 .051-.219 .148-.102 .094-.145 .184-.039 .086-.047 .133-.007 .047-.007 .16 0 .176 .047 .289 .128 .238 .371 .336 .078 .031 .367 .031h1.871 1.871q.289 0 .383-.039 .097-.043 .191-.137 .098-.097 .153-.214 .058-.121 .058-.266 0-.145-.047-.273-.113-.223-.336-.336l-.097-.047h-4.047q-.305 .015-.367 .031z"
+                fill="#65717e"
+              />
+            </svg>
+          </div>
+          <div
+            data-pencil-name="Test"
+            class="box-border w-[30px] h-[30px] shrink-0 flex flex-col gap-0 justify-center items-center rounded-[15px]"
+          >
+            <svg
+              data-pencil-name="Test icon"
+              viewBox="0 0 16 16"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="vote"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[16px] h-[16px] shrink-0 overflow-visible"
+            >
+              <path
+                d="M4.465 2.687q-.336 .032-.672 .192-.336 .16-.578 .418-.352 .367-.496 .894l-.047 .192-.016 7.617-1.488 .016-.113 .047q-.321 .144-.375 .48-.055 .336 .183 .594 .145 .144 .352 .191 .113 .016 6.785 .016 6.672 0 6.785-.031 .27-.047 .422-.27 .152-.227 .106-.5-.016-.109-.059-.188-.039-.082-.129-.16-.086-.082-.18-.132l-.113-.047-1.488-.016-.016-7.617-.047-.192q-.144-.527-.496-.879-.512-.558-1.297-.64-.191-.016-3.504-.016-3.312 0-3.519 .031zM11.602 4.062q.222 .114 .336 .336l.046 .114 .016 7.488h-8l.016-7.488 .047-.114q.066-.14 .183-.246 .121-.105 .266-.136 .082-.016 3.535-.016l3.441 .016zM9.84 6.016q-.078 .031-.145 .058-.062 .024-1.214 1.172l-1.137 1.137-.465-.461q-.305-.305-.414-.387-.145-.129-.227-.16-.078-.031-.222-.031-.145 0-.192 .015-.047 .016-.113 .047-.207 .114-.32 .305-.047 .098-.047 .289v.016q0 .16 .039 .242 .043 .078 .203 .254 .109 .129 .559 .578l.046 .047q.481 .48 .633 .625 .153 .14 .231 .176 .16 .078 .336 .062 .175-.016 .32-.113 .082-.063 1.473-1.453 .992-.993 1.199-1.215 .211-.227 .242-.309 .109-.316-.066-.598-.176-.281-.512-.296-.145-.016-.207 0z"
+                fill="#65717e"
+              />
+            </svg>
+          </div>
+          <div
+            data-pencil-name="Decide"
+            class="box-border w-[30px] h-[30px] shrink-0 flex flex-col gap-0 justify-center items-center rounded-[15px]"
+          >
+            <svg
+              data-pencil-name="Decide icon"
+              viewBox="0 0 16 16"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="signpost"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[16px] h-[16px] shrink-0 overflow-visible"
+            >
+              <path
+                d="M7.824 1.359q-.289 .098-.433 .352-.032 .082-.039 .187-.008 .102-.008 .676v.77h-3.696l-.175 .062q-.383 .114-.657 .321-.113 .082-.945 .875-.832 .789-.91 .902-.242 .289-.281 .691-.039 .399 .136 .75 .047 .094 .118 .192 .074 .093 .921 .91 .848 .816 .946 .898 .351 .239 .785 .352 .094 .016 .414 .031l3.344 .016v4.847l.047 .098q.05 .078 .144 .176 .098 .094 .184 .144 .09 .047 .281 .047 .191 0 .277-.047 .09-.05 .184-.144 .098-.098 .148-.176l.047-.098v-4.847h1.696q1.695 0 1.871-.031 .258-.016 .519-.129 .266-.114 .473-.254 .113-.098 .945-.899 .832-.801 .91-.894 .161-.207 .227-.496 .031-.114 .031-.321 0-.48-.289-.816-.094-.113-.918-.902-.824-.793-.937-.875-.274-.207-.657-.321l-.175-.062h-3.696v-.77q0-.574-.008-.676-.007-.105-.039-.187-.113-.207-.32-.305-.098-.047-.258-.054-.16-.008-.207 .007zM12.207 4.687q.098 .047 .242 .176 .145 .129 .641 .594l.91 .879-.801 .769q-.816 .782-.91 .832l-.113 .047h-8.352l-.097-.047q-.11-.05-.911-.816-.8-.769-.8-.793 0-.023 1.425-1.383 .145-.129 .231-.183 .09-.059 .199-.075 .113-.015 4.184-.015 4.074 0 4.152 .015z"
+                fill="#65717e"
+              />
+            </svg>
+          </div>
+        </div>
+        <div
+          data-pencil-name="More options"
+          class="box-border w-[38px] h-[38px] shrink-0 flex flex-col gap-0 justify-center items-center bg-[#FFFFFF] [border:1px_solid_#DCE0E5] rounded-[19px]"
+        >
+          <svg
+            data-pencil-name="More options icon"
+            viewBox="0 0 16 16"
+            preserveAspectRatio="xMidYMid meet"
+            data-icon-name="ellipsis"
+            data-icon-set="lucide"
+            xmlns="http://www.w3.org/2000/svg"
+            class="box-border w-[16px] h-[16px] shrink-0 overflow-visible"
+          >
+            <path
+              d="M3.168 6.687q-.305 .016-.574 .208-.387 .257-.524 .683-.132 .422 .008 .848 .145 .422 .531 .695 .301 .207 .719 .207 .289 0 .504-.086 .215-.09 .43-.304 .218-.219 .304-.434 .09-.215 .09-.504 0-.289-.09-.504-.086-.215-.293-.426-.175-.175-.335-.254-.352-.175-.77-.129zM7.856 6.687q-.239 .016-.43 .114-.274 .129-.457 .359-.184 .231-.266 .504-.031 .129-.031 .336 0 .207 .031 .336 .098 .352 .352 .609 .258 .254 .609 .352 .129 .031 .336 .031 .207 0 .336-.031 .352-.098 .605-.352 .258-.257 .356-.609 .031-.129 .031-.336 0-.207-.031-.336-.082-.273-.266-.504-.183-.23-.457-.359-.301-.16-.718-.114zM12.512 6.687q-.449 .032-.801 .383-.191 .211-.281 .426-.086 .215-.086 .504 0 .289 .086 .512 .09 .222 .304 .433 .219 .207 .434 .297 .215 .086 .504 .086 .418 0 .719-.207 .386-.273 .527-.695 .145-.426 .008-.848-.133-.426-.528-.687-.39-.266-.886-.204z"
+              fill="#65717e"
+            />
+          </svg>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Body"
+        class="box-border w-full [flex:1_1_0] flex flex-row gap-[24px] p-[24px_24px_24px_76px] justify-start items-start relative [z-index:2]"
+      >
+        <div
+          data-pencil-name="Cast"
+          class="box-border w-[300px] shrink-0 h-full flex flex-col gap-[8px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Frame"
+            class="box-border w-full h-fit shrink-0 flex flex-col gap-[16px] p-[2px_0px] justify-center items-start"
+          >
+            <div
+              data-pencil-name="Cast heading"
+              class="box-border w-full h-[24px] shrink-0 flex flex-row gap-0 justify-start items-center"
+            >
+              <div
+                data-pencil-name="Cast"
+                class="text-[20px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal tracking-[-0.45px] text-left [white-space:nowrap]"
+              >
+                Cast
+              </div>
+            </div>
+            <div
+              data-pencil-name="Add characters manually or find them in the approved script. Dashed cards are suggestions."
+              class="text-[11px]/[normal] box-border w-full text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              Add characters manually or find them in the approved script. Dashed cards are
+              suggestions.
+            </div>
+            <div
+              data-pencil-name="CHARACTERS"
+              class="text-[10px]/[normal] box-border text-[#65717E] font-['JetBrains_Mono',system-ui,sans-serif] font-normal tracking-[0.35px] text-left [white-space:nowrap]"
+            >
+              CHARACTERS
+            </div>
+          </div>
+          <div
+            data-pencil-name="Character · Mira"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[12px] p-[10px] justify-start items-center bg-[#E0EFFF] [border:1px_solid_#0D75D9] rounded-[8px]"
+          >
+            <div
+              data-pencil-name="Frame"
+              class="box-border w-[56px] shrink-0 h-[56px] bg-[url('generated-7.png')] bg-no-repeat bg-cover bg-center [border:1px_solid_#DCE0E5] rounded-[4px] overflow-hidden"
+            ></div>
+            <div
+              data-pencil-name="Frame"
+              class="box-border [flex:1_1_0] h-fit flex flex-col gap-[2px] justify-start items-start"
+            >
+              <div
+                data-pencil-name="Mira"
+                class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+              >
+                Mira
+              </div>
+              <div
+                data-pencil-name="19 panels · AI accepted"
+                class="text-[10px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+              >
+                19 panels · AI accepted
+              </div>
+            </div>
+            <div
+              data-pencil-name="Frame"
+              class="box-border w-fit shrink-0 h-fit flex flex-row gap-[6px] justify-start items-center"
+            >
+              <div
+                data-pencil-name="In cast"
+                class="text-[10px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+              >
+                In cast
+              </div>
+              <div
+                data-pencil-name="Delete"
+                class="box-border w-[24px] shrink-0 h-[24px] flex flex-row gap-0 justify-center items-center [border:1px_solid_#DCE0E5] rounded-[4px]"
+              >
+                <div
+                  data-pencil-name="delete-outlined"
+                  class="box-border w-[13px] shrink-0 h-[13px] relative"
+                >
+                  <svg
+                    data-pencil-name="path"
+                    viewBox="0 0 9.75 10.16"
+                    preserveAspectRatio="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="box-border w-[9.75px] h-[10.16px] absolute left-[1.63px] top-[1.42px] overflow-visible [z-index:0]"
+                  >
+                    <path
+                      d="M2.94 .92h-.1c.05 0 .1-.05 .1-.11zM2.94 .92h3.86v-.11c0 .06 .05 .11 .1 .11h-.1v.91h.91v-1.02c0-.44-.36-.81-.81-.81h-4.06c-.45 0-.81 .37-.81 .81v1.02h.91v-.91zM9.34 1.83h-8.94c-.22 0-.4 .18-.4 .41v.4c0 .06 .04 .1 .1 .1h.76l.32 6.64c.02 .44 .38 .78 .81 .78h5.76c.44 0 .79-.34 .81-.78l.32-6.64h.76c.06 0 .11-.04 .11-.1v-.4c0-.23-.19-.41-.41-.41zM7.65 9.24h-5.56l-.31-6.5h6.18z"
+                      fill="#65717e"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            data-pencil-name="Character · Hana"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[12px] p-[10px] justify-start items-center bg-[#FFFFFF] [border:1px_solid_#DCE0E5] rounded-[8px]"
+          >
+            <div
+              data-pencil-name="Frame"
+              class="box-border w-[56px] shrink-0 h-[56px] bg-[url('generated-5.png')] bg-no-repeat bg-cover bg-center [border:1px_solid_#DCE0E5] rounded-[4px] overflow-hidden"
+            ></div>
+            <div
+              data-pencil-name="Frame"
+              class="box-border [flex:1_1_0] h-fit flex flex-col gap-[2px] justify-start items-start"
+            >
+              <div
+                data-pencil-name="Hana"
+                class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+              >
+                Hana
+              </div>
+              <div
+                data-pencil-name="14 panels · added by you"
+                class="text-[10px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+              >
+                14 panels · added by you
+              </div>
+            </div>
+            <div
+              data-pencil-name="Frame"
+              class="box-border w-fit shrink-0 h-fit flex flex-row gap-[6px] justify-start items-center"
+            >
+              <div
+                data-pencil-name="In cast"
+                class="text-[10px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+              >
+                In cast
+              </div>
+              <div
+                data-pencil-name="Delete"
+                class="box-border w-[24px] shrink-0 h-[24px] flex flex-row gap-0 justify-center items-center [border:1px_solid_#DCE0E5] rounded-[4px]"
+              >
+                <div
+                  data-pencil-name="delete-outlined"
+                  class="box-border w-[13px] shrink-0 h-[13px] relative"
+                >
+                  <svg
+                    data-pencil-name="path"
+                    viewBox="0 0 9.75 10.16"
+                    preserveAspectRatio="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="box-border w-[9.75px] h-[10.16px] absolute left-[1.63px] top-[1.42px] overflow-visible [z-index:0]"
+                  >
+                    <path
+                      d="M2.94 .92h-.1c.05 0 .1-.05 .1-.11zM2.94 .92h3.86v-.11c0 .06 .05 .11 .1 .11h-.1v.91h.91v-1.02c0-.44-.36-.81-.81-.81h-4.06c-.45 0-.81 .37-.81 .81v1.02h.91v-.91zM9.34 1.83h-8.94c-.22 0-.4 .18-.4 .41v.4c0 .06 .04 .1 .1 .1h.76l.32 6.64c.02 .44 .38 .78 .81 .78h5.76c.44 0 .79-.34 .81-.78l.32-6.64h.76c.06 0 .11-.04 .11-.1v-.4c0-.23-.19-.41-.41-.41zM7.65 9.24h-5.56l-.31-6.5h6.18z"
+                      fill="#65717e"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          data-pencil-name="Character facts"
+          class="box-border [flex:1_1_0] h-full [box-shadow:0px_2px_7px_#18181b0a] flex flex-col gap-[14px] p-[20px] justify-start items-start bg-[#FFFFFF] [border:1px_solid_#DCE0E5] rounded-[14px]"
+        >
+          <div
+            data-pencil-name="Frame"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-0 justify-start items-center"
+          >
+            <div
+              data-pencil-name="Mira"
+              class="text-[24px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal tracking-[-0.45px] text-left [white-space:nowrap]"
+            >
+              Mira
+            </div>
+            <div data-pencil-name="Frame" class="box-border [flex:1_1_0] h-[1px]"></div>
+            <div
+              data-pencil-name="Frame"
+              class="box-border w-[84px] shrink-0 h-[30px] flex flex-row gap-[4px] p-[0px_4px] justify-center items-center bg-[#0D75D9] rounded-[12px]"
+            >
+              <div
+                data-pencil-name="Label"
+                class="text-[12px]/[normal] box-border text-[#FFFFFF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+              >
+                Save facts
+              </div>
+            </div>
+          </div>
+          <div
+            data-pencil-name="Facts go into every render of Mira. Write them like notes to an artist."
+            class="text-[11px]/[normal] box-border w-full text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left"
+          >
+            Facts go into every render of Mira. Write them like notes to an artist.
+          </div>
+          <div
+            data-pencil-name="Frame"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[12px] justify-start items-start"
+          >
+            <div
+              data-pencil-name="Frame"
+              class="box-border [flex:1_1_0] h-fit flex flex-col gap-[4px] justify-start items-start"
+            >
+              <div
+                data-pencil-name="Role"
+                class="text-[11px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+              >
+                Role
+              </div>
+              <div
+                data-pencil-name="Frame"
+                class="box-border w-full h-[32px] shrink-0 flex flex-row gap-0 p-[0px_10px] justify-start items-center bg-[#FFFFFF] [border:1px_solid_#DCE0E5] rounded-[6px]"
+              >
+                <div
+                  data-pencil-name="Lead · bookshop regular"
+                  class="text-[12px]/[normal] box-border [flex:1_1_0] text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left"
+                >
+                  Lead · bookshop regular
+                </div>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Frame"
+              class="box-border [flex:1_1_0] h-fit flex flex-col gap-[4px] justify-start items-start"
+            >
+              <div
+                data-pencil-name="Age"
+                class="text-[11px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+              >
+                Age
+              </div>
+              <div
+                data-pencil-name="Frame"
+                class="box-border w-full h-[32px] shrink-0 flex flex-row gap-0 p-[0px_10px] justify-start items-center bg-[#FFFFFF] [border:1px_solid_#DCE0E5] rounded-[6px]"
+              >
+                <div
+                  data-pencil-name="Mid-20s"
+                  class="text-[12px]/[normal] box-border [flex:1_1_0] text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left"
+                >
+                  Mid-20s
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            data-pencil-name="Frame"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[12px] justify-start items-start"
+          >
+            <div
+              data-pencil-name="Frame"
+              class="box-border [flex:1_1_0] h-fit flex flex-col gap-[4px] justify-start items-start"
+            >
+              <div
+                data-pencil-name="Hair"
+                class="text-[11px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+              >
+                Hair
+              </div>
+              <div
+                data-pencil-name="Frame"
+                class="box-border w-full h-[32px] shrink-0 flex flex-row gap-0 p-[0px_10px] justify-start items-center bg-[#FFFFFF] [border:1px_solid_#DCE0E5] rounded-[6px]"
+              >
+                <div
+                  data-pencil-name="Black bob, straight fringe"
+                  class="text-[12px]/[normal] box-border [flex:1_1_0] text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left"
+                >
+                  Black bob, straight fringe
+                </div>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Frame"
+              class="box-border [flex:1_1_0] h-fit flex flex-col gap-[4px] justify-start items-start"
+            >
+              <div
+                data-pencil-name="Outfit"
+                class="text-[11px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+              >
+                Outfit
+              </div>
+              <div
+                data-pencil-name="Frame"
+                class="box-border w-full h-[32px] shrink-0 flex flex-row gap-0 p-[0px_10px] justify-start items-center bg-[#FFFFFF] [border:1px_solid_#DCE0E5] rounded-[6px]"
+              >
+                <div
+                  data-pencil-name="Green hoodie, tote bag"
+                  class="text-[12px]/[normal] box-border [flex:1_1_0] text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left"
+                >
+                  Green hoodie, tote bag
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            data-pencil-name="Frame"
+            class="box-border w-full h-fit shrink-0 flex flex-col gap-[4px] justify-start items-start"
+          >
+            <div
+              data-pencil-name="Voice"
+              class="text-[11px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Voice
+            </div>
+            <div
+              data-pencil-name="Frame"
+              class="box-border w-full h-[32px] shrink-0 flex flex-row gap-0 p-[0px_10px] justify-start items-center bg-[#FFFFFF] [border:1px_solid_#DCE0E5] rounded-[6px]"
+            >
+              <div
+                data-pencil-name="Short, dry, kind underneath"
+                class="text-[12px]/[normal] box-border [flex:1_1_0] text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left"
+              >
+                Short, dry, kind underneath
+              </div>
+            </div>
+          </div>
+          <div
+            data-pencil-name="Frame"
+            class="box-border w-full h-fit shrink-0 flex flex-col gap-[6px] justify-start items-start"
+          >
+            <div
+              data-pencil-name="Palette"
+              class="text-[11px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Palette
+            </div>
+            <div
+              data-pencil-name="Frame"
+              class="box-border w-fit h-fit shrink-0 flex flex-row gap-[6px] justify-start items-start"
+            >
+              <div
+                data-pencil-name="Frame"
+                class="box-border w-[28px] shrink-0 h-[28px] bg-[#0D75D9] rounded-[4px]"
+              ></div>
+              <div
+                data-pencil-name="Frame"
+                class="box-border w-[28px] shrink-0 h-[28px] bg-[#555555ff] rounded-[4px]"
+              ></div>
+              <div
+                data-pencil-name="Frame"
+                class="box-border w-[28px] shrink-0 h-[28px] bg-[#7a7a7aff] rounded-[4px]"
+              ></div>
+              <div
+                data-pencil-name="Frame"
+                class="box-border w-[28px] shrink-0 h-[28px] bg-[#a6a6a6ff] rounded-[4px]"
+              ></div>
+              <div
+                data-pencil-name="Frame"
+                class="box-border w-[28px] shrink-0 h-[28px] bg-[#DCE0E5] rounded-[4px]"
+              ></div>
+              <div
+                data-pencil-name="Frame"
+                class="box-border w-[28px] shrink-0 h-[28px] flex flex-row gap-0 justify-center items-center [border:1px_solid_#DCE0E5] rounded-[4px]"
+              >
+                <div
+                  data-pencil-name="+"
+                  class="text-[14px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  +
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            data-pencil-name="Frame"
+            class="box-border w-full h-fit shrink-0 flex flex-col gap-[6px] justify-start items-start"
+          >
+            <div
+              data-pencil-name="Her lines in the script"
+              class="text-[11px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Her lines in the script
+            </div>
+            <div
+              data-pencil-name="Frame"
+              class="box-border w-full h-fit shrink-0 flex flex-col gap-[4px] p-[10px] justify-start items-start bg-[#FFFFFF] rounded-[6px]"
+            >
+              <div
+                data-pencil-name="“Who reads the ending first?” · panel 4"
+                class="text-[12px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+              >
+                “Who reads the ending first?” · panel 4
+              </div>
+              <div
+                data-pencil-name="“…You really do read the last page first.” · panel 12"
+                class="text-[12px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+              >
+                “…You really do read the last page first.” · panel 12
+              </div>
+            </div>
+          </div>
+          <div data-pencil-name="Frame" class="box-border w-[1px] [flex:1_1_0]"></div>
+          <div
+            data-pencil-name="Frame"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] justify-start items-center"
+          >
+            <div
+              data-pencil-name="Frame"
+              class="box-border w-[133px] shrink-0 h-[30px] flex flex-row gap-[4px] p-[0px_4px] justify-center items-center bg-[#00000000] [border:2px_solid_#DCE0E5] rounded-[12px]"
+            >
+              <div
+                data-pencil-name="Label"
+                class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+              >
+                Delete character
+              </div>
+            </div>
+            <div data-pencil-name="Frame" class="box-border [flex:1_1_0] h-[1px]"></div>
+            <div
+              data-pencil-name="Next: make her character sheet"
+              class="text-[11px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Next: make her character sheet
+            </div>
+            <div
+              data-pencil-name="Frame"
+              class="box-border w-[105px] shrink-0 h-[30px] flex flex-row gap-[4px] p-[0px_4px] justify-center items-center bg-[#00000000] [border:2px_solid_#DCE0E5] rounded-[12px]"
+            >
+              <div
+                data-pencil-name="Label"
+                class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+              >
+                Make sheet →
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Add character"
+        class="box-border w-[102px] h-[28px] absolute left-[274px] top-[84px] [z-index:3]"
+      >
+        <div
+          data-pencil-name="Add character"
+          class="box-border w-[102px] h-[28px] absolute left-0 top-0 flex flex-row gap-[4px] p-[0px_4px] justify-center items-center bg-[#00000000] [border:2px_solid_#DCE0E5] rounded-[12px] [z-index:0]"
+        >
+          <div
+            data-pencil-name="Label"
+            class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+          >
+            Add character
+          </div>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Create from script · Start"
+        class="box-border w-[28px] h-[28px] absolute left-[238px] top-[84px] [z-index:4]"
+      >
+        <div
+          data-pencil-name="Create from script"
+          class="box-border w-[28px] h-[28px] absolute left-0 top-0 flex flex-row gap-0 justify-center items-center bg-[#FFFFFF] [border:1px_solid_#DCE0E5] rounded-[6px] [z-index:0]"
+        >
+          <div
+            data-pencil-name="State=Closed"
+            class="box-border w-[28px] shrink-0 h-[28px] relative"
+          >
+            <div
+              data-pencil-name="Create from script"
+              class="box-border w-[28px] h-[28px] absolute left-0 top-0 flex flex-row gap-0 justify-center items-center bg-[#FFFFFF] [border:1px_solid_#DCE0E5] rounded-[6px] [z-index:0]"
+            >
+              <div
+                data-pencil-name="sparkles"
+                class="box-border w-[15px] shrink-0 h-[15px] relative"
+              >
+                <svg
+                  data-pencil-name="path"
+                  viewBox="0 0 12.5 12.5"
+                  preserveAspectRatio="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="box-border w-[12.5px] h-[12.5px] absolute left-[1.25px] top-[1.25px] overflow-visible [z-index:0]"
+                >
+                  <path
+                    d="M5.024 .407q.075-.453 .429-.746 .345-.286 .797-.286 .452 0 .797 .286 .354 .293 .429 .746l-.616 .103 .614-.117 .66 3.47q.038 .192 .174 .329 .137 .136 .332 .175l3.467 .659-.117 .614 .103-.616q.453 .075 .746 .429 .286 .345 .286 .797 0 .452-.286 .797-.293 .354-.746 .429l-.103-.616 .117 .614-3.47 .66q-.192 .038-.329 .174-.136 .137-.175 .332l-.659 3.467-.614-.117 .616 .103q-.075 .453-.429 .746-.345 .286-.797 .286-.452 0-.797-.286-.354-.293-.429-.746l.616-.103-.614 .117-.66-3.47q-.038-.192-.174-.329-.137-.136-.332-.175l-3.467-.659 .117-.614-.103 .616q-.453-.075-.746-.429-.286-.345-.286-.797 0-.452 .286-.797 .293-.354 .746-.429l.103 .616-.117-.614 3.47-.66q.192-.038 .329-.174 .136-.137 .175-.332l.659-3.467 .614 .117-.616-.103zM6.256 .613q0 .002 0 .003 0 .002-.001 .004 0 .002 0 .003-.001 .002-.001 .004l-.661 3.473q-.111 .57-.517 .976-.406 .406-.979 .518l-3.47 .66q-.002 0-.004 .001-.001 0-.003 0-.002 .001-.004 .001-.001 0-.003 0 .006-.001 .011-.006h.001-.001q-.005-.005-.011-.006 .002 0 .003 0 .002 0 .004 .001 .002 0 .003 0 .002 .001 .004 .001l3.473 .661q.57 .111 .976 .517 .406 .406 .518 .979l.66 3.47q0 .002 .001 .004 0 .001 0 .003 .001 .002 .001 .004 0 .001 0 .003-.001-.006-.006-.011v-.001 .001q-.005 .005-.006 .011 0-.002 0-.003 0-.002 .001-.004 0-.002 0-.003 .001-.002 .001-.004l.661-3.473q.111-.57 .517-.976 .406-.406 .979-.518l3.47-.66q.002 0 .004-.001 .001 0 .003 0 .002-.001 .004-.001 .001 0 .003 0-.006 .001-.011 .006h-.001 .001q.005 .005 .011 .006-.002 0-.003 0-.002 0-.004-.001-.002 0-.003 0-.002-.001-.004-.001l-3.473-.661q-.57-.111-.976-.517-.406-.406-.518-.979l-.66-3.47q0-.002-.001-.004 0-.001 0-.003-.001-.002-.001-.004 0-.001 0-.003 .001 .006 .006 .011v.001-.001q.005-.005 .006-.011z"
+                    fill="#242a31"
+                  />
+                </svg>
+                <svg
+                  data-pencil-name="path"
+                  viewBox="0 0 2.5 2.5"
+                  preserveAspectRatio="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="box-border w-[2.5px] h-[2.5px] absolute left-[1.25px] top-[11.25px] overflow-visible [z-index:1]"
+                >
+                  <path
+                    d="M.625 1.25q0 .259 .183 .442 .183 .183 .442 .183 .259 0 .442-.183 .183-.183 .183-.442 0-.259-.183-.442-.183-.183-.442-.183-.259 0-.442 .183-.183 .183-.183 .442zM-.625 1.25q0-.381 .148-.73 .142-.336 .401-.596 .26-.259 .596-.401 .349-.148 .73-.148 .381 0 .73 .148 .336 .142 .596 .401 .259 .26 .401 .596 .148 .349 .148 .73 0 .381-.148 .73-.142 .336-.401 .596-.26 .259-.596 .401-.349 .148-.73 .148-.381 0-.73-.148-.336-.142-.596-.401-.259-.26-.401-.596-.148-.349-.148-.73z"
+                    fill="#242a31"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          data-pencil-name="Content"
+          class="box-border w-[1280px] h-[800px] absolute left-[-238px] top-[-84px] flex flex-col gap-0 justify-center items-center bg-[#00000060] [z-index:1]"
+        >
+          <div
+            data-pencil-name="Script discovery dialog"
+            class="box-border w-[512px] h-fit shrink-0 [box-shadow:0px_2px_7px_#18181b0a] flex flex-col gap-[20px] p-[24px] justify-start items-start bg-[#FFFFFF] [border:1px_solid_#DCE0E5] rounded-[14px] relative"
+          >
+            <div
+              data-pencil-name="Heading"
+              class="box-border w-full h-fit shrink-0 flex flex-col gap-[6px] justify-start items-start relative [z-index:0]"
+            >
+              <div data-pencil-name="Title" class="box-border w-full h-[28px] shrink-0 relative">
+                <div
+                  data-pencil-name="Create from script"
+                  class="text-[22px]/[normal] box-border absolute left-0 top-0 text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal tracking-[-0.45px] text-left [white-space:nowrap] [z-index:0]"
+                >
+                  Create from script
+                </div>
+              </div>
+              <div
+                data-pencil-name="Description"
+                class="box-border w-full h-[18px] shrink-0 relative"
+              >
+                <div
+                  data-pencil-name="Find characters in the approved script for this episode."
+                  class="text-[13px]/[normal] box-border absolute left-0 top-0 text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap] [z-index:0]"
+                >
+                  Find characters in the approved script for this episode.
+                </div>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Approved source"
+              class="box-border w-full h-fit shrink-0 flex flex-row gap-[12px] p-[12px] justify-start items-center bg-[#FFFFFF] [border:1px_solid_#DCE0E5] rounded-[6px] relative [z-index:1]"
+            >
+              <div
+                data-pencil-name="file-text"
+                class="box-border w-[20px] shrink-0 h-[20px] relative"
+              >
+                <svg
+                  data-pencil-name="path"
+                  viewBox="0 0 13.34 16.66"
+                  preserveAspectRatio="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="box-border w-[13.34px] h-[16.66px] absolute left-[3.33px] top-[1.67px] overflow-visible [z-index:0]"
+                >
+                  <path
+                    d="M1.67 17.493q-.494 0-.951-.184-.467-.189-.818-.54-.353-.364-.541-.812-.193-.462-.193-.957v-13.34q0-.509 .198-.974 .191-.448 .538-.793 .346-.343 .796-.531 .464-.195 .971-.195h6.67q.561 0 1.082 .213 .518 .212 .919 .603l2.999 3.009q.399 .387 .617 .915 .216 .521 .216 1.093v10q0 .495-.193 .957-.188 .448-.531 .803-.361 .36-.828 .549-.457 .184-.951 .184h-10zM1.67 15.827h10q.17 0 .327-.063 .153-.062 .254-.164 .256-.263 .256-.6v-10q0-.24-.089-.455-.088-.211-.258-.377l-2.981-2.991q-.17-.165-.388-.255-.218-.089-.451-.089h-6.67q-.348 0-.593 .244-.244 .241-.244 .583v13.34q0 .337 .246 .591 .111 .111 .264 .173 .157 .063 .327 .063z"
+                    fill="#242a31"
+                  />
+                </svg>
+                <svg
+                  data-pencil-name="path"
+                  viewBox="0 0 10 12.5"
+                  preserveAspectRatio="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="box-border w-[10px] h-[12.5px] absolute left-[6.67px] top-[1.67px] overflow-visible [z-index:1]"
+                >
+                  <path
+                    d="M5.833 0v4.16q0 .005 .004 .008-.002-.001-.007-.001h4.17q.166 0 .319 .063 .153 .064 .27 .181 .117 .117 .181 .27 .063 .153 .063 .319 0 .166-.063 .319-.064 .153-.181 .27-.117 .117-.27 .181-.153 .063-.319 .063h-4.17q-.341 0-.653-.134-.299-.129-.529-.362-.227-.231-.352-.531-.129-.309-.129-.646v-4.16q0-.166 .063-.319 .064-.153 .181-.27 .117-.117 .27-.181 .153-.063 .319-.063 .166 0 .319 .063 .153 .064 .27 .181 .117 .117 .181 .27 .063 .153 .063 .319zM0 4.997h1.66q.166 0 .319 .063 .153 .064 .27 .181 .117 .117 .181 .27 .063 .153 .063 .319 0 .166-.063 .319-.064 .153-.181 .27-.117 .117-.27 .181-.153 .063-.319 .063h-1.66q-.166 0-.319-.063-.153-.064-.27-.181-.117-.117-.181-.27-.063-.153-.063-.319 0-.166 .063-.319 .064-.153 .181-.27 .117-.117 .27-.181 .153-.063 .319-.063zM0 8.327h6.66q.166 0 .319 .063 .153 .064 .27 .181 .117 .117 .181 .27 .063 .153 .063 .319 0 .166-.063 .319-.064 .153-.181 .27-.117 .117-.27 .181-.153 .063-.319 .063h-6.66q-.166 0-.319-.063-.153-.064-.27-.181-.117-.117-.181-.27-.063-.153-.063-.319 0-.166 .063-.319 .064-.153 .181-.27 .117-.117 .27-.181 .153-.063 .319-.063zM0 11.667h6.66q.166 0 .319 .063 .153 .064 .27 .181 .117 .117 .181 .27 .063 .153 .063 .319 0 .166-.063 .319-.064 .153-.181 .27-.117 .117-.27 .181-.153 .063-.319 .063h-6.66q-.166 0-.319-.063-.153-.064-.27-.181-.117-.117-.181-.27-.063-.153-.063-.319 0-.166 .063-.319 .064-.153 .181-.27 .117-.117 .27-.181 .153-.063 .319-.063z"
+                    fill="#242a31"
+                  />
+                </svg>
+              </div>
+              <div
+                data-pencil-name="Script identity"
+                class="box-border [flex:1_1_0] h-fit flex flex-col gap-[4px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="Margin Notes · Episode 1"
+                  class="text-[13px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  Margin Notes · Episode 1
+                </div>
+                <div
+                  data-pencil-name="Approved script"
+                  class="text-[12px]/[normal] box-border text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  Approved script
+                </div>
+              </div>
+            </div>
+            <div
+              data-pencil-name="You’ll review the suggestions before anyone is added."
+              class="text-[12px]/[normal] box-border w-full text-[#65717E] font-[Inter,system-ui,sans-serif] font-normal text-left relative [z-index:2]"
+            >
+              You’ll review the suggestions before anyone is added.
+            </div>
+            <div
+              data-pencil-name="Dialog actions"
+              class="box-border w-full h-[36px] shrink-0 flex flex-row gap-[8px] justify-end items-center relative [z-index:3]"
+            >
+              <div
+                data-pencil-name="Cancel"
+                class="box-border w-[68px] shrink-0 h-[36px] flex flex-row gap-[4px] p-[0px_4px] justify-center items-center bg-[#00000000] [border:2px_solid_#DCE0E5] rounded-[12px]"
+              >
+                <div
+                  data-pencil-name="Label"
+                  class="text-[12px]/[normal] box-border text-[#242A31] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+                >
+                  Cancel
+                </div>
+              </div>
+              <div
+                data-pencil-name="Find characters"
+                class="box-border w-[118px] shrink-0 h-[36px] flex flex-row gap-[4px] p-[0px_4px] justify-center items-center [background-image:linear-gradient(0deg,_#0d75d933_0%,_#0d75d933_100%)] bg-no-repeat bg-[length:100%_100%] rounded-[12px]"
+              >
+                <svg
+                  data-pencil-name="Icon"
+                  viewBox="0 0 16 16"
+                  preserveAspectRatio="xMidYMid meet"
+                  data-icon-name="sparkles"
+                  data-icon-set="lucide"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="box-border w-[16px] shrink-0 h-[16px] overflow-visible"
+                >
+                  <path
+                    d="M7.824 .672q-.32 .047-.625 .258-.336 .238-.465 .656-.031 .094-.39 2.008-.36 1.91-.41 2.015-.047 .102-.125 .184-.082 .094-.176 .129-.129 .047-.543 .14l-1.473 .274q-1.922 .367-2.031 .398-.273 .082-.508 .309-.23 .223-.336 .504-.101 .277-.07 .574 .031 .293 .191 .567 .114 .191 .313 .351 .199 .16 .41 .227 .109 .031 2.016 .398l1.468 .289q.434 .078 .578 .125 .094 .051 .176 .129 .063 .098 .114 .191 .046 .145 .125 .579l.273 1.421q.367 1.922 .398 2.016 .176 .531 .672 .77 .305 .16 .594 .16 .289 0 .594-.16 .496-.239 .672-.77 .031-.094 .39-1.996 .36-1.906 .391-1.969 .031-.129 .144-.238 .114-.113 .243-.164 .078-.031 1.98-.391 1.906-.359 2-.39 .531-.176 .77-.672 .304-.594 0-1.188-.114-.238-.321-.414-.207-.176-.449-.258-.109-.031-2.031-.398l-1.406-.274q-.434-.078-.579-.125-.109-.035-.175-.097-.125-.129-.176-.274-.031-.078-.391-1.98-.359-1.906-.39-2-.16-.531-.692-.785-.16-.082-.359-.114-.199-.031-.391-.015zM13.231 .687q-.141 .016-.278 .114-.137 .094-.219 .222-.046 .098-.062 .235-.016 .133-.016 .406v.336h-.418q-.3 .016-.375 .023-.07 .008-.152 .039-.305 .145-.359 .481-.055 .336 .168 .578 .097 .094 .207 .16 .097 .031 .168 .039 .074 .008 .363 .024h.398v.398q.016 .289 .024 .363 .008 .071 .039 .168 .066 .11 .16 .207 .242 .223 .578 .168 .336-.054 .481-.359 .031-.098 .039-.16 .007-.067 .023-.367v-.418h.336q.367 0 .52-.039 .152-.039 .289-.176 .136-.137 .175-.359 .039-.227-.054-.403-.051-.094-.141-.172-.086-.082-.176-.121-.086-.043-.16-.051-.07-.007-.375-.023h-.414v-.398q0-.274-.008-.352-.008-.082-.039-.145-.097-.242-.289-.351-.191-.113-.433-.067zM8.352 3.84q.273 1.441 .336 1.777 .066 .336 .128 .481 .145 .351 .438 .648 .297 .293 .648 .438 .145 .062 .473 .128 .328 .063 1.77 .336 1.793 .336 1.8 .352 .008 .016-1.832 .359-1.84 .344-1.968 .375-.45 .114-.825 .465-.375 .352-.535 .801-.051 .113-.113 .496l-.367 1.871q-.289 1.571-.305 1.571-.016 0-.352-1.778-.273-1.457-.339-1.785-.063-.328-.125-.473-.114-.269-.344-.531-.231-.266-.473-.41-.16-.113-.304-.16-.192-.047-.657-.145l-1.468-.289q-1.891-.351-1.875-.367 .015-.016 1.839-.352l1.731-.336q.289-.066 .445-.128 .336-.129 .649-.43 .312-.305 .457-.656 .062-.145 .125-.473 .066-.328 .339-1.785 .336-1.778 .352-1.778 .016 0 .352 1.778zM2.258 11.375q-.356 .082-.66 .273-.301 .192-.528 .481-.398 .543-.398 1.207 0 .664 .391 1.191 .394 .528 1.05 .719 .735 .211 1.438-.125 .371-.176 .64-.504 .274-.328 .403-.746 .031-.129 .039-.207 .008-.078 .023-.32 0-.289-.023-.414-.024-.129-.121-.371-.176-.414-.535-.727-.36-.312-.809-.441-.176-.032-.457-.039-.277-.008-.453 .023zM2.945 12.734q.285 .129 .364 .442 .082 .312-.11 .551-.144 .175-.336 .242-.191 .062-.383 0-.289-.082-.433-.383-.047-.113-.039-.266 .008-.152 .055-.265 .113-.254 .367-.34 .258-.09 .515 .019z"
+                    fill="#0d75d9"
+                  />
+                </svg>
+                <div
+                  data-pencil-name="Label"
+                  class="text-[12px]/[normal] box-border text-[#0D75D9] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+                >
+                  Find characters
+                </div>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Close dialog"
+              class="box-border w-[32px] h-[32px] absolute left-[456px] top-[22px] flex flex-row gap-0 justify-center items-center bg-[#FFFFFF] rounded-[6px] [z-index:4]"
+            >
+              <div data-pencil-name="x" class="box-border w-[18px] shrink-0 h-[18px] relative">
+                <svg
+                  data-pencil-name="path"
+                  viewBox="0 0 9 9"
+                  preserveAspectRatio="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="box-border w-[9px] h-[9px] absolute left-[4.5px] top-[4.5px] overflow-visible [z-index:0]"
+                >
+                  <path
+                    d="M-.53 8.47l9-9q.105-.106 .243-.163 .138-.057 .287-.057 .149 0 .287 .057 .138 .057 .243 .163 .106 .105 .163 .243 .057 .138 .057 .287 0 .149-.057 .287-.057 .138-.163 .243l-9 9q-.105 .106-.243 .163-.138 .057-.287 .057-.149 0-.287-.057-.138-.057-.243-.163-.106-.105-.163-.243-.057-.138-.057-.287 0-.149 .057-.287 .057-.138 .163-.243zM8.47 9.53l-9-9q-.106-.105-.163-.243-.057-.138-.057-.287 0-.149 .057-.287 .057-.138 .163-.243 .105-.106 .243-.163 .138-.057 .287-.057 .149 0 .287 .057 .138 .057 .243 .163l9 9q.106 .105 .163 .243 .057 .138 .057 .287 0 .149-.057 .287-.057 .138-.163 .243-.105 .106-.243 .163-.138 .057-.287 .057-.149 0-.287-.057-.138-.057-.243-.163z"
+                    fill="#242a31"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
