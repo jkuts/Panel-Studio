@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Suspense } from "react"
 import { notFound } from "next/navigation"
 import { ArrowUpRight, Check } from "lucide-react"
+import { DecisionLine } from "@/components/decide/decide-stage"
 import { doneStages, getPilot, nextStep, panelImage, stageSummaries } from "@/lib/pilot"
 import { STAGES, stageHref } from "@/lib/stages"
 import { cn } from "@/lib/utils"
@@ -95,7 +96,7 @@ async function Overview({ params }: { params: Promise<{ id: string }> }) {
                   {isDone ? <Check className="size-3" strokeWidth={3} aria-label="Done" /> : i + 1}
                 </span>
                 <span className="w-[140px] shrink-0 text-sm font-medium">{s.label}</span>
-                <span className="flex-1 text-[13px] text-muted-foreground">{summary[s.slug]}</span>
+                <span className="flex-1 text-[13px] text-muted-foreground">{s.slug === "decide" ? <DecisionLine episodeId={id} /> : summary[s.slug]}</span>
                 <Link
                   href={stageHref(id, s.slug)}
                   className="rounded-xs text-[13px] outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"

@@ -157,3 +157,9 @@ The mockup 03.06 shows three fresh turnaround variants to pick from. The demo ca
 - **Sketches:** the 4 synthetic stand-in sketches (panels 1–4, earlier draft) are shown in the Storyboard, labelled "synthetic stand-in, not used for this render". The other 23 panels say they were rendered from the script. Every current render came from the script text.
 - **Style looks:** Compare episode styles shows an honest empty state (one look exists). Rendering real Look A/C is a later art task.
 - **Drawing:** the Storyboard has a simple pencil and eraser pad saved in the browser; Pose and Mannequin stay disabled until the live version.
+
+## 2026-12-15: Handoff pack is a real ZIP of what exists (decided by the user)
+- **In the pack:** character sheets (turnaround and expressions), the 27 panel images in the versions chosen in Panels, the script (Markdown), the lettering with any browser edits (JSON), a README, and the provenance report, which is always included.
+- **Marked:** every image gets an "AI prototype · not final art" band along its bottom edge; every text file says so on its first line. When reader results are example data, the README and the meeting summary say so.
+- **Not in the pack yet:** the storyboard (no sketches with bubble zones exist) and layered PSD panels (panels are single images). The dialog shows both as unavailable, with the reason.
+- **Decision:** "Your call" (greenlight, revise and retest, pass) is saved in this browser, and notes whether it was made on example numbers.

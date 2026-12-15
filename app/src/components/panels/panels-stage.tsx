@@ -39,7 +39,9 @@ export function PanelsStage({ data }: { data: PanelsData }) {
     NO_EDITS,
   );
   const [view, setView] = useState<View>("storyboard");
-  const placeId = useSearchParams().get("place");
+  const query = useSearchParams();
+  const placeId = query.get("place");
+  const panelId = query.get("panel");
   const router = useRouter();
   const place = placeId
     ? data.panels.flatMap((p) => p.places).find((x) => x.id === placeId)
@@ -52,7 +54,7 @@ export function PanelsStage({ data }: { data: PanelsData }) {
     [data.panels, place],
   );
   const [selectedId, setSelectedId] = useState(
-    shown[0]?.id ?? data.panels[0].id,
+    shown.find((p) => p.id === panelId)?.id ?? shown[0]?.id ?? data.panels[0].id,
   );
   const panel = data.panels.find((p) => p.id === selectedId) ?? data.panels[0];
 
