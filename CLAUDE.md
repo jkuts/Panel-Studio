@@ -58,7 +58,8 @@ People commit months of art, or a studio team for 100+ episodes, **before knowin
 - `product-case-study`: writing up features, hypotheses, policies, research
 
 ## Layout
-- `app/`: Next.js + React + TypeScript web app (not yet scaffolded)
+- `app/`: the rebuilt web app (Next.js + TypeScript + Tailwind + shadcn/ui, Classic theme), built milestone by milestone from `docs/case-study/app-rebuild.md`
+- `app-v1/`: the previous app (M0–M8), kept for reference and porting until R12; runs on port 3001
 - `comfy/workflows/`: ComfyUI workflows (`*.json` UI format, `*_api.json` API format)
 - `story/`: demo stories, character bibles, scripts (`story/margin-notes/` is the only pilot; `story/dungeon-delivery/` is archived, unused)
 - `docs/`: research, case studies, decisions
