@@ -1,23 +1,18 @@
-import Link from "next/link";
-import { AiChip, ThemeToggle } from "@/components/ui";
+import { Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
+// shortcut: R0 placeholder, replaced by the Projects screen in R4
 export default function Home() {
   return (
-    <main style={{ maxWidth: 720, margin: "0 auto", padding: "var(--s-7) var(--s-5)", display: "flex", flexDirection: "column", gap: "var(--s-4)" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <AiChip>AI prototype · not final art</AiChip>
-        <ThemeToggle />
+    <main className="flex min-h-screen flex-col items-center justify-center gap-4">
+      <h1 className="text-xl font-semibold">Panel Studio</h1>
+      <p className="text-sm text-muted-foreground">Rebuild in progress · Classic theme</p>
+      <div className="flex gap-2">
+        <Button>
+          <Plus /> New pilot
+        </Button>
+        <Button variant="outline">Open Margin Notes</Button>
       </div>
-      <h1 style={{ fontSize: "var(--text-2xl)", fontWeight: 600 }}>Panel Studio</h1>
-      <p style={{ color: "var(--text-muted)", fontSize: "var(--text-lg)" }}>
-        Prove a webtoon before you commit. Turn a story into a pilot episode, test it with readers, and decide with evidence.
-      </p>
-      <p>
-        <Link href="/episodes/margin-notes-ep01">Margin Notes · Episode 1 (pilot editor)</Link>
-      </p>
-      <p>
-        <Link href="/components">Component reference (M0)</Link>
-      </p>
     </main>
   );
 }

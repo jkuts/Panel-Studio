@@ -4,20 +4,19 @@
     {
       "name": "panel-studio-app",
       "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "--prefix",
-        "app",
-        "run",
-        "dev"
-      ],
+      "runtimeArgs": ["--prefix", "app", "run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "panel-studio-v1",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "app-v1", "run", "dev", "--", "--port", "3001"],
+      "port": 3001
     },
     {
       "name": "margin-notes-preview",
       "runtimeExecutable": "node",
-      "runtimeArgs": [
-        "app/scripts/serve-preview.mjs"
-      ],
+      "runtimeArgs": ["app-v1/scripts/serve-preview.mjs"],
       "port": 8765
     }
   ]
