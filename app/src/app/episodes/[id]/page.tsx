@@ -73,7 +73,7 @@ async function Overview({ params }: { params: Promise<{ id: string }> }) {
 
         <section
           aria-labelledby="next-step"
-          className="flex items-center justify-between gap-4 rounded-xl border border-foreground bg-card p-5 shadow-card"
+          className="flex items-center justify-between gap-4 rounded-xl border border-ai-foreground bg-card p-5 shadow-card"
         >
           <div className="flex flex-col gap-1">
             <p className="font-mono text-[11px] tracking-[0.35px] text-muted-foreground uppercase">Next step</p>
@@ -92,8 +92,9 @@ async function Overview({ params }: { params: Promise<{ id: string }> }) {
               <li key={s.slug} className="flex h-[52px] items-center gap-4 border-b border-border px-5 last:border-b-0">
                 <span
                   className={cn(
-                    "flex size-[22px] shrink-0 items-center justify-center rounded-full border border-foreground text-[10px] font-bold",
-                    isDone ? "bg-primary text-primary-foreground" : "bg-card"
+                    "flex size-[22px] shrink-0 items-center justify-center rounded-full text-[10px] font-bold",
+                    // Rev 1.3: stages still to do get the AI-blue ring and number; done stages are a plain filled dot.
+                    isDone ? "bg-primary text-primary-foreground" : "border border-ai bg-card text-ai"
                   )}
                 >
                   {isDone ? <Check className="size-3" strokeWidth={3} aria-label="Done" /> : i + 1}
