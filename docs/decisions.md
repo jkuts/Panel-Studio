@@ -2,6 +2,13 @@
 
 Newest first. One entry per decision: what, why, who decided.
 
+## 2026-12-16: The project is on GitHub with a portfolio README
+- **Decision:** The repo is pushed to https://github.com/jkuts/Panel-Studio (`main` tracks `origin/main`). The root `README.md` is written for portfolio readers: the pitch, the problem, users, the seven stages, principles, the *Margin Notes* demo, how to run the app, the folder layout, the AI and tools used, and status. `app/README.md` replaces the Next.js template with the app's stack, folders, scripts and UI labels.
+- **Screenshots:** seven real captures of the app at 1280×800 in `docs/screenshots/` (projects home, Story, Characters, Panels in the Render view, Lettering on panel 26 with Hana's bubble, Test, Decide). They come from a production build in a fresh headless browser, so they show the demo's starting state without the Next.js dev badge.
+- **Why:** The repo is part of the portfolio; a visitor should understand the product and see it working without running it.
+- **Trade-off:** The screenshots are static and will drift as the app changes; recapture them when a stage's layout changes. The README credits Claude Code for the build and the user for product and design decisions.
+- **Decided by:** user (repo created by the user; README content and screenshot choice proposed by Claude)
+
 ## 2026-12-16: Hi-fi mockups updated to match the rebuilt app
 - **Decision:** Every stage of the hi-fi Classic mockups (`Panel Studio X.pen`, Projects to Decide) was brought in line with the rebuilt app, one stage per turn with the user's approval, and logged as handover Revs 1.13–1.22. The old bookshop story is replaced by *Margin Notes* text and art, and the real UI differences are applied: copy, counts, toolbars, the thumbnail minimap, the Test page link and notes, Decide's numbers and reader comments, and the handoff pack rows.
 - **Kept as the live design:** features the demo can't do stay in the mockups: Story's 02.05a, three-variant character sheets, Lettering's pacing notes with example notes, Storyboard and Layered panels ticked in the handoff pack, the Format picker, and a chosen option in "Your call". Demo-only chrome (Replay bar, "Use the Margin Notes text", demo notes) is left out.
