@@ -50,7 +50,7 @@ People commit months of art, or a studio team for 100+ episodes, **before knowin
 4. **Pilot assets:** story, characters, sketches and panels for the demo episode (done: *Margin Notes*, café slice-of-life, the only pilot; *Dungeon Delivery Service* dropped 2026-12-09)
 5. App MVP: story → script, characters, storyboard, render, assemble, preview (done: rebuilt as R0–R12 on demo data, 2026-12-15)
 6. Test and hand off: share link, reader signals, style comparison, export (done: share page, reader test, Decide, handoff ZIP; to do: style comparison, a first real reader test)
-7. Demo mode (pre-generated assets for a hosted version), deploy, case study (done: demo mode and deploy at https://panel-studio-eight.vercel.app, 2026-12-16; to do: case study)
+7. Demo mode (pre-generated assets for a hosted version), deploy, case study (done: demo mode and deploy at https://panel-studio-demo.vercel.app, 2026-12-16; to do: case study)
 
 ## Skills (use them)
 - `webtoon-art`: anything that touches ComfyUI, characters, panels, art consistency

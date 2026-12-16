@@ -6,7 +6,7 @@ Panel Studio is an AI-assisted webtoon prototyping tool. It turns a story into a
 
 This is a portfolio project in product design and design engineering. It is a working prototype, not a product.
 
-**Try the demo: [panel-studio-eight.vercel.app](https://panel-studio-eight.vercel.app)**. It runs every stage on the *Margin Notes* pilot with ready-made results; live AI rendering is off, and edits stay in your browser.
+**Try the demo: [panel-studio-demo.vercel.app](https://panel-studio-demo.vercel.app)**. It runs every stage on the *Margin Notes* pilot with ready-made results; live AI rendering is off, and edits stay in your browser.
 
 ![Panel Studio projects home with the Margin Notes pilot](docs/screenshots/01-projects.png)
 
