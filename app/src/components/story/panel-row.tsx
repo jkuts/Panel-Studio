@@ -32,6 +32,7 @@ export function PanelRow({
   tags,
   actions,
   trailingActions,
+  onSelect,
   onSave,
 }: {
   number: number
@@ -43,6 +44,8 @@ export function PanelRow({
   actions?: React.ReactNode
   /** Shown after Edit, so a row reads Accept · Edit · Remove (02.03). */
   trailingActions?: React.ReactNode
+  /** Mouse shortcut: a click anywhere on the row but its buttons selects it. Keyboard users have the row's own buttons. */
+  onSelect?: () => void
   onSave: (patch: Partial<PanelScript>) => void
 }) {
   const [editing, setEditing] = useState(false)
@@ -85,12 +88,14 @@ export function PanelRow({
   return (
     <div
       id={`panel-row-${number}`}
+      onClick={onSelect && ((e) => !(e.target as HTMLElement).closest("button") && onSelect())}
       className={cn(
         "flex scroll-mt-24 items-center bg-card transition-colors",
+        onSelect && "cursor-pointer hover:bg-accent",
         small ? "gap-3 rounded-sm border p-2.5" : "gap-3.5 p-3",
         variant === "proposal" && "border-dashed border-border",
         variant === "accepted" && "border-border",
-        highlighted && (small ? "border-primary bg-ai-soft" : "bg-ai-soft shadow-[inset_0_0_0_1px_var(--color-primary)]")
+        highlighted && (small ? "border-primary bg-ai-soft hover:bg-ai-soft" : "bg-ai-soft shadow-[inset_0_0_0_1px_var(--color-primary)] hover:bg-ai-soft")
       )}
     >
       <span

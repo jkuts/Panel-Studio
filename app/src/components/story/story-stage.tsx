@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { Check, FileText, RotateCcw, Sparkles, Trash2, Upload } from "lucide-react"
 import type { PanelScript } from "@/lib/episode"
 import { useStored } from "@/lib/stored"
@@ -140,11 +140,13 @@ export function StoryStage({ data }: { data: StoryData }) {
                   const p = panels.find((x) => x.id === id)!
                   const from = data.sentences.filter((s) => s.panels.includes(id)).length
                   return (
-                    <li key={id}>
+                    // The last row follows the card's rounded bottom, so a highlighted row's ring isn't clipped at the corners.
+                    <li key={id} className="last:*:rounded-b-[calc(var(--radius-xl)-1px)]">
                       <PanelRow
                         number={p.number}
                         script={p.script}
                         highlighted={!!focus?.panels.includes(id)}
+                        onSelect={view === "matching" ? () => show({ panels: [id] }) : undefined}
                         edited={edited.has(id)}
                         onSave={(patch) => saveScript(id, patch)}
                         tags={
@@ -339,13 +341,23 @@ function ReviewPanel({
 // 02.04: which sentence each panel tells. All sentences of the demo text are matched.
 function MatchingPanel({ data, focus, onShow }: { data: StoryData; focus: Focus; onShow: (f: Focus) => void }) {
   const unused = data.sentences.filter((s) => !s.panels.length).length
+  const list = useRef<HTMLOListElement>(null)
+  // A panel picked on the right lights its sentences here; bring the first one into view.
+  useEffect(() => {
+    const ol = list.current
+    const el = ol?.querySelector('[aria-pressed="true"]')
+    if (!ol || !el || focus?.sentence !== undefined) return
+    // Scroll the list itself: a second smooth scrollIntoView (the panel list's) would cancel this one in Chrome.
+    const box = ol.getBoundingClientRect(), r = el.getBoundingClientRect()
+    if (r.top < box.top || r.bottom > box.bottom) ol.scrollTo({ top: ol.scrollTop + r.top - box.top - (box.height - r.height) / 2, behavior: "smooth" })
+  }, [focus])
   return (
     <section aria-labelledby="matching-title" className={cn(card, "flex h-full w-[500px] flex-col gap-2.5 p-4")}>
       <div className="flex items-center justify-between">
         <h2 id="matching-title" className="text-sm">Source text</h2>
         <p className="text-[11px] text-muted-foreground">number = the panel that tells it</p>
       </div>
-      <ol className="flex flex-col gap-1 overflow-y-auto [&>*]:shrink-0">
+      <ol ref={list} className="flex flex-col gap-1 overflow-y-auto [&>*]:shrink-0">
         {data.sentences.map((s, i) => {
           const on = focus?.sentence === i || (focus?.sentence === undefined && !!focus?.panels.some((p) => s.panels.includes(p)))
           return (
@@ -356,7 +368,8 @@ function MatchingPanel({ data, focus, onShow }: { data: StoryData; focus: Focus;
               <button
                 type="button"
                 aria-pressed={on}
-                onClick={() => onShow(on ? null : { panels: s.panels, sentence: i })}
+                // Always select: a toggle cleared the highlight on a second click, and on sentences a panel chip had lit up.
+                onClick={() => onShow({ panels: s.panels, sentence: i })}
                 className={cn("flex-1 rounded-xs px-1.5 py-[5px] text-left text-xs outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring", on && "bg-ai-soft hover:bg-ai-soft")}
               >
                 {s.text}
