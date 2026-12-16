@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { Pencil } from "lucide-react"
 
 const FIELDS: { key: keyof PanelScript; label: string; long?: boolean }[] = [
   { key: "action", label: "What happens", long: true },
@@ -29,6 +31,7 @@ export function PanelRow({
   edited,
   tags,
   actions,
+  trailingActions,
   onSave,
 }: {
   number: number
@@ -38,6 +41,8 @@ export function PanelRow({
   edited?: boolean
   tags?: React.ReactNode
   actions?: React.ReactNode
+  /** Shown after Edit, so a row reads Accept · Edit · Remove (02.03). */
+  trailingActions?: React.ReactNode
   onSave: (patch: Partial<PanelScript>) => void
 }) {
   const [editing, setEditing] = useState(false)
@@ -111,10 +116,29 @@ export function PanelRow({
       </div>
       <div className="flex shrink-0 items-center gap-1.5">
         {actions}
-        <Button variant="outline" size={small ? "xs" : "sm"} onClick={() => { setDraft(script); setEditing(true) }} aria-label={`Edit panel ${number}`}>
-          Edit
-        </Button>
+        <RowAction label={`Edit panel ${number}`} icon={<Pencil />} onClick={() => { setDraft(script); setEditing(true) }} />
+        {trailingActions}
       </div>
     </div>
+  )
+}
+
+/** 24 px blue icon button for row actions (Rev 1.8, 1.9); the tooltip names the action. */
+export function RowAction({ label, icon, onClick }: { label: string; icon: React.ReactNode; onClick: () => void }) {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button
+          variant="outline"
+          size="icon-xs"
+          aria-label={label}
+          onClick={onClick}
+          className="rounded-full border-primary text-primary hover:text-primary [&_svg:not([class*='size-'])]:size-3.5"
+        >
+          {icon}
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
   )
 }

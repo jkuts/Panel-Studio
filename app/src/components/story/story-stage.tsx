@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
-import { FileText, RotateCcw, Sparkles, Upload } from "lucide-react"
+import { Check, FileText, RotateCcw, Sparkles, Trash2, Upload } from "lucide-react"
 import type { PanelScript } from "@/lib/episode"
 import { useStored } from "@/lib/stored"
 import { cn } from "@/lib/utils"
@@ -13,7 +13,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import { PanelRow } from "./panel-row"
+import { PanelRow, RowAction } from "./panel-row"
 import { UploadDialog } from "./upload-dialog"
 import { sourceText, type StoryData, type StoryEdits } from "./types"
 
@@ -526,14 +526,8 @@ function Replay({
                           variant={r.state}
                           onSave={(patch) => set(id, { script: { ...r.script, ...patch } })}
                           tags={r.state === "accepted" && <Badge variant="success">Accepted</Badge>}
-                          actions={
-                            r.state === "proposal" && (
-                              <>
-                                <Button variant="outline" size="xs" onClick={() => set(id, { state: "accepted" })}>Accept</Button>
-                                <Button variant="outline" size="xs" className="rounded-xs border" onClick={() => set(id, { state: "removed" })}>Remove</Button>
-                              </>
-                            )
-                          }
+                          actions={r.state === "proposal" && <RowAction label={`Accept panel ${n}`} icon={<Check />} onClick={() => set(id, { state: "accepted" })} />}
+                          trailingActions={r.state === "proposal" && <RowAction label={`Remove panel ${n}`} icon={<Trash2 />} onClick={() => set(id, { state: "removed" })} />}
                         />
                       )
                     })}
