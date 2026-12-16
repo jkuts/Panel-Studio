@@ -46,6 +46,9 @@ export function ProjectBrowser({ cards }: { cards: ProjectCard[] }) {
           <Plus /> New pilot
         </Button>
       </div>
+      <p className="px-[76px] text-xs text-muted-foreground">
+        Demo: every stage runs on ready-made results for the pilot <i>Margin Notes</i>. Live AI rendering is off, and your edits are saved in this browser only. All art is an AI prototype, not final art.
+      </p>
 
       {/* Cards stay at the design size (280 × 262); the grid wraps instead of stretching them. */}
       <div className="flex flex-wrap items-start gap-6 px-[76px] pt-4 pb-12">

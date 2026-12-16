@@ -404,6 +404,8 @@ function Reader({
 function PhonePanel({ origin, path, onClose }: { origin: string | null; path: string; onClose: () => void }) {
   const [copied, setCopied] = useState<"" | "done" | "failed">("")
   const url = `${origin ?? (typeof window === "undefined" ? "" : window.location.origin)}${path}`
+  // The local server only ever gives an http:// address; https means the public, hosted site.
+  const hosted = origin?.startsWith("https://") ?? false
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(url)
@@ -412,6 +414,16 @@ function PhonePanel({ origin, path, onClose }: { origin: string | null; path: st
       setCopied("failed")
     }
   }
+  const copyNote = copied === "done" ? "Link copied." : copied === "failed" ? "Couldn't copy. Select the link and copy it yourself." : null
+  const qr = (
+    <>
+      <Qr text={url} className="mx-auto size-[180px] text-primary" />
+      <div className="flex gap-2">
+        <input readOnly value={url} aria-label="Reader page address" onFocus={(e) => e.target.select()} className="h-8 min-w-0 flex-1 rounded-sm border border-input bg-background px-2 text-xs" />
+        <Button variant="outline" size="sm" onClick={copy}>Copy</Button>
+      </div>
+    </>
+  )
   return (
     <aside id="phone-panel" aria-labelledby="phone-title" className="flex w-[340px] shrink-0 flex-col gap-3 overflow-y-auto border-l border-border bg-card p-4">
       <div className="flex items-center justify-between">
@@ -421,27 +433,30 @@ function PhonePanel({ origin, path, onClose }: { origin: string | null; path: st
         </Button>
       </div>
       <p className="text-xs text-muted-foreground">Scan with your phone&apos;s camera. The episode opens in your phone&apos;s web browser at real size, text layer on. No app needed.</p>
-      <Tabs defaultValue="wifi" className="gap-3">
-        <TabsList className="w-full">
-          <TabsTrigger value="wifi">Same Wi-Fi</TabsTrigger>
-          <TabsTrigger value="anywhere">Anywhere</TabsTrigger>
-        </TabsList>
-        <TabsContent value="wifi" className="flex flex-col gap-3">
-          <Qr text={url} className="mx-auto size-[180px] text-primary" />
-          <div className="flex gap-2">
-            <input readOnly value={url} aria-label="Reader page address" onFocus={(e) => e.target.select()} className="h-8 min-w-0 flex-1 rounded-sm border border-input bg-background px-2 text-xs" />
-            <Button variant="outline" size="sm" onClick={copy}>Copy</Button>
-          </div>
-          <p className="text-xs text-muted-foreground" aria-live="polite">
-            {copied === "done" ? "Link copied." : copied === "failed" ? "Couldn't copy. Select the link and copy it yourself." : "Phone and computer must be on the same network. Shows your latest edits; reload on the phone after a change."}
-          </p>
-          <p className="text-xs text-muted-foreground">Phone says the site can&apos;t be reached? Allow your browser to access devices on your local network.</p>
-          {!origin && <p className="text-xs text-muted-foreground">Couldn&apos;t find this computer&apos;s network address. Open this page by its network address to get a link a phone can use.</p>}
-        </TabsContent>
-        <TabsContent value="anywhere">
-          <p className="text-xs text-muted-foreground">A private preview link that works on mobile data and expires after 24 hours. It comes with the hosted version; in this demo, use Same Wi-Fi.</p>
-        </TabsContent>
-      </Tabs>
+      {hosted ? (
+        <div className="flex flex-col gap-3">
+          {qr}
+          <p className="text-xs text-muted-foreground" aria-live="polite">{copyNote ?? "Works on any phone with internet. Your edits are saved in this browser only, so the phone shows the episode without them."}</p>
+        </div>
+      ) : (
+        <Tabs defaultValue="wifi" className="gap-3">
+          <TabsList className="w-full">
+            <TabsTrigger value="wifi">Same Wi-Fi</TabsTrigger>
+            <TabsTrigger value="anywhere">Anywhere</TabsTrigger>
+          </TabsList>
+          <TabsContent value="wifi" className="flex flex-col gap-3">
+            {qr}
+            <p className="text-xs text-muted-foreground" aria-live="polite">
+              {copyNote ?? "Phone and computer must be on the same network. Shows your latest edits; reload on the phone after a change."}
+            </p>
+            <p className="text-xs text-muted-foreground">Phone says the site can&apos;t be reached? Allow your browser to access devices on your local network.</p>
+            {!origin && <p className="text-xs text-muted-foreground">Couldn&apos;t find this computer&apos;s network address. Open this page by its network address to get a link a phone can use.</p>}
+          </TabsContent>
+          <TabsContent value="anywhere">
+            <p className="text-xs text-muted-foreground">A private preview link that works on mobile data and expires after 24 hours. It comes with the hosted version; in this local copy, use Same Wi-Fi.</p>
+          </TabsContent>
+        </Tabs>
+      )}
       <p className="mt-auto text-[11px] text-muted-foreground">Preview only: your own views are never counted as reader results.</p>
     </aside>
   )

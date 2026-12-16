@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation"
 import {
   FilePenLine, Images, LayoutDashboard, MessageSquareText, PanelsLeftBottom, Plus, Signpost, Sparkles, Users, Vote,
 } from "lucide-react"
@@ -49,6 +50,7 @@ const stages = [
 ] as const
 
 export default function ComponentsPage() {
+  if (process.env.NODE_ENV === "production") notFound() // developer showcase: local only
   return (
     <main className="mx-auto flex max-w-5xl flex-col gap-4 p-8">
       <header>

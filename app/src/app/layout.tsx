@@ -13,6 +13,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 export const metadata: Metadata = {
   title: "Panel Studio",
   description: "Prototype a webtoon before you commit to making it.",
+  openGraph: { title: "Panel Studio", description: "Prototype a webtoon before you commit to making it." },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
