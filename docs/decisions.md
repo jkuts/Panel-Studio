@@ -2,6 +2,12 @@
 
 Newest first. One entry per decision: what, why, who decided.
 
+## 2026-12-16: A place counts only the panels where it is visible
+- **Decision:** A place's panels are the ones where a reader can see it in the frame (wide, medium and establishing shots), not every panel in the scenes set there. Close-ups, inserts and book pages don't count. In the Margin Notes data, Juniper Park goes from 24 panels to 10 (1, 2, 3, 5, 9, 14, 15, 16, 20, 23) and the café from 6 to 7 (1, 14, 23–27; panel 14 was missing). Props were already listed per panel.
+- **Why:** With scene-based counting, "View matching panels" for the park showed 24 of 27 panels and looked unfiltered. The filter is for finding the panels a place reference affects, so it should list the panels that show the place.
+- **Trade-off:** The lists are a judgement per panel; panel 9 (medium-close, bench behind Mira) is borderline and kept in.
+- **Decided by:** user (panel lists proposed by Claude)
+
 ## 2026-12-15: Rebuild demo data follows the real episode
 - **Decision:** The rebuilt app's demo data uses the real *Margin Notes* episode (Juniper Park, the free-book crate, the café; 27 rendered panels), not the bookshop wording in the hi-fi mockups. The mockups' layouts stay; only the words change. The secondhand bookshop remains the example of adding a new place with AI (its 4 rendered options exist). Claude drafts 30–40 sentences of prose source text from the approved script, labelled as demo source text and reviewed by the user before use. Test and Decide show example reader responses marked "Example data" until real answers are synced.
 - **Why:** Text and art must match on every screen. The real episode has only a one-paragraph summary, and the sentence-to-panel matching needs sentences. No real reader has answered yet (0 responses).

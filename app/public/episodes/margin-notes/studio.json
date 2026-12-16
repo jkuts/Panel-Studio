@@ -332,14 +332,19 @@
       "description": "Small city park: a bench under a big tree, an iron lamp post, the crate of free books. Late spring, noon, dappled light.",
       "imageBy": "ai",
       "referenceId": "ref-park",
-      "scenes": [
-        "s1",
-        "s2",
-        "s3",
-        "s4",
-        "s5"
+      "scenes": [],
+      "panels": [
+        "p01",
+        "p02",
+        "p03",
+        "p05",
+        "p09",
+        "p14",
+        "p15",
+        "p16",
+        "p20",
+        "p23"
       ],
-      "panels": [],
       "options": []
     },
     {
@@ -349,13 +354,15 @@
       "description": "Narrow and warm, across the street from the park. Counter on the left, the big window and the window table on the right.",
       "imageBy": "ai",
       "referenceId": "ref-cafe",
-      "scenes": [
-        "s6"
-      ],
+      "scenes": [],
       "panels": [
         "p01",
+        "p14",
         "p23",
-        "p24"
+        "p24",
+        "p25",
+        "p26",
+        "p27"
       ],
       "options": []
     },
