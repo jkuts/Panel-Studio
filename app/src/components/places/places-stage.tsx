@@ -194,7 +194,7 @@ export function PlacesStage({
                     <span className="text-[13px]">{p.name}</span>
                     <span className="text-[11px] text-muted-foreground">
                       {p.kind === "place" ? "Place" : "Prop"} ·{" "}
-                      {p.panels ? `${p.panels} panels` : "Not in this episode"}
+                      {p.panels ? `${p.panels} ${p.panels === 1 ? "panel" : "panels"}` : "Not in this episode"}
                     </span>
                   </span>
                 </button>
@@ -220,7 +220,7 @@ export function PlacesStage({
               <p className="text-xs text-muted-foreground">
                 {item.kind === "place" ? "Place" : "Prop"} · In library ·{" "}
                 {item.panels
-                  ? `used in ${item.panels} panels`
+                  ? `used in ${item.panels} ${item.panels === 1 ? "panel" : "panels"}`
                   : "not used in this episode"}
               </p>
             </div>

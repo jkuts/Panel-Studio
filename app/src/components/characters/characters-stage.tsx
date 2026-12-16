@@ -105,7 +105,7 @@ export function CharactersStage({ data }: { data: CastData }) {
             <li key={d.id} className="flex flex-col gap-2">
               <CastCard
                 name={d.name}
-                sub={d.role || (d.from === "script" ? `${d.panels.length} panels · added from script` : "Added by you")}
+                sub={d.role || (d.from === "script" ? `${d.panels.length} ${d.panels.length === 1 ? "panel" : "panels"} · added from script` : "Added by you")}
                 status="Draft"
                 selected={selected === d.id}
                 onSelect={() => select(d.id)}
@@ -333,7 +333,7 @@ function Bible({ member, notice, onEdit, onSheet }: { member: CastMember; notice
       </div>
 
       <div className="flex flex-col gap-2.5">
-        <h3 className="text-[13px]">Appears in {member.panels.length} panels</h3>
+        <h3 className="text-[13px]">Appears in {member.panels.length} {member.panels.length === 1 ? "panel" : "panels"}</h3>
         <ul className="flex flex-wrap gap-1.5">
           {member.panels.map((n) => (
             <li key={n} className="flex size-12 items-center justify-center rounded-xs border border-border bg-muted text-xs text-muted-foreground">{n}</li>
