@@ -6,6 +6,8 @@ Panel Studio is an AI-assisted webtoon prototyping tool. It turns a story into a
 
 This is a portfolio project in product design and design engineering. It is a working prototype, not a product.
 
+![Panel Studio projects home with the Margin Notes pilot](docs/screenshots/01-projects.png)
+
 ## The problem
 
 Webtoon studios and creators commit months of art before they know whether a story reads well as a webtoon:
@@ -31,6 +33,26 @@ The app follows the prototype from story to decision, one stage at a time:
 5. **Lettering:** dialogue on its own layer, previewed at phone width.
 6. **Test:** a shareable reader page that records how far readers scroll and whether they'd read episode 2.
 7. **Decide:** reader results, the call (greenlight, revise, pass) and a handoff pack for artists.
+
+### Screenshots
+
+**Story:** the source text beside the panel-by-panel script.
+![Story stage: source text and panel script](docs/screenshots/02-story.png)
+
+**Characters:** the character bible, with turnaround, facts, palette and expressions.
+![Characters stage: Mira's turnaround and expressions](docs/screenshots/03-characters.png)
+
+**Panels:** each render beside its sketch, with what it was made from.
+![Panels stage: render view with provenance](docs/screenshots/04-panels-render.png)
+
+**Lettering:** text on its own layer, with a phone-width preview.
+![Lettering stage: caption on panel 1 and phone preview](docs/screenshots/05-lettering.png)
+
+**Test:** share the reader page and sync the results.
+![Test stage: reader test steps and what readers see](docs/screenshots/06-test.png)
+
+**Decide:** reader results, the call, and how the pilot was made.
+![Decide stage: reader results and the call](docs/screenshots/07-decide.png)
 
 ### Principles
 
