@@ -2,6 +2,14 @@
 
 Newest first. One entry per decision: what, why, who decided.
 
+## 2026-12-16: Hi-fi mockups updated to match the rebuilt app
+- **Decision:** Every stage of the hi-fi Classic mockups (`Panel Studio X.pen`, Projects to Decide) was brought in line with the rebuilt app, one stage per turn with the user's approval, and logged as handover Revs 1.13–1.22. The old bookshop story is replaced by *Margin Notes* text and art, and the real UI differences are applied: copy, counts, toolbars, the thumbnail minimap, the Test page link and notes, Decide's numbers and reader comments, and the handoff pack rows.
+- **Kept as the live design:** features the demo can't do stay in the mockups: Story's 02.05a, three-variant character sheets, Lettering's pacing notes with example notes, Storyboard and Layered panels ticked in the handoff pack, the Format picker, and a chosen option in "Your call". Demo-only chrome (Replay bar, "Use the Margin Notes text", demo notes) is left out.
+- **New art:** the last placeholders (05.02 panel 4 variants A and C; 05.03 Looks B "Ink" and C "Flat" for panels 3, 15, 26) were rendered locally in ComfyUI with the manhwa checkpoint: variants from the panel 4 sketch, looks restyled from each panel's own line art. Mockup use only; renders and settings in `comfy/out/mockup-looks/` (not tracked).
+- **Trade-off:** The local renders are rougher than the GPT Image panels (variant C's book is grey; the Flat panel 26 has Hana in a red sweater and Mira's hair dark brown). Good enough to show what a variant or style comparison looks like; fixing colours per character would need a masked repaint.
+- **Found on the way:** "1 panels" on the drafted cat card (and three other labels) fixed in the app.
+- **Decided by:** user (each stage approved; what to keep as live design was the user's brief)
+
 ## 2026-12-16: A place counts only the panels where it is visible
 - **Decision:** A place's panels are the ones where a reader can see it in the frame (wide, medium and establishing shots), not every panel in the scenes set there. Close-ups, inserts and book pages don't count. In the Margin Notes data, Juniper Park goes from 24 panels to 10 (1, 2, 3, 5, 9, 14, 15, 16, 20, 23) and the café from 6 to 7 (1, 14, 23–27; panel 14 was missing). Props were already listed per panel.
 - **Why:** With scene-based counting, "View matching panels" for the park showed 24 of 27 panels and looked unfiltered. The filter is for finding the panels a place reference affects, so it should list the panels that show the place.
