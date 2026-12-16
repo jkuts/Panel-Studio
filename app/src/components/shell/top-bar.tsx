@@ -40,7 +40,7 @@ function Bar({ pathname, pilots }: { pathname: string; pilots: PilotSummary[] })
         <span className="text-base tracking-[-0.4px]">Panel Studio</span>
       </Link>
 
-      <nav aria-label="Open documents" className="flex h-[38px] items-center gap-0.5 rounded-md border border-border bg-muted px-[5px]">
+      <nav aria-label="Open documents" className="flex h-[38px] items-center gap-0.5 rounded-full border border-border bg-muted px-[5px]">
         <DocTab href="/" active={!onEpisode} icon={<House className="size-3.5" />} label="Home" />
         {episode && (
           <DocTab
@@ -74,12 +74,12 @@ function DocTab({ href, active, icon, label, dot }: { href: string; active: bool
       href={href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "relative flex h-7 items-center gap-1.5 rounded-sm px-[9px] text-xs font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "relative flex h-7 items-center gap-1.5 rounded-full px-[9px] text-xs font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring",
         active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
       )}
     >
       {active && (
-        <motion.span layoutId="doc-tab-active" className="absolute inset-0 rounded-sm border border-border bg-background" />
+        <motion.span layoutId="doc-tab-active" className="absolute inset-0 rounded-full border border-border bg-background" />
       )}
       <span className="relative flex items-center gap-1.5">
         {icon}
