@@ -4,7 +4,7 @@ import Link from "next/link"
 import { Suspense } from "react"
 import { usePathname } from "next/navigation"
 import { motion } from "motion/react"
-import { House, PanelsLeftBottom, PanelsTopLeft, Plus, UserRound } from "lucide-react"
+import { House, Plus, UserRound } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { PilotSummary } from "@/lib/pilot"
 import { usePilotName } from "@/lib/pilot-name"
@@ -32,9 +32,10 @@ function Bar({ pathname, pilots }: { pathname: string; pilots: PilotSummary[] })
 
   return (
     <header className="relative flex h-[60px] shrink-0 items-center justify-center border-b border-border bg-background px-6">
-      <Link href="/" className="absolute left-6 flex items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
-        <span className="flex size-[30px] items-center justify-center rounded-md bg-primary text-primary-foreground">
-          <PanelsTopLeft className="size-[17px]" />
+      {/* Studio mark (Rev 1.6): hover and pressed darken the tile, focus adds the ring. */}
+      <Link href="/" className="group absolute left-6 flex items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <span className="flex size-[30px] items-center justify-center rounded-[8px] bg-primary text-primary-foreground transition-colors group-hover:bg-primary-hover group-active:bg-primary-pressed">
+          <StudioGlyph className="h-[16.4px] w-[18px]" />
         </span>
         <span className="text-base tracking-[-0.4px]">Panel Studio</span>
       </Link>
@@ -45,7 +46,7 @@ function Bar({ pathname, pilots }: { pathname: string; pilots: PilotSummary[] })
           <DocTab
             href={`/episodes/${episode.id}`}
             active={!!onEpisode}
-            icon={<PanelsLeftBottom className="size-3.5" />}
+            icon={<StudioGlyph className="h-[12.8px] w-3.5" />}
             label={<EpisodeLabel pilot={episode} />}
             dot
           />
@@ -86,6 +87,15 @@ function DocTab({ href, active, icon, label, dot }: { href: string; active: bool
         {dot && active && <span aria-hidden className="size-[7px] rounded-full bg-primary" />}
       </span>
     </Link>
+  )
+}
+
+// The Panel Studio logo glyph, copied from the Studio mark component in the .pen (Rev 1.6, 1.7).
+function StudioGlyph({ className }: { className?: string }) {
+  return (
+    <svg viewBox="352 350 400 365" fill="currentColor" aria-hidden className={cn("shrink-0", className)}>
+      <path d="M397 350h310a45 45 0 0 1 45 45v275a45 45 0 0 1-45 45h-310a45 45 0 0 1-45-45v-275a45 45 0 0 1 45-45z m2 33a15 15 0 0 0-15 15v270a15 15 0 0 0 15 15h306a15 15 0 0 0 15-15v-270a15 15 0 0 0-15-15z m-15 120l336-38 0 34-336 38z m162 2l34-3-35 181-34 0z" />
+    </svg>
   )
 }
 
