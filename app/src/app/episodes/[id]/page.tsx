@@ -2,7 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Suspense } from "react"
 import { notFound } from "next/navigation"
-import { ArrowUpRight, Check } from "lucide-react"
+import { ArrowUpRight, Check, ChevronRight } from "lucide-react"
 import { DecisionLine } from "@/components/decide/decide-stage"
 import { PilotName } from "@/components/projects/pilot-name"
 import { doneStages, getPilot, nextStep, panelImage, stageSummaries } from "@/lib/pilot"
@@ -103,10 +103,11 @@ async function Overview({ params }: { params: Promise<{ id: string }> }) {
                 <span className="flex-1 text-[13px] text-muted-foreground">{s.slug === "decide" ? <DecisionLine episodeId={id} /> : summary[s.slug]}</span>
                 <Link
                   href={stageHref(id, s.slug)}
-                  className="rounded-xs text-[13px] outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
+                  // Rev 1.4: a bare chevron; the 24 px box keeps the click target usable around the 14 px icon.
+                  className="-mr-[5px] flex size-6 items-center justify-center rounded-sm outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
                   aria-label={`Open ${s.label}`}
                 >
-                  Open →
+                  <ChevronRight className="size-3.5" />
                 </Link>
               </li>
             )
