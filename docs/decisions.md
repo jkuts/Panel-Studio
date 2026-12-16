@@ -198,3 +198,10 @@ Grey text #65717E → #5A6572, blue text on light blue #0D75D9 → #0964BD, gree
 - **Rename:** saved in this browser. Shows on the Projects card, the top-bar tab and the overview heading. The Decide headline, exports and the reader page keep the original name for now.
 - **Delete:** asks first, then hides the pilot from Projects and clears everything this browser saved for it. Because the pilot is demo data, a "Restore" link on Projects brings it back in its original state. The pilot's direct link still opens it.
 - **Design file:** the mockup shows the "•••" button but not the open menu or the two dialogs.
+
+## 2026-12-16: Hosted demo on Vercel (decided by the user)
+- **Decision:** The app is deployed on Vercel (Hobby plan) as project `panel-studio`, linked to `jkuts/Panel-Studio` with `app/` as the root folder. Every push to `main` updates the live site: https://panel-studio-eight.vercel.app. Other branches get preview links, which need a Vercel sign-in (the team's standard protection).
+- **Demo mode:** the hosted site is the same app on the same Margin Notes data. Projects says it is a demo, that live AI is off and that edits stay in the visitor's browser. `/components` (developer showcase) is a 404 in production. On the hosted site, "View on your phone" shows one QR code for the public link instead of the Same Wi-Fi / Anywhere tabs.
+- **Times:** reader-test dates on Test and Decide are shown in UTC, because pages are prerendered on a UTC server and local times caused a hydration error.
+- **Reader test:** still runs on the published Margin Notes artifact, synced with `import-results` (option A). Having the app's `/share` page record answers itself (option B, needs a database and a data policy) is the candidate next milestone.
+- **Why Vercel:** free for a portfolio, made by the Next.js team (the app uses Next 16 options such as partial prerendering), and the repo was already on GitHub.
