@@ -18,7 +18,7 @@ const NO_LETTERS: Record<string, LetterItem[]> = {}
 const noop = () => {}
 const card = "flex gap-4 rounded-xl border border-border bg-card p-4 shadow-card"
 const when = (iso: string) =>
-  new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
+  new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC"
 
 // 07.01 Test · Run the reader test
 export function TestStage({

@@ -25,8 +25,8 @@ const card = "rounded-xl border border-border bg-card p-[14px] shadow-card"
 const NO_LETTERS: Record<string, LetterItem[]> = {}
 const NO_PANEL_EDITS: { current?: Record<string, string> } = {}
 const clock = (s: number | null) => (s == null ? "–" : `${Math.floor(s / 60)}:${pad(Math.round(s % 60))}`)
-const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" })
-const time = (iso: string) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })
+const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })
+const time = (iso: string) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC"
 const decisionKey = (id: string) => `ps-decision:${id}`
 
 // 08.01 Decide · Review results and choose next steps
