@@ -1,34 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Panel Studio app
 
-## Getting Started
+The web app for Panel Studio: it takes a webtoon pilot from story to a greenlight decision. See the [repo README](../README.md) for what the product is and why.
 
-First, run the development server:
+Every stage runs on the *Margin Notes* demo episode. There is no server storage and no live AI in this version: the AI results are ready-made, and your edits are saved in the browser's local storage.
+
+## Run it
+
+Requires Node.js 20 or later.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. To start fresh, clear the site's local storage in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Stack
 
-## Learn More
+Next.js (App Router) · TypeScript · Tailwind CSS · shadcn/ui on Radix · Lucide icons. One light theme ("Classic", blue accent #0D75D9), built from the hi-fi designs in Pencil.
 
-To learn more about Next.js, take a look at the following resources:
+## Where things are
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Path | What's in it |
+|---|---|
+| `src/app/` | Routes: the projects home, `episodes/[id]/<stage>` for each stage, `share/[id]` for the reader page |
+| `src/components/<stage>/` | One folder per stage: story, characters, places, panels, lettering, test, decide |
+| `src/components/shell/`, `ui/` | The top bar and stage rail; shadcn/ui components |
+| `src/lib/` | The episode data model, demo data loading (`pilot.ts`), reader results, browser storage (`stored.ts`) |
+| `public/episodes/margin-notes/` | The demo episode: `episode.json` (script, panels, lettering, versions), `studio.json` (characters, places), images, reader results |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Scripts
 
-## Deploy on Vercel
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm run lint` | ESLint |
+| `npm run check:data` | Check the demo data files against each other (ids, images, example figures) |
+| `npm run import:margin-notes` | Rebuild `episode.json` and the web images from `story/margin-notes/` (needs the art files, which aren't in git) |
+| `npm run import:results -- <dump.json>` | Sync reader-test results from the published reader page; reader ids are dropped on import |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Labels you'll see
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **AI proposal** (dashed outline): AI output the creator hasn't accepted yet.
+- **Example data**: made-up reader responses shown in Decide until real ones are synced.
+- **AI prototype · not final art**: on every exported file.
