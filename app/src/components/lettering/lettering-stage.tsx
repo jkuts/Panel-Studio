@@ -273,6 +273,12 @@ function Reader({
   const [draft, setDraft] = useState<string | null>(null)
   const [onPhone, setOnPhone] = useState(false)
   const phone = useRef<HTMLDivElement>(null)
+  const map = useRef<HTMLOListElement>(null)
+
+  // Keep the current panel's thumbnail in view as the reader scrolls.
+  useEffect(() => {
+    map.current?.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" })
+  }, [at])
 
   useEffect(() => {
     const t = setInterval(() => setSeconds((s) => s + 1), 1000)
@@ -305,7 +311,7 @@ function Reader({
       <div className="flex min-h-0 flex-1 pl-[70px]">
         <nav aria-label="Episode map" className="flex w-[160px] shrink-0 flex-col gap-2 border-r border-border bg-card p-3">
           <p className="text-xs text-muted-foreground">{panels.length} panels</p>
-          <ol className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto">
+          <ol ref={map} className="flex min-h-0 w-[54px] flex-col items-center gap-[3px] self-start overflow-y-auto border border-border bg-white py-1.5 [scrollbar-width:none]">
             {panels.map((p, i) => (
               <li key={p.id}>
                 <button
@@ -313,9 +319,11 @@ function Reader({
                   onClick={() => jump(i)}
                   aria-label={`Jump to panel ${p.number}`}
                   aria-current={i === at || undefined}
-                  className={cn("block h-3.5 rounded-[2px]", i === at ? "bg-primary" : "bg-muted hover:bg-muted-foreground/30")}
-                  style={{ width: `${Math.min(100, (p.size.width / p.size.height) * 40)}%` }}
-                />
+                  className={cn("relative block w-[22px] overflow-hidden border outline-none focus-visible:ring-2 focus-visible:ring-ring", i === at ? "border-foreground" : "border-border hover:border-muted-foreground")}
+                  style={{ aspectRatio: `${p.size.width} / ${p.size.height}` }}
+                >
+                  <Image src={imageOf(p)} alt="" fill sizes="22px" className="object-cover" />
+                </button>
               </li>
             ))}
           </ol>
