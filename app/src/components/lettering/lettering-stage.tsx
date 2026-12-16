@@ -1,7 +1,8 @@
 "use client"
 
 import Image from "next/image"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
+import QRCode from "qrcode"
 import { ChevronLeft, ChevronRight, Plus, Trash2, X } from "lucide-react"
 import type { LetterItem, LetterKind } from "@/lib/episode"
 import { LETTER_KIND, HAND } from "@/lib/lettering"
@@ -9,8 +10,8 @@ import { useStored } from "@/lib/stored"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { TextLayer } from "./text-layer"
 
 export type LetterPanel = {
@@ -41,7 +42,7 @@ const NEW_ITEM: Record<"say" | "caption" | "sfx", Omit<LetterItem, "id">> = {
 /** Lettering sizes are px at an 800-px strip; --u scales them to the panel's real width. */
 const SIZE_CONTAINER = { containerType: "inline-size", "--u": "calc(100cqw / 800)" } as React.CSSProperties
 
-export function LetteringStage({ episodeId, panels }: { episodeId: string; panels: LetterPanel[] }) {
+export function LetteringStage({ episodeId, panels, phoneOrigin }: { episodeId: string; panels: LetterPanel[]; phoneOrigin: string | null }) {
   const [edits, setEdits] = useStored<LetterEdits>(`ps-letters:${episodeId}`, NO_EDITS)
   // Art follows the version chosen in Panels, if the creator switched one.
   const [panelEdits] = useStored(`ps-panels:${episodeId}`, NO_PANEL_EDITS)
@@ -85,6 +86,7 @@ export function LetteringStage({ episodeId, panels }: { episodeId: string; panel
     return (
       <Reader
         episodeId={episodeId}
+        phoneOrigin={phoneOrigin}
         panels={panels}
         itemsOf={itemsOf}
         imageOf={imageOf}
@@ -252,12 +254,14 @@ function ItemCard({
 // 06.02 Read as a reader: the whole strip at phone width, with pacing notes.
 function Reader({
   episodeId,
+  phoneOrigin,
   panels,
   itemsOf,
   imageOf,
   onBack,
 }: {
   episodeId: string
+  phoneOrigin: string | null
   panels: LetterPanel[]
   itemsOf: (p: LetterPanel) => LetterItem[]
   imageOf: (p: LetterPanel) => string
@@ -267,6 +271,7 @@ function Reader({
   const [at, setAt] = useState(0)
   const [seconds, setSeconds] = useState(0)
   const [draft, setDraft] = useState<string | null>(null)
+  const [onPhone, setOnPhone] = useState(false)
   const phone = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -292,14 +297,9 @@ function Reader({
         <span className="text-xs text-muted-foreground" aria-live="off">
           Reading time so far {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
         </span>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button variant="outline" asChild>
-              <a href={`/share/${episodeId}`} target="_blank" rel="noreferrer">View on your phone</a>
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent className="max-w-[280px]">Opens the reader page. On a phone on the same Wi-Fi, use this computer&apos;s address instead of localhost.</TooltipContent>
-        </Tooltip>
+        <Button variant="outline" aria-expanded={onPhone} aria-controls="phone-panel" onClick={() => setOnPhone((v) => !v)}>
+          View on your phone
+        </Button>
         <Button variant="outline" onClick={() => onBack()}>Back to Lettering</Button>
       </div>
       <div className="flex min-h-0 flex-1 pl-[70px]">
@@ -338,6 +338,9 @@ function Reader({
             </ol>
           </div>
         </div>
+        {onPhone ? (
+          <PhonePanel origin={phoneOrigin} path={`/share/${episodeId}`} onClose={() => setOnPhone(false)} />
+        ) : (
         <aside aria-labelledby="notes-title" className="flex w-[300px] shrink-0 flex-col gap-3 overflow-y-auto border-l border-border bg-card p-4">
           <h2 id="notes-title" className="text-base">Pacing notes</h2>
           <p className="text-xs text-muted-foreground">Your notes while reading. Open one to jump to the panel in Lettering.</p>
@@ -383,7 +386,70 @@ function Reader({
           )}
           <p className="mt-auto text-[11px] text-muted-foreground">Preview only: your own reading is never counted as reader results.</p>
         </aside>
+        )}
       </div>
     </main>
+  )
+}
+
+// 06.02a View on your phone: a QR code for the reader page, for a phone on the same Wi-Fi.
+function PhonePanel({ origin, path, onClose }: { origin: string | null; path: string; onClose: () => void }) {
+  const [copied, setCopied] = useState<"" | "done" | "failed">("")
+  const url = `${origin ?? (typeof window === "undefined" ? "" : window.location.origin)}${path}`
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(url)
+      setCopied("done")
+    } catch {
+      setCopied("failed")
+    }
+  }
+  return (
+    <aside id="phone-panel" aria-labelledby="phone-title" className="flex w-[340px] shrink-0 flex-col gap-3 overflow-y-auto border-l border-border bg-card p-4">
+      <div className="flex items-center justify-between">
+        <h2 id="phone-title" className="text-base">View on your phone</h2>
+        <Button variant="ghost" size="icon-xs" aria-label="Close" onClick={onClose}>
+          <X />
+        </Button>
+      </div>
+      <p className="text-xs text-muted-foreground">Scan with your phone&apos;s camera. The episode opens in your phone&apos;s web browser at real size, text layer on. No app needed.</p>
+      <Tabs defaultValue="wifi" className="gap-3">
+        <TabsList className="w-full">
+          <TabsTrigger value="wifi">Same Wi-Fi</TabsTrigger>
+          <TabsTrigger value="anywhere">Anywhere</TabsTrigger>
+        </TabsList>
+        <TabsContent value="wifi" className="flex flex-col gap-3">
+          <Qr text={url} className="mx-auto size-[180px] text-primary" />
+          <div className="flex gap-2">
+            <input readOnly value={url} aria-label="Reader page address" onFocus={(e) => e.target.select()} className="h-8 min-w-0 flex-1 rounded-sm border border-input bg-background px-2 text-xs" />
+            <Button variant="outline" size="sm" onClick={copy}>Copy</Button>
+          </div>
+          <p className="text-xs text-muted-foreground" aria-live="polite">
+            {copied === "done" ? "Link copied." : copied === "failed" ? "Couldn't copy. Select the link and copy it yourself." : "Phone and computer must be on the same network. Shows your latest edits; reload on the phone after a change."}
+          </p>
+          <p className="text-xs text-muted-foreground">Phone says the site can&apos;t be reached? Allow your browser to access devices on your local network.</p>
+          {!origin && <p className="text-xs text-muted-foreground">Couldn&apos;t find this computer&apos;s network address. Open this page by its network address to get a link a phone can use.</p>}
+        </TabsContent>
+        <TabsContent value="anywhere">
+          <p className="text-xs text-muted-foreground">A private preview link that works on mobile data and expires after 24 hours. It comes with the hosted version; in this demo, use Same Wi-Fi.</p>
+        </TabsContent>
+      </Tabs>
+      <p className="mt-auto text-[11px] text-muted-foreground">Preview only: your own views are never counted as reader results.</p>
+    </aside>
+  )
+}
+
+/** A QR code drawn as one SVG path in the current text colour. */
+function Qr({ text, className }: { text: string; className?: string }) {
+  const { size, d } = useMemo(() => {
+    const m = QRCode.create(text, { errorCorrectionLevel: "M" }).modules
+    let d = ""
+    for (let r = 0; r < m.size; r++) for (let c = 0; c < m.size; c++) if (m.get(r, c)) d += `M${c} ${r}h1v1h-1z`
+    return { size: m.size, d }
+  }, [text])
+  return (
+    <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`QR code for ${text}`} className={className} shapeRendering="crispEdges">
+      <path d={d} fill="currentColor" />
+    </svg>
   )
 }

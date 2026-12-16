@@ -1,9 +1,11 @@
 import { Suspense } from "react"
+import { networkInterfaces } from "node:os"
+import { headers } from "next/headers"
 import { notFound } from "next/navigation"
 import { getPilot, type Pilot } from "@/lib/pilot"
 import { LetteringStage, type LetterPanel } from "@/components/lettering/lettering-stage"
 
-// Lettering stage: 06.01, 06.02 (06.02a comes with the share page in Test)
+// Lettering stage: 06.01, 06.02, 06.02a
 export default function LetteringPage({ params }: PageProps<"/episodes/[id]/lettering">) {
   return (
     <Suspense>
@@ -15,7 +17,23 @@ export default function LetteringPage({ params }: PageProps<"/episodes/[id]/lett
 async function Lettering({ params }: { params: Promise<{ id: string }> }) {
   const pilot = getPilot((await params).id)
   if (!pilot) notFound()
-  return <LetteringStage episodeId={pilot.episode.id} panels={letterPanels(pilot)} />
+  return <LetteringStage episodeId={pilot.episode.id} panels={letterPanels(pilot)} phoneOrigin={await phoneOrigin()} />
+}
+
+/** The address a phone on the same Wi-Fi can open: this computer's network address in place of localhost. */
+async function phoneOrigin() {
+  const h = await headers()
+  const host = h.get("host") ?? "localhost:3000"
+  const proto = h.get("x-forwarded-proto") ?? "http"
+  if (!/^(localhost|127\.0\.0\.1)(:|$)/.test(host)) return `${proto}://${host}`
+  // shortcut: skips virtual and VPN adapters and prefers home-router (192.168.x) addresses; a machine on several real networks may need a picker.
+  const lan = Object.entries(networkInterfaces())
+    .filter(([name]) => !/vEthernet|WSL|VirtualBox|VMware|Loopback|VPN|Nord|Tailscale|ZeroTier|WireGuard|tun|utun|wg\d/i.test(name))
+    .flatMap(([, list]) => list ?? [])
+    .filter((a) => a.family === "IPv4" && !a.internal)
+    .sort((x, y) => Number(y.address.startsWith("192.168.")) - Number(x.address.startsWith("192.168.")))[0]
+  const port = host.split(":")[1]
+  return lan ? `http://${lan.address}${port ? `:${port}` : ""}` : null
 }
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()
