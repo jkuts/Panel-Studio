@@ -46,7 +46,7 @@ The app follows the prototype from story to decision, one stage at a time:
 ![Panels stage: render view with provenance](docs/screenshots/04-panels-render.png)
 
 **Lettering:** text on its own layer, with a phone-width preview.
-![Lettering stage: caption on panel 1 and phone preview](docs/screenshots/05-lettering.png)
+![Lettering stage: Hana's speech bubble on panel 26 and the phone preview](docs/screenshots/05-lettering.png)
 
 **Test:** share the reader page and sync the results.
 ![Test stage: reader test steps and what readers see](docs/screenshots/06-test.png)
