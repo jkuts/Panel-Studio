@@ -52,12 +52,13 @@ async function Overview({ params }: { params: Promise<{ id: string }> }) {
         </div>
         <Tooltip>
           <TooltipTrigger asChild>
-            {/* shortcut: the reader page is built in R10; until then this button is inert */}
-            <Button variant="outline" size="lg" className="w-fit" aria-disabled>
-              Read as a reader <ArrowUpRight />
+            <Button asChild variant="outline" size="lg" className="w-fit">
+              <a href={`/share/${id}`} target="_blank" rel="noreferrer">
+                Read as a reader <ArrowUpRight />
+              </a>
             </Button>
           </TooltipTrigger>
-          <TooltipContent side="right">The reader page comes with Test</TooltipContent>
+          <TooltipContent side="right">Opens the episode as test readers see it, in a new tab</TooltipContent>
         </Tooltip>
       </section>
 
