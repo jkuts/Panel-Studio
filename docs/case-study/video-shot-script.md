@@ -8,7 +8,7 @@
 
 Every caption must match what the app says. The storyboard sketches in the demo are synthetic stand-ins that were not used for the renders, so the video never claims a sketch drove a panel.
 
-## Cut 2: story structure (proposed 2026-12-17, awaiting approval)
+## Cut 2: story structure (approved and built 2026-12-17, 4:28; final captions in `video/build.mjs`)
 
 Feedback on cut 1: it doesn't flow, there's no story, it looks all over the place. Causes: no opening question, no chapters, unexplained jumps between the app, ComfyUI and the terminal, and captions that list features instead of following someone's work.
 
