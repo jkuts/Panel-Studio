@@ -11,6 +11,7 @@ const missing = await page.evaluate(async (wf) => {
   await window.app.loadGraphData(wf);
   return wf.nodes.filter((n) => !window.LiteGraph.registered_node_types[n.type]).map((n) => n.type);
 }, JSON.parse(fs.readFileSync(file, "utf8")));
+await page.evaluate(() => window.app.extensionManager?.command?.execute("Comfy.Canvas.FitView")).catch(() => {});
 await page.waitForTimeout(1500);
 await page.screenshot({ path: png });
 console.log(missing.length ? `Missing node types: ${missing.join(", ")}` : "All node types found");
