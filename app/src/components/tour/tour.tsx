@@ -54,7 +54,7 @@ function Welcome({ open, onStart, onClose }: { open: boolean; onStart: (step: nu
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
       <DialogContent showCloseButton={false} onCloseAutoFocus={(e) => e.preventDefault()} className="gap-4 p-7 sm:max-w-[500px]">
-        <p className="font-mono text-[11px] tracking-[0.35px] text-muted-foreground uppercase">Guided tour · about 3 minutes</p>
+        <p className="type-label text-muted-foreground">Guided tour · about 3 minutes</p>
         <DialogTitle className="text-2xl font-semibold tracking-[-0.45px]">See how a story becomes a tested pilot</DialogTitle>
         <DialogDescription className="text-sm leading-relaxed text-muted-foreground">
           You and AI work on the pilot together. AI drafts fast, so you can try ideas quickly; you stay the author and decide what stays. Test the pilot with readers before anyone commits a team to a series. This tour walks through the demo pilot, Margin Notes, in 10 steps.
@@ -91,7 +91,7 @@ function End({ open, onRestart, onClose }: { open: boolean; onRestart: () => voi
     <Dialog open={open} onOpenChange={(o) => !o && onClose()} modal={false}>
       {open && <TourButtonSpotlight />}
       <DialogContent showCloseButton={false} onCloseAutoFocus={(e) => e.preventDefault()} className="gap-4 p-7 sm:max-w-[560px]">
-        <p className="font-mono text-[11px] tracking-[0.35px] text-muted-foreground uppercase">Tour complete</p>
+        <p className="type-label text-muted-foreground">Tour complete</p>
         <DialogTitle className="text-2xl font-semibold tracking-[-0.45px]">That&apos;s the whole flow</DialogTitle>
         <DialogDescription className="text-sm leading-relaxed text-muted-foreground">
           Story → script → characters → places → panels → lettering → reader test → decision → handoff.
@@ -99,7 +99,7 @@ function End({ open, onRestart, onClose }: { open: boolean; onRestart: () => voi
         {/* shortcut: the walkthrough video isn't recorded yet; swap this card for the video once it is. */}
         <div className="flex flex-col items-start gap-1 rounded-xl border border-dashed border-border bg-muted p-4">
           <Clapperboard aria-hidden className="mb-1 size-5 text-muted-foreground" />
-          <p className="text-[15px] font-semibold">Video coming soon</p>
+          <p className="text-base font-semibold">Video coming soon</p>
           <p className="text-[13px] text-muted-foreground">Watch it run for real: what passes between the app and ComfyUI on a real run, from script to rendered panel.</p>
         </div>
         <p className="text-[13px]">Come back any time: <b className="font-semibold">Tour</b> in the top bar restarts the tour or jumps to one stage.</p>
@@ -267,12 +267,12 @@ function StepView({ index, onBack, onNext, onClose }: { index: number; onBack: (
         style={found && !sheet && layout ? { left: layout.pop.x, top: layout.pop.y } : undefined}
       >
         <div className="flex items-center justify-between">
-          <p className="font-mono text-[11px] tracking-[0.35px] text-muted-foreground uppercase">Step {index + 1} of {TOUR_STEPS.length}</p>
+          <p className="type-label text-muted-foreground">Step {index + 1} of {TOUR_STEPS.length}</p>
           <Button variant="ghost" size="xs" className="-mr-1 text-muted-foreground" onClick={onClose}>
             Skip tour <X />
           </Button>
         </div>
-        <h2 id={titleId} className="text-[15px] font-semibold">{step.title}</h2>
+        <h2 id={titleId} className="text-base font-semibold">{step.title}</h2>
         <dl className="flex flex-col gap-2 text-[13px] leading-snug">
           <Role label="You">{step.you}</Role>
           <Role label="AI" ai>{step.ai}</Role>
@@ -300,7 +300,7 @@ function Role({ label, ai, children }: { label: string; ai?: boolean; children: 
     <div className="flex gap-2">
       <dt
         className={cn(
-          "h-fit w-[76px] shrink-0 rounded-xs px-1.5 py-0.5 text-center font-mono text-[10px] tracking-[0.3px] uppercase",
+          "h-fit w-[84px] shrink-0 rounded-xs px-1.5 py-0.5 text-center type-label",
           ai ? "border border-dashed border-ai-foreground bg-ai-soft text-ai-foreground" : "bg-muted text-muted-foreground"
         )}
       >

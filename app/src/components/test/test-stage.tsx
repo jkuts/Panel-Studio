@@ -54,7 +54,7 @@ export function TestStage({
     <main className="flex gap-16 px-[84px] py-6">
       <div className="flex max-w-[812px] flex-1 flex-col gap-4">
         <header className="flex flex-col gap-1">
-          <h1 className="text-2xl tracking-[-0.45px]">Reader test</h1>
+          <h1 className="text-2xl font-semibold tracking-[-0.45px]">Reader test</h1>
           <p className="text-[13px] text-muted-foreground">
             Readers scroll the episode, then answer “Would you read episode 2?”. The page notes how far they got and how long each panel held them.
           </p>
@@ -64,7 +64,7 @@ export function TestStage({
           <li data-tour="share-test" className={card}>
             <Step n={1} />
             <div className="flex min-w-0 flex-1 flex-col gap-2">
-              <h2 className="text-[15px]">Share the test page</h2>
+              <h2 className="text-sm font-medium">Share the test page</h2>
               <p className="text-[13px] text-muted-foreground">Invite readers as Contributors before sharing. They need a Claude account to submit an answer.</p>
               <div className="flex gap-2">
                 <Input readOnly value={testUrl} aria-label="Test page link" className="h-9 bg-muted text-[13px]" onFocus={(e) => e.currentTarget.select()} />
@@ -78,7 +78,7 @@ export function TestStage({
           <li className={card}>
             <Step n={2} />
             <div className="flex flex-col gap-1">
-              <h2 className="text-[15px]">
+              <h2 className="text-sm font-medium">
                 {readers} {readers === 1 ? "reader" : "readers"} at last sync
               </h2>
               <p className="text-[13px] text-muted-foreground">Aim for 5–10 readers. After readers finish, sync to bring their responses into this pilot.</p>
@@ -88,7 +88,7 @@ export function TestStage({
           <li className={card}>
             <Step n={3} />
             <div className="flex flex-1 flex-col gap-1">
-              <h2 className="text-[15px]">Sync results into the app</h2>
+              <h2 className="text-sm font-medium">Sync results into the app</h2>
               <p className="text-[13px] text-muted-foreground">Results stay on the test page until synced. Reader ids are dropped on import.</p>
               <p className="text-[13px]">Last synced {when(syncedAt)}</p>
             </div>
@@ -114,7 +114,7 @@ export function TestStage({
       <aside aria-labelledby="readers-see" className="flex w-[240px] shrink-0 flex-col items-center gap-3">
         <h2 id="readers-see" className="text-xs text-muted-foreground">What readers see</h2>
         <div data-tour="reader-view" className="flex w-full flex-col gap-2 rounded-[28px] border-2 border-foreground bg-card p-3">
-          <p className="rounded-sm border border-dashed border-border px-2 py-1 text-[10px] text-muted-foreground">Reader test notice · opt-out</p>
+          <p className="rounded-sm border border-dashed border-border px-2 py-1 text-[11px] text-muted-foreground">Reader test notice · opt-out</p>
           <ul className="flex flex-col gap-3 bg-[#fffdf8] p-2">
             {preview.map((p, i) => (
               <li

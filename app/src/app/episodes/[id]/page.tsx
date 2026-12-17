@@ -64,7 +64,7 @@ async function Overview({ params }: { params: Promise<{ id: string }> }) {
 
       <div className="flex min-w-0 flex-1 flex-col gap-5">
         <header className="flex flex-col gap-1.5">
-          <h1 className="text-[28px] tracking-[-0.45px]">
+          <h1 className="text-2xl font-semibold tracking-[-0.45px]">
             <PilotName id={episode.id} series={episode.series} /> · Episode {episode.episodeNumber}
           </h1>
           <p className="text-sm text-muted-foreground">
@@ -77,8 +77,8 @@ async function Overview({ params }: { params: Promise<{ id: string }> }) {
           className="flex items-center justify-between gap-4 rounded-xl border border-ai-foreground bg-card p-5 shadow-card"
         >
           <div className="flex flex-col gap-1">
-            <p className="font-mono text-[11px] tracking-[0.35px] text-muted-foreground uppercase">Next step</p>
-            <h2 id="next-step" className="text-[17px]">{next.title}</h2>
+            <p className="type-label text-muted-foreground">Next step</p>
+            <h2 id="next-step" className="text-base font-semibold">{next.title}</h2>
             <p className="text-[13px] text-muted-foreground">{next.body}</p>
           </div>
           <Button size="lg" asChild>
@@ -93,7 +93,7 @@ async function Overview({ params }: { params: Promise<{ id: string }> }) {
               <li key={s.slug} className="flex h-[52px] items-center gap-4 border-b border-border px-5 last:border-b-0">
                 <span
                   className={cn(
-                    "flex size-[22px] shrink-0 items-center justify-center rounded-full text-[10px] font-bold",
+                    "flex size-[22px] shrink-0 items-center justify-center rounded-full text-[11px] font-semibold",
                     // Rev 1.3: stages still to do get the AI-blue ring and number; done stages are a plain filled dot.
                     isDone ? "bg-primary text-primary-foreground" : "border border-ai bg-card text-ai"
                   )}

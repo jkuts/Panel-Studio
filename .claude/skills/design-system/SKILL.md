@@ -31,7 +31,7 @@ CSS variables in `app/src/app/globals.css` (`:root`), mapped to Tailwind colours
 | `--success` `--warning` `--destructive` | #2D7040 / #8A6200 / #B33636 | With their `-soft` fills |
 | Shadows | `shadow-card`, `shadow-raised` | Cards; popovers and the stage rail |
 
-Type: the shadcn sans stack; page titles 24 px (`tracking-[-0.45px]`), card titles 13–15 px, notes 11–12 px.
+Type: **Pretendard** (npm `pretendard`, dynamic subset, one family for English and Korean). Six steps only: page title 24/600 (`text-2xl font-semibold tracking-[-0.45px]`), section title 16/600 (`text-base font-semibold`), card title 14/500 (`text-sm font-medium`), body 13/400, meta 12/400, label 11/600 caps (`type-label`, for eyebrows, step counts and note kinds). No mono in the UI; numbers that line up use `tabular-nums`. Lettering fonts on the art layer are separate. Decided 2026-12-17; options A/B on the "Type options (A vs B)" page of the .pen.
 
 ## Layout
 - **Top bar (60 px):** logo, document tabs (Home + the open episode), account. Hidden on `/share/*`.

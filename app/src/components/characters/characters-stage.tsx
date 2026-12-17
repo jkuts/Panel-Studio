@@ -70,7 +70,7 @@ export function CharactersStage({ data }: { data: CastData }) {
     <main className="flex h-[calc(100vh-60px)] gap-6 overflow-hidden p-6 pl-[76px]">
       <section aria-labelledby="cast-title" className="flex w-[300px] shrink-0 flex-col gap-2.5 overflow-y-auto pb-2">
         <div className="flex items-center justify-between">
-          <h1 id="cast-title" className="text-xl tracking-[-0.45px]">Cast</h1>
+          <h1 id="cast-title" className="text-base font-semibold">Cast</h1>
           <div className="flex gap-2">
             <Tooltip>
               <TooltipTrigger asChild>
@@ -84,7 +84,7 @@ export function CharactersStage({ data }: { data: CastData }) {
           </div>
         </div>
         <p className="text-[11px] text-muted-foreground">Add characters manually or find them in the approved script. Dashed cards are suggestions.</p>
-        <h2 className="pt-1.5 font-mono text-[10px] tracking-[0.35px] text-muted-foreground uppercase">Characters</h2>
+        <h2 className="pt-1.5 type-label text-muted-foreground">Characters</h2>
 
         <ul className="flex flex-col gap-2.5">
           {cast.map((c) => (
@@ -273,7 +273,7 @@ function Bible({ member, notice, onEdit, onSheet }: { member: CastMember; notice
     <section aria-labelledby="char-name" className={cn(card, "flex min-w-0 flex-1 flex-col gap-5 overflow-y-auto p-5")}>
       <header className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h2 id="char-name" className="text-2xl tracking-[-0.45px]">{member.name}</h2>
+          <h2 id="char-name" className="text-2xl font-semibold tracking-[-0.45px]">{member.name}</h2>
           <p className="text-[13px] text-muted-foreground">{member.summary}</p>
         </div>
         <div className="flex gap-2">
@@ -365,7 +365,7 @@ function FactsForm({ member, onCancel, onDelete, onSave }: { member: CastMember;
       }}
     >
       <header className="flex items-start justify-between">
-        <h2 id="facts-title" className="text-2xl tracking-[-0.45px]">{member.name}</h2>
+        <h2 id="facts-title" className="text-2xl font-semibold tracking-[-0.45px]">{member.name}</h2>
         <div className="flex gap-2">
           <Button type="button" variant="outline" size="lg" onClick={onCancel}>Cancel</Button>
           <Button type="submit" size="lg">Save facts</Button>
@@ -407,7 +407,7 @@ function SheetHistory({ member, onBack }: { member: CastMember; onBack: () => vo
       <section aria-labelledby="sheet-title" className={cn(card, "flex min-w-0 flex-1 flex-col gap-3 overflow-y-auto p-5")}>
         <header className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <h2 id="sheet-title" className="text-2xl tracking-[-0.45px]">{member.name}</h2>
+            <h2 id="sheet-title" className="text-2xl font-semibold tracking-[-0.45px]">{member.name}</h2>
             <Badge variant="ai">Turnaround · {member.sheet.length} versions</Badge>
           </div>
           <Button variant="outline" size="lg" onClick={onBack}>Back to the bible</Button>
@@ -436,7 +436,7 @@ function SheetHistory({ member, onBack }: { member: CastMember; onBack: () => vo
           ["Approved", new Date(current.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })],
         ].map(([k, v]) => (
           <div key={k} className="flex flex-col gap-0.5">
-            <p className="font-mono text-[10px] tracking-[0.35px] text-muted-foreground uppercase">{k}</p>
+            <p className="type-label text-muted-foreground">{k}</p>
             <p className="text-xs">{v}</p>
           </div>
         ))}
@@ -453,7 +453,7 @@ function DraftView({ draft, notice, onSave, onDelete }: { draft: Draft; notice: 
     <section aria-labelledby="draft-name" className={cn(card, "flex min-w-0 flex-1 flex-col gap-4 overflow-y-auto p-5")}>
       <header className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h2 id="draft-name" className="flex items-center gap-2.5 text-2xl tracking-[-0.45px]">
+          <h2 id="draft-name" className="flex items-center gap-2.5 text-2xl font-semibold tracking-[-0.45px]">
             {draft.name} <Badge variant="secondary">Draft</Badge>
           </h2>
           <p className="text-[13px] text-muted-foreground">

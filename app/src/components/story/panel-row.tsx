@@ -109,7 +109,7 @@ export function PanelRow({
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <p className={cn(small ? "text-xs" : "text-[13px] font-medium")}>{script.action}</p>
         <p className={cn("text-muted-foreground", small ? "text-[11px]" : "text-xs")}>{script.text || "No dialogue"}</p>
-        <p className={cn("text-muted-foreground", small ? "text-[10px]" : "text-[11px]")}>
+        <p className={cn("text-muted-foreground", small ? "text-[11px]" : "text-[11px]")}>
           {script.shot} · In it: {script.inIt || "—"}
         </p>
         {(edited || tags) && (

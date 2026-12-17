@@ -175,7 +175,7 @@ export function Inspector(props: StageProps) {
           aria-label={`Panel ${panel.number} details`}
           className="flex w-[320px] shrink-0 flex-col gap-5 overflow-y-auto border-l border-border bg-card p-5"
         >
-          <h2 className="text-lg">Panel {panel.number}</h2>
+          <h2 className="text-base font-semibold">Panel {panel.number}</h2>
           <Fact label="Beat">{panel.script.action}</Fact>
           <Fact label="Versions">
             <span className="flex flex-col gap-3">
@@ -210,7 +210,7 @@ export function Inspector(props: StageProps) {
                     <span className="text-[11px] text-muted-foreground">
                       {v.label}
                     </span>
-                    <span className="text-[10px] text-muted-foreground">
+                    <span className="text-[11px] text-muted-foreground">
                       {statusLabel(panel, v, shown.id)}
                     </span>
                   </button>
@@ -446,7 +446,7 @@ function FixArea({
           aria-label="Versions"
           className="flex w-[260px] shrink-0 flex-col gap-3 overflow-y-auto border-l border-border bg-card p-4"
         >
-          <h2 className="text-base">Versions</h2>
+          <h2 className="text-base font-semibold">Versions</h2>
           {step === "done" && (
             <ul
               role="radiogroup"

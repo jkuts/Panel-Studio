@@ -41,7 +41,7 @@ export function Storyboard({ data, panel, tabs, list, next }: StageProps) {
               Undo
             </Button>
             <Button variant="outline" onClick={next}>
-              Next panel <kbd className="font-mono text-[11px]">J</kbd>
+              Next panel <kbd className="text-[11px] tabular-nums">J</kbd>
             </Button>
           </>
         }
@@ -74,7 +74,7 @@ export function Storyboard({ data, panel, tabs, list, next }: StageProps) {
           className="flex min-w-0 flex-1 flex-col items-center gap-4 overflow-y-auto bg-muted/40 p-5"
         >
           <div className="w-[560px] rounded-sm border border-border bg-card px-2.5 py-2">
-            <p className="font-mono text-[10px] tracking-[0.35px] text-muted-foreground uppercase">
+            <p className="type-label text-muted-foreground">
               Panel {panel.number} · from the script
             </p>
             <p className="text-[13px]">{panel.script.action}</p>
@@ -110,7 +110,7 @@ export function Storyboard({ data, panel, tabs, list, next }: StageProps) {
           aria-label="Panel details"
           className="flex w-[260px] shrink-0 flex-col gap-5 overflow-y-auto border-l border-border bg-card p-5"
         >
-          <h2 className="text-lg">Panel {panel.number}</h2>
+          <h2 className="text-base font-semibold">Panel {panel.number}</h2>
           <Fact label="Composition">
             {panel.sketch ? (
               <span className="flex flex-col gap-1">

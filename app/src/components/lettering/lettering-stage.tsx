@@ -350,7 +350,7 @@ function Reader({
           <PhonePanel origin={phoneOrigin} path={`/share/${episodeId}`} onClose={() => setOnPhone(false)} />
         ) : (
         <aside aria-labelledby="notes-title" className="flex w-[300px] shrink-0 flex-col gap-3 overflow-y-auto border-l border-border bg-card p-4">
-          <h2 id="notes-title" className="text-base">Pacing notes</h2>
+          <h2 id="notes-title" className="text-base font-semibold">Pacing notes</h2>
           <p className="text-xs text-muted-foreground">Your notes while reading. Open one to jump to the panel in Lettering.</p>
           <ul className="flex flex-col gap-2">
             {notes.map((n) => {
@@ -427,7 +427,7 @@ function PhonePanel({ origin, path, onClose }: { origin: string | null; path: st
   return (
     <aside id="phone-panel" aria-labelledby="phone-title" className="flex w-[340px] shrink-0 flex-col gap-3 overflow-y-auto border-l border-border bg-card p-4">
       <div className="flex items-center justify-between">
-        <h2 id="phone-title" className="text-base">View on your phone</h2>
+        <h2 id="phone-title" className="text-base font-semibold">View on your phone</h2>
         <Button variant="ghost" size="icon-xs" aria-label="Close" onClick={onClose}>
           <X />
         </Button>

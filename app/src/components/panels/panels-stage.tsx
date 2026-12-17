@@ -236,7 +236,7 @@ export function Fact({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <p className="font-mono text-[10px] tracking-[0.35px] text-muted-foreground uppercase">
+      <p className="type-label text-muted-foreground">
         {label}
       </p>
       <div className="text-[13px]">{children}</div>

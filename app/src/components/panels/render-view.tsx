@@ -63,7 +63,7 @@ export function RenderView(props: StageProps) {
         >
           <h2
             id="render-title"
-            className="flex items-center gap-2.5 text-[15px]"
+            className="flex items-center gap-2.5 text-sm font-medium"
           >
             <span className="truncate">
               Panel {panel.number} · {panel.script.action}
@@ -129,7 +129,7 @@ export function RenderView(props: StageProps) {
           aria-label="Made from"
           className="flex w-[260px] shrink-0 flex-col gap-5 overflow-y-auto border-l border-border bg-card p-5"
         >
-          <h2 className="text-lg">Made from</h2>
+          <h2 className="text-base font-semibold">Made from</h2>
           <Fact label="Sketch">
             {panel.sketch
               ? "None used (a synthetic stand-in exists)"
@@ -209,7 +209,7 @@ function Compare({
         >
           <h2
             id="look-current"
-            className="flex items-center justify-between text-[15px]"
+            className="flex items-center justify-between text-sm font-medium"
           >
             Current look <Badge variant="outline">Chosen</Badge>
           </h2>
@@ -247,7 +247,7 @@ function Compare({
             className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-card p-6 text-center"
           >
             <Palette className="size-5 text-muted-foreground/60" />
-            <h2 className="text-[15px]">{name} · not rendered</h2>
+            <h2 className="text-sm font-medium">{name} · not rendered</h2>
             <p className="max-w-[260px] text-xs text-muted-foreground">
               This pilot has one look. Rendering panels{" "}
               {COMPARE_PANELS.join(", ")} in another look needs the live version

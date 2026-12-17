@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Inter, JetBrains_Mono } from "next/font/google"
+// Pretendard: one family for English and Korean UI text, self-hosted; the dynamic subset loads only the glyph ranges a page uses.
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import { letteringFontVars } from "@/fonts/lettering";
 import { cn } from "@/lib/utils";
 import { Providers } from "@/components/shell/providers";
@@ -9,8 +10,6 @@ import { Tour } from "@/components/tour/tour";
 import { Suspense } from "react";
 import { pilotSummaries } from "@/lib/pilot";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
   title: "Panel Studio",
@@ -20,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={cn("font-sans", inter.variable, mono.variable, letteringFontVars)}>
+    <html lang="en" className={cn("font-sans", letteringFontVars)}>
       <body className="flex min-h-screen flex-col">
         <Providers>
           <TopBar pilots={pilotSummaries()} />

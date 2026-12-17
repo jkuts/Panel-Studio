@@ -55,7 +55,7 @@ export function DecideStage(props: {
     <main className="flex gap-6 px-[84px] py-6">
       <div className="flex min-w-0 flex-1 flex-col gap-4">
         <header>
-          <h1 className="text-2xl tracking-[-0.45px]">Should {title} become a series?</h1>
+          <h1 className="text-2xl font-semibold tracking-[-0.45px]">Should {title} become a series?</h1>
           <p className="text-xs text-muted-foreground">
             Reader test since {day(testStarted)} · synced {time(syncedAt)}
             {exampleLabel && " · example numbers for layout only"}
@@ -174,7 +174,7 @@ function YourCall({ episodeId, onExample }: { episodeId: string; onExample: bool
 
   return (
     <section data-tour="your-call" aria-labelledby="call-h" className="flex flex-col gap-3 rounded-xl border border-foreground bg-card p-4">
-      <h2 id="call-h" className="text-lg">Your call</h2>
+      <h2 id="call-h" className="text-base font-semibold">Your call</h2>
       <RadioGroup value={verdict} onValueChange={(v) => setDraft({ verdict: v as Verdict, note })} aria-labelledby="call-h" className="gap-2">
         {VERDICTS.map((v) => (
           <Label key={v.value} className={cn(selectableVariants({ selected: verdict === v.value }), "flex cursor-pointer items-start gap-3 px-4 py-3 font-normal")}>
@@ -295,7 +295,7 @@ function ExportDialog({
       <DialogContent className="max-w-[620px] gap-3 sm:max-w-[620px]">
         <Tabs value={tab} onValueChange={setTab} className="gap-3">
           <div className="flex items-center justify-between pr-8">
-            <DialogTitle className="text-lg font-normal">Export</DialogTitle>
+            <DialogTitle className="text-base font-semibold">Export</DialogTitle>
             <TabsList>
               <TabsTrigger value="summary">Meeting summary</TabsTrigger>
               <TabsTrigger value="handoff">Handoff pack</TabsTrigger>

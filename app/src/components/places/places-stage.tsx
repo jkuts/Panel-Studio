@@ -214,7 +214,7 @@ export function PlacesStage({
         >
           <header className="flex items-start justify-between gap-4">
             <div className="flex flex-col gap-1">
-              <h2 id="place-name" className="text-2xl tracking-[-0.45px]">
+              <h2 id="place-name" className="text-2xl font-semibold tracking-[-0.45px]">
                 {item.name}
               </h2>
               <p className="text-xs text-muted-foreground">
@@ -762,7 +762,7 @@ function Options({
         </Button>
       </div>
       <div className="flex items-center justify-between">
-        <h3 className="text-[15px] font-medium">Background options</h3>
+        <h3 className="text-sm font-medium">Background options</h3>
         <Tooltip>
           <TooltipTrigger asChild>
             <Button variant="outline" onClick={() => onTime(nextTime)}>

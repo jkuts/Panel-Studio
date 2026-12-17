@@ -90,7 +90,7 @@ export function StoryStage({ data }: { data: StoryData }) {
       <section aria-labelledby="script-title" className="flex min-w-0 flex-1 flex-col gap-3">
         <header className="flex items-center justify-between gap-4">
           <div className="flex flex-col gap-0.5">
-            <h1 id="script-title" className="text-xl tracking-[-0.45px]">Panel script</h1>
+            <h1 id="script-title" className="text-2xl font-semibold tracking-[-0.45px]">Panel script</h1>
             <p className="text-xs text-muted-foreground">
               {data.scenes.length} scenes · {data.panels.length} panels
               {edited.size > 0 && ` · ${edited.size} edited after the art`}
@@ -149,7 +149,7 @@ export function StoryStage({ data }: { data: StoryData }) {
                             <button
                               type="button"
                               onClick={() => show({ panels: [id] })}
-                              className="rounded-xs bg-muted px-1.5 py-0.5 text-[10px] outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+                              className="rounded-xs bg-muted px-1.5 py-0.5 text-[11px] outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
                             >
                               From {from} {from === 1 ? "sentence" : "sentences"}
                             </button>
@@ -306,8 +306,8 @@ function ReviewPanel({
                     off && "opacity-60"
                   )}
                 >
-                  <p className="flex items-center justify-between text-[10px] text-muted-foreground">
-                    <span className="font-mono tracking-[0.35px] uppercase">{KIND[n.kind]}</span>
+                  <p className="flex items-center justify-between text-[11px] text-muted-foreground">
+                    <span className="type-label">{KIND[n.kind]}</span>
                     <span>{nums.length > 1 ? `Panels ${nums.join(", ")}` : `Panel ${nums[0]}`}</span>
                   </p>
                   <h3 className="text-xs">{n.title}</h3>
@@ -362,7 +362,7 @@ function MatchingPanel({ data, focus, onShow }: { data: StoryData; focus: Focus;
           const on = focus?.sentence === i || (focus?.sentence === undefined && !!focus?.panels.some((p) => s.panels.includes(p)))
           return (
             <li key={i} className="flex items-center gap-2">
-              <span className="flex h-[18px] w-[22px] shrink-0 items-center justify-center rounded-xs bg-muted text-[9px]">
+              <span className="flex h-[18px] w-[22px] shrink-0 items-center justify-center rounded-xs bg-muted text-[11px]">
                 {s.panels.map((p) => Number(p.slice(1))).join("–")}
               </span>
               <button
@@ -468,13 +468,13 @@ function Replay({
           {!text.trim() ? (
             <div className="m-auto flex flex-col items-center gap-1.5 text-center">
               <FileText className="size-6 text-muted-foreground/60" />
-              <h2 className="text-base">No script yet</h2>
+              <h2 className="text-base font-semibold">No script yet</h2>
               <p className="text-[13px] text-muted-foreground">Your panel breakdown will appear here.</p>
             </div>
           ) : step === "source" ? (
             <div className="m-auto flex max-w-[440px] flex-col items-center gap-3 text-center">
               <span className="size-14 rounded-full bg-muted" aria-hidden />
-              <h2 className="text-lg">No panels yet</h2>
+              <h2 className="text-base font-semibold">No panels yet</h2>
               <p className="text-[13px] text-muted-foreground">
                 Break your text into scenes and panels. The AI proposes a breakdown; nothing is used until you accept it. You can also write panels
                 yourself.

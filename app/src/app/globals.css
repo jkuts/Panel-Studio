@@ -5,7 +5,6 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-mono: var(--font-mono);
     --color-canvas: var(--canvas);
     --color-ai: var(--ai);
     --color-ai-soft: var(--ai-soft);
@@ -14,7 +13,7 @@
     --color-warning: var(--warning);
     --color-destructive-foreground: var(--destructive-foreground);
     --font-heading: var(--font-sans);
-    --font-sans: var(--font-sans);
+    --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -129,4 +128,12 @@
   html {
     @apply font-sans;
     }
+}
+/* Type scale (Pretendard): 24/600 page title · 16/600 section · 14/500 card title · 13 body · 12 meta · 11 label.
+   Labels (eyebrows, step counts, note kinds) are the same sans in caps. */
+@utility type-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }

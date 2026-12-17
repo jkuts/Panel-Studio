@@ -134,7 +134,7 @@ function TourButton() {
         <DropdownMenuLabel className="text-[11px] text-muted-foreground">Jump to a stage</DropdownMenuLabel>
         {TOUR_STEPS.map((s, i) => (
           <DropdownMenuItem key={s.name} onSelect={() => setTour({ at: "step", step: i })}>
-            <span className="w-4 text-right font-mono text-[11px] text-muted-foreground">{i + 1}</span>
+            <span className="w-4 text-right text-[11px] tabular-nums text-muted-foreground">{i + 1}</span>
             {s.name}
           </DropdownMenuItem>
         ))}
