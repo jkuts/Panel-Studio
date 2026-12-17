@@ -205,3 +205,9 @@ Grey text #65717E → #5A6572, blue text on light blue #0D75D9 → #0964BD, gree
 - **Times:** reader-test dates on Test and Decide are shown in UTC, because pages are prerendered on a UTC server and local times caused a hydration error.
 - **Reader test:** still runs on the published Margin Notes artifact, synced with `import-results` (option A). Having the app's `/share` page record answers itself (option B, needs a database and a data policy) is the candidate next milestone.
 - **Why Vercel:** free for a portfolio, made by the Next.js team (the app uses Next 16 options such as partial prerendering), and the repo was already on GitHub.
+
+## 2026-12-17: No live version; a guided tour and a recorded walkthrough instead (decided by the user)
+- **Decision:** The hosted app stays a demo on Margin Notes data. Visitors get an in-app guided tour of the current build. A recorded walkthrough of a real run on the user's PC (app + local ComfyUI) shows the AI parts working.
+- **Why:** Live mode would need cloud GPUs for ~15 GB of models and custom nodes, a budget cap, access control and image-safety checks, which is a lot of cost and risk for a portfolio. A video proves the pipeline runs.
+- **Dropped:** cloud ComfyUI, live mode for visitors, the downloadable starter kit.
+- **Plan:** `docs/case-study/guided-tour-and-video.md`. Open: the tour wording, the video's voiceover or captions, how real the recorded run is (app wired to local ComfyUI, recommended, vs ComfyUI filmed beside the app), and where the video is hosted.
