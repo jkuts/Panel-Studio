@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { ChevronRight, Palette, Sparkles } from "lucide-react";
+import { ChevronRight, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,6 +16,22 @@ import { versionOf } from "./types";
 const LIVE =
   "Rendering needs the live version with ComfyUI. The demo shows the renders made for the pilot.";
 const COMPARE_PANELS = [3, 15, 26];
+
+// Pre-generated in ComfyUI (manhwa checkpoint, restyled from each panel's own line art), 2026-12-16.
+const LOOKS = [
+  {
+    id: "ink",
+    name: "Look A · Ink",
+    style: "Black-and-white manga · ink lines, screentone",
+    note: "Pre-generated for the demo. All three panels on-model.",
+  },
+  {
+    id: "flat",
+    name: "Look B · Flat",
+    style: "Flat colour · bold blocks, thick outlines",
+    note: "Pre-generated for the demo. Drift: Hana's sweater is red in panel 26; her sheet says cream.",
+  },
+];
 
 // 05.02 Render and pick artwork (all 27 panels are accepted, so this shows the accepted art and what made it)
 export function RenderView(props: StageProps) {
@@ -166,7 +182,7 @@ function Live({ children }: { children: React.ReactNode }) {
   );
 }
 
-// 05.03 Compare episode styles: only one look exists, so the other columns say so.
+// 05.03 Compare episode styles: the chosen look next to two pre-generated alternatives.
 function Compare({
   data,
   edits,
@@ -240,19 +256,43 @@ function Compare({
             })}
           </ul>
         </section>
-        {["Look A", "Look B"].map((name) => (
+        {LOOKS.map((look) => (
           <section
-            key={name}
-            aria-label={`${name}, not rendered`}
-            className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-card p-6 text-center"
+            key={look.id}
+            aria-labelledby={`look-${look.id}`}
+            className="flex flex-col gap-3 rounded-xl border border-dashed border-border bg-card p-4"
           >
-            <Palette className="size-5 text-muted-foreground/60" />
-            <h2 className="text-sm font-medium">{name} · not rendered</h2>
-            <p className="max-w-[260px] text-xs text-muted-foreground">
-              This pilot has one look. Rendering panels{" "}
-              {COMPARE_PANELS.join(", ")} in another look needs the live version
-              with ComfyUI.
-            </p>
+            <h2
+              id={`look-${look.id}`}
+              className="flex items-center justify-between text-sm font-medium"
+            >
+              {look.name}
+              <Badge variant="outline" className="border-dashed">
+                AI proposal
+              </Badge>
+            </h2>
+            <p className="text-[11px] text-muted-foreground">{look.style}</p>
+            <ul className="flex flex-col gap-3">
+              {COMPARE_PANELS.map((n) => (
+                <li key={n} className="relative">
+                  <Badge
+                    variant="outline"
+                    className="absolute top-1.5 left-1.5 bg-card"
+                  >
+                    Panel {n}
+                  </Badge>
+                  <Image
+                    src={`/episodes/margin-notes/looks/${look.id}-${String(n).padStart(2, "0")}.jpg`}
+                    alt={`Panel ${n} in ${look.name}`}
+                    width={800}
+                    height={n === 3 ? 800 : 520}
+                    sizes="360px"
+                    className="max-h-[200px] w-auto rounded-xs border border-dashed border-border object-contain"
+                  />
+                </li>
+              ))}
+            </ul>
+            <p className="mt-auto text-[11px] text-muted-foreground">{look.note}</p>
           </section>
         ))}
       </div>

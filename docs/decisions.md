@@ -218,3 +218,8 @@ Grey text #65717E → #5A6572, blue text on light blue #0D75D9 → #0964BD, gree
 - **Decision:** The UI font is Pretendard (self-hosted from npm, dynamic subset, so a page loads only the glyph ranges it uses), replacing Inter and JetBrains Mono. Text uses six steps: 24/600 page titles, 16/600 section titles, 14/500 card titles, 13 body, 12 meta, 11/600 caps labels (`type-label`). Mono labels are gone.
 - **Why:** The UI looked uneven: 14 text sizes a pixel apart, thin regular-weight page titles next to semibold ones, and mono labels as a third voice. Pretendard is the standard UI font at Korean tech companies (Naver, Kakao) and covers English and Korean in one family, which suits translated dialogue and the target employers.
 - **Compared:** A (Pretendard) vs B (IBM Plex Sans + Mono + Sans KR), mocked on the "Type options (A vs B)" page in Panel Studio X.pen (Pretendard shown with stand-ins there: Inter + Noto Sans KR, since Pencil lacks it).
+
+## 2026-12-17: Compare episode styles shows two real alternative looks
+- **Decision:** Look A "Ink" (black-and-white manga, screentone) and Look B "Flat" (flat colour, thick outlines) fill the two empty columns in Panels › Render › Compare, for panels 3, 15 and 26. They are the renders made on 2026-12-16 for the mockups (manhwa checkpoint, restyled from each panel's own line art), added as pre-generated demo images in `app/public/episodes/margin-notes/looks/` and marked "AI proposal".
+- **Kept as is:** Look B panel 26 (seed 5311, the best of four) has Hana in a red sweater where her sheet says cream. The card says so. Catching that drift is what a style test is for; a masked repaint would fix it.
+- **Decided by:** user ("Add them as they are")
