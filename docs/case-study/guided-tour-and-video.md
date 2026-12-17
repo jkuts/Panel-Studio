@@ -49,28 +49,20 @@ Mostly a hiring manager, designer or PD at a webtoon company with 2–5 minutes.
 
 **Format: ComfyUI and the app side by side** (decided by the user, 2026-12-17). The app is not wired to ComfyUI and there is no live mode, not even on the PC. The video shows the real pipeline instead: what goes from the app into ComfyUI, the workflow running on the GPU, and the result coming back into the app with its provenance. This is honest about how the prototype works today, and it shows the AI layer that a hosted demo hides.
 
-### Shot list (draft)
-Captions name each handoff ("Script → ComfyUI", "Render → app").
-1. **Cold open:** the finished episode scrolling on a phone (5 s).
-2. **Story → script:** the source chapter in the app, then the LLM step (Claude proposes the panel breakdown), then the script in the Story stage, linked sentence by sentence.
-3. **Characters:** the character bible in the app, then `character_turnaround_manhwa` and `character_expression_manhwa` running in ComfyUI, then the approved sheet back in Characters.
-4. **Panels, the core shot:** one panel's script, sketch and bubble zones in the app, then the same inputs loaded into `panel_render_manhwa` in ComfyUI (prompt, ControlNet sketch, IP-Adapter character, models). The queue runs on the RTX 2070, sped up with a real timer. Then the import script, and the new version in Panels with provenance ("AI render from script · ComfyUI · manhwa model").
-5. **Repaint:** a mask over one area, then `panel_fix_manhwa` in ComfyUI. The new version comes back with the rest of the panel unchanged.
-6. **Lettering:** the text layer over the art (never baked in), then the phone preview.
-7. **Test and Decide:** the share link, then the reader results, then the handoff ZIP.
-8. **End card:** "Panel Studio: prototype a webtoon before you commit" + the demo link.
+### Shot list
+Superseded by **[video-shot-script.md](video-shot-script.md)** (option C, 2026-12-17). The draft named the local `*_manhwa` workflows for every shot, but the pilot's panels and fixes were made with GPT Image through ComfyUI; only the style looks were made locally.
 
 ### What has to be ready first
-- **No app changes for the video.** The import scripts (`import-margin-notes`, `import-results`) already bring ComfyUI output into the app.
+- One small app change: the import script must pick up a re-render as a new version (see the shot script's prep list).
 - Choose 1–2 panels to re-render on camera (a new version of an existing panel, so the episode stays consistent).
 - The T7 drive connected, ComfyUI Desktop running with the workflows loaded, and a rehearsed take.
 - A 1920 × 1080 screen layout, with the app and ComfyUI side by side or cut between.
 - Recording: OBS or the Windows Snipping Tool at 1080p; edit in Clipchamp (on Windows by default) or similar.
-- ❓ Captions only, or a voiceover?
+- Captions only, no voiceover (decided 2026-12-17).
 
 ### Where the video goes
 - The end of the tour ("See what happens behind it": the video) and the Projects page, plus the portfolio case study.
-- Host it as an unlisted YouTube or Vimeo video (nothing to store, good on phones), or as an MP4 in the app if it's under ~20 MB. ❓ Your choice.
+- An unlisted YouTube video (decided 2026-12-17).
 
 ---
 

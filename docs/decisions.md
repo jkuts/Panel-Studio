@@ -232,3 +232,9 @@ Grey text #65717E → #5A6572, blue text on light blue #0D75D9 → #0964BD, gree
 - **Demo limit:** Repaint still replays the fix recorded for the pilot whatever is marked, and the page says so. The live version sends the mask to `panel_repaint` (transparent pixels = mask).
 - **Decided by:** user ("users should be able to draw or mark areas"); tool set proposed by Claude.
 - **Follow-up (same day):** Fix one area now opens on every panel, not only the seven with recorded fixes (the user clicked it on another panel and nothing happened). Those panels start with an empty mask; Repaint stays disabled there, and the page says the demo has no recorded fix for that panel.
+
+## 2026-12-17: The walkthrough video films the pipeline that made the pilot (option C, decided by the user)
+- **Decision:** The video shows GPT Image through ComfyUI for the panel render and the area fix, and the local manhwa model on the RTX 2070 for the style looks. Captions only, hosted as an unlisted YouTube video. Shot script: `docs/case-study/video-shot-script.md`.
+- **Why:** The draft shot list filmed the local `*_manhwa` workflows for every shot, but all 27 panels and their fixes were made with GPT Image, and the app's "Made from" says so. Filming the local model there would contradict the app. The Compare looks really were made locally, so that shot shows the GPU honestly.
+- **Trade-off:** The GPT shots cost Comfy credits and run in the cloud, so they show no local GPU timer. Recording needs three saved workflows (`panel_render_gpt` for Margin Notes, `panel_fix_gpt`, `look_restyle_manhwa`) and a small import change for re-renders.
+- **Also:** The manhwa checkpoint was renamed to `ManhwaStyleSDXLIllustrious_v2` (on the T7, in the repo and in the desktop workflows) because the repo is public; older commits still carry the original name.
