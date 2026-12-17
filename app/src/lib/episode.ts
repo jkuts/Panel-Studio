@@ -101,7 +101,8 @@ export interface PanelScript {
 }
 
 export type VersionOrigin = "ai" | "creator";
-export type VersionStatus = "accepted" | "rejected" | "superseded";
+/** proposal: a new AI version the creator hasn't judged yet. */
+export type VersionStatus = "accepted" | "rejected" | "superseded" | "proposal";
 
 export interface PanelVersion {
   id: string;

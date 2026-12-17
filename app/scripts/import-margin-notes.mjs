@@ -157,6 +157,11 @@ for (let n = 1; n <= 27; n++) {
     provenance: renderProvenance(original),
     verdict: null,
   });
+  // A new take rendered later from the same graph (panel_render_gpt_mNN); it stays an AI proposal until the creator uses it.
+  const take = path.join(STORY, "panels", "originals", `${m}_take2.png`);
+  if (fs.existsSync(take)) {
+    versions.push({ file: take, id: "v-take2", label: "Re-render", kind: "render", origin: "ai", createdAt: mtime(take), provenance: renderProvenance(take), verdict: null, proposal: true });
+  }
   for (const a of report?.attempt_log ?? []) {
     const file = path.join(STORY, a.result.split(" ")[0]);
     const engine = a.engine ?? "";
@@ -191,7 +196,7 @@ for (let n = 1; n <= 27; n++) {
   if (!currentId) throw new Error(`${m}: no version matches the installed panel`);
   const currentIdx = versions.findIndex((v) => v.id === currentId);
   const outVersions = versions.map((v, i) => {
-    const status = v.id === currentId ? "accepted" : i < currentIdx && v.kind === "render" ? "superseded" : "rejected";
+    const status = v.id === currentId ? "accepted" : v.proposal ? "proposal" : i < currentIdx && v.kind === "render" ? "superseded" : "rejected";
     let verdict = v.verdict;
     if (status === "superseded" && !verdict && report) verdict = `Replaced after quality control: ${report.issues.map((x) => x.description).join(" ")}`;
     return {

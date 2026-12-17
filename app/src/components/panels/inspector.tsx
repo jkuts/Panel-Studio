@@ -34,11 +34,13 @@ const STRIP_W = 300;
 const statusLabel = (p: PanelItem, v: PanelVersion, shownId: string) =>
   v.id === shownId
     ? "In episode"
-    : v.status === "rejected"
-      ? "Rejected"
-      : v.kind === "render" && v === p.versions[0]
-        ? "Original"
-        : "Replaced";
+    : v.status === "proposal"
+      ? "AI proposal"
+      : v.status === "rejected"
+        ? "Rejected"
+        : v.kind === "render" && v === p.versions[0]
+          ? "Original"
+          : "Replaced";
 
 // 05.05 Inspect a panel; 05.04 fix one area (a replay of the pilot's real quality fixes)
 export function Inspector(props: StageProps) {
@@ -198,6 +200,7 @@ export function Inspector(props: StageProps) {
                         preview.id === v.id
                           ? "border-2 border-primary"
                           : "border-border",
+                        v.status === "proposal" && "border-dashed",
                       )}
                     />
                     <span className="text-[11px] text-muted-foreground">
@@ -255,8 +258,10 @@ export function Inspector(props: StageProps) {
               </span>
             )}
             <span className="block text-xs text-muted-foreground">
-              {preview.status === "accepted"
+              {preview.id === shown.id
                 ? "Accepted by you."
+                : preview.status === "proposal"
+                  ? "AI proposal: not in the episode until you use it."
                 : preview.status === "rejected"
                   ? "Rejected by you."
                   : "Replaced by a later version."}
