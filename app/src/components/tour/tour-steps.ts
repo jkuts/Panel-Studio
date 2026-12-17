@@ -7,6 +7,8 @@ const EP = "/episodes/margin-notes-ep01"
 export const NO_AI = "No AI in this step."
 
 export type TourStep = {
+  /** Short name for the jump-to-stage bookmarks. */
+  name: string
   href: string
   /** data-tour values; every match of each one is joined into one highlight. "rail" is the current stage in the stage rail. */
   targets: string[]
@@ -21,6 +23,7 @@ export type TourStep = {
 
 export const TOUR_STEPS: TourStep[] = [
   {
+    name: "Projects",
     href: "/",
     targets: ["project-card"],
     anchor: "project-card",
@@ -31,6 +34,7 @@ export const TOUR_STEPS: TourStep[] = [
     decide: "Whether the story goes on to become a series.",
   },
   {
+    name: "Overview",
     href: EP,
     targets: ["stages", "rail"],
     anchor: "stages",
@@ -41,6 +45,7 @@ export const TOUR_STEPS: TourStep[] = [
     decide: "When a stage is done. Next step always says what is left.",
   },
   {
+    name: "Story",
     href: `${EP}/story`,
     targets: ["story-source", "story-panels", "rail"],
     anchor: "story-panels",
@@ -51,6 +56,7 @@ export const TOUR_STEPS: TourStep[] = [
     decide: "Every line. Each panel links to the sentences it came from.",
   },
   {
+    name: "Characters",
     href: `${EP}/characters`,
     targets: ["character-sheet", "rail"],
     anchor: "character-sheet",
@@ -61,6 +67,7 @@ export const TOUR_STEPS: TourStep[] = [
     decide: "Which sheet becomes the reference every panel uses.",
   },
   {
+    name: "Places and props",
     href: `${EP}/places`,
     targets: ["place-reference", "rail"],
     anchor: "place-reference",
@@ -71,6 +78,7 @@ export const TOUR_STEPS: TourStep[] = [
     decide: "Which reference the backgrounds follow.",
   },
   {
+    name: "Panels",
     href: `${EP}/panels?view=render`,
     targets: ["render", "made-from", "rail"],
     anchor: "render",
@@ -81,6 +89,7 @@ export const TOUR_STEPS: TourStep[] = [
     decide: "Which version goes in the episode. The rest stays untouched.",
   },
   {
+    name: "Lettering",
     href: `${EP}/lettering`,
     targets: ["text-layer", "phone-preview", "rail"],
     anchor: "text-layer",
@@ -91,6 +100,7 @@ export const TOUR_STEPS: TourStep[] = [
     decide: "Placement and pacing, judged at real phone size.",
   },
   {
+    name: "Test",
     href: `${EP}/test`,
     targets: ["share-test", "reader-view", "rail"],
     anchor: "share-test",
@@ -101,6 +111,7 @@ export const TOUR_STEPS: TourStep[] = [
     decide: "When enough readers have answered.",
   },
   {
+    name: "Decide",
     href: `${EP}/decide`,
     targets: ["drop-off", "your-call", "rail"],
     anchor: "drop-off",
@@ -111,6 +122,7 @@ export const TOUR_STEPS: TourStep[] = [
     decide: "Greenlight, rework or drop, saved with a note.",
   },
   {
+    name: "Handoff",
     href: `${EP}/decide`,
     targets: ["handoff", "rail"],
     anchor: "handoff",

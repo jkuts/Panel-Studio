@@ -36,7 +36,7 @@ export function Tour() {
 
   return (
     <>
-      <Welcome open={state.at === "welcome"} onStart={() => go(0)} onClose={close} />
+      <Welcome open={state.at === "welcome"} onStart={go} onClose={close} />
       {state.at === "step" && (
         <StepView
           index={step}
@@ -50,7 +50,7 @@ export function Tour() {
   )
 }
 
-function Welcome({ open, onStart, onClose }: { open: boolean; onStart: () => void; onClose: () => void }) {
+function Welcome({ open, onStart, onClose }: { open: boolean; onStart: (step: number) => void; onClose: () => void }) {
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
       <DialogContent showCloseButton={false} onCloseAutoFocus={(e) => e.preventDefault()} className="gap-4 p-7 sm:max-w-[500px]">
@@ -62,13 +62,23 @@ function Welcome({ open, onStart, onClose }: { open: boolean; onStart: () => voi
         <ul className="flex flex-col gap-2.5 py-1 text-[13px] leading-snug">
           <Point icon={<UserRound />}>AI proposes, you decide. Each step shows what you do, what the AI suggests, and what stays your call.</Point>
           <Point icon={<Cpu />}>Every AI result here was made earlier, on a PC running ComfyUI. Nothing renders live.</Point>
-          <Point icon={<MapIcon />}>Leave any time, and restart from Tour in the top bar.</Point>
+          <Point icon={<MapIcon />}>Leave any time. Tour in the top bar restarts it or jumps to one stage.</Point>
         </ul>
+        <nav aria-label="Jump to a stage" className="flex flex-col gap-2">
+          <p className="text-xs text-muted-foreground">Or jump straight to a stage:</p>
+          <ul className="flex flex-wrap gap-1.5">
+            {TOUR_STEPS.map((s, i) => (
+              <li key={s.name}>
+                <Button variant="outline" size="sm" onClick={() => onStart(i)}>{s.name}</Button>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <div className="flex items-center justify-between gap-3 pt-2">
           <p className="text-xs text-muted-foreground">← → to move · Esc to close</p>
           <div className="flex gap-2">
             <Button variant="outline" size="lg" onClick={onClose}>Explore on my own</Button>
-            <Button size="lg" onClick={onStart} autoFocus>Start the tour</Button>
+            <Button size="lg" onClick={() => onStart(0)} autoFocus>Start the tour</Button>
           </div>
         </div>
       </DialogContent>
@@ -87,7 +97,9 @@ function Point({ icon, children }: { icon: React.ReactNode; children: React.Reac
 
 function End({ open, onRestart, onClose }: { open: boolean; onRestart: () => void; onClose: () => void }) {
   return (
-    <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
+    // Not modal, so there is no overlay: the dimming comes from the spotlight on the Tour button.
+    <Dialog open={open} onOpenChange={(o) => !o && onClose()} modal={false}>
+      {open && <TourButtonSpotlight />}
       <DialogContent showCloseButton={false} onCloseAutoFocus={(e) => e.preventDefault()} className="gap-4 p-7 sm:max-w-[560px]">
         <p className="font-mono text-[11px] tracking-[0.35px] text-muted-foreground uppercase">Tour complete</p>
         <DialogTitle className="text-2xl font-semibold tracking-[-0.45px]">That&apos;s the whole flow</DialogTitle>
@@ -100,12 +112,44 @@ function End({ open, onRestart, onClose }: { open: boolean; onRestart: () => voi
           <p className="text-[15px] font-semibold">Video coming soon</p>
           <p className="text-[13px] text-muted-foreground">Watch it run for real: what passes between the app and ComfyUI on a real run, from script to rendered panel.</p>
         </div>
+        <p className="text-[13px]">Come back any time: <b className="font-semibold">Tour</b> in the top bar restarts the tour or jumps to one stage.</p>
         <div className="flex items-center justify-between gap-3 pt-2">
           <Button variant="link" className="h-auto p-0 text-[13px] text-ai-foreground" onClick={onRestart}>Restart the tour</Button>
           <Button size="lg" onClick={onClose} autoFocus>Explore on my own</Button>
         </div>
       </DialogContent>
     </Dialog>
+  )
+}
+
+/** Dims the page around the Tour button, with a label under it. Re-measured every frame, like the steps. */
+function TourButtonSpotlight() {
+  const [layout, setLayout] = useState<Layout | null>(null)
+  useEffect(() => {
+    let frame = 0
+    let key = ""
+    const tick = () => {
+      const anchor = measure("tour-button")
+      const next = { targets: anchor ? [anchor] : [], anchor, pop: { x: 0, y: 0 }, view: { w: window.innerWidth, h: window.innerHeight } }
+      const k = JSON.stringify(next)
+      if (k !== key) {
+        key = k
+        setLayout(next)
+      }
+      frame = requestAnimationFrame(tick)
+    }
+    tick()
+    return () => cancelAnimationFrame(frame)
+  }, [])
+  const a = layout?.anchor
+  if (!layout || !a) return null
+  return (
+    <>
+      <Highlight layout={layout} />
+      <p aria-hidden className="pointer-events-none fixed z-40 rounded-md bg-foreground px-2.5 py-1.5 text-xs text-card" style={{ right: layout.view.w - a.x - a.w, top: a.y + a.h + PAD + 10 }}>
+        Tour lives here: restart or jump to a stage
+      </p>
+    </>
   )
 }
 
@@ -204,7 +248,7 @@ function StepView({ index, onBack, onNext, onClose }: { index: number; onBack: (
       const inside = !!t && !!popRef.current?.contains(t)
       // Arrows also work when nothing in particular has focus, but never inside a field or another widget.
       const free = inside || !t || t === document.body
-      if (e.key === "Escape" && (inside || !t?.closest("[role=dialog], [role=alertdialog]"))) onClose()
+      if (e.key === "Escape" && (inside || !t?.closest("[role=dialog], [role=alertdialog], [role=menu]"))) onClose()
       else if (free && e.key === "ArrowRight") onNext()
       else if (free && e.key === "ArrowLeft" && index > 0) onBack()
     }

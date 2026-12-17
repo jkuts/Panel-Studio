@@ -10,6 +10,8 @@ import type { PilotSummary } from "@/lib/pilot"
 import { usePilotName } from "@/lib/pilot-name"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { useTour } from "@/components/tour/tour"
+import { TOUR_STEPS } from "@/components/tour/tour-steps"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 
 // Top bar measured on the Classic mockups: 60 px, studio mark left, document tabs centred.
 export function TopBar({ pilots }: { pilots: PilotSummary[] }) {
@@ -110,18 +112,28 @@ function EpisodeLabel({ pilot }: { pilot: PilotSummary }) {
 function TourButton() {
   const [, setTour] = useTour()
   return (
-    <Tooltip>
-      <TooltipTrigger asChild>
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
         <button
           type="button"
-          onClick={() => setTour({ at: "welcome", step: 0 })}
+          data-tour="tour-button"
           className="absolute right-[124px] flex h-7 items-center gap-1.5 rounded-full border border-border bg-card px-2.5 text-xs font-semibold outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
         >
           <MapIcon className="size-3.5 text-muted-foreground" />
           Tour
         </button>
-      </TooltipTrigger>
-      <TooltipContent side="bottom">Restart the guided tour</TooltipContent>
-    </Tooltip>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-52">
+        <DropdownMenuItem onSelect={() => setTour({ at: "welcome", step: 0 })}>Start from the beginning</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel className="text-[11px] text-muted-foreground">Jump to a stage</DropdownMenuLabel>
+        {TOUR_STEPS.map((s, i) => (
+          <DropdownMenuItem key={s.name} onSelect={() => setTour({ at: "step", step: i })}>
+            <span className="w-4 text-right font-mono text-[11px] text-muted-foreground">{i + 1}</span>
+            {s.name}
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }
