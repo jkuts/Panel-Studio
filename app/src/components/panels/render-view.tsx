@@ -29,7 +29,7 @@ const LOOKS = [
     id: "flat",
     name: "Look B · Flat",
     style: "Flat colour · bold blocks, thick outlines",
-    note: "Pre-generated for the demo. Panel 26: Hana's sweater repainted from red to cream; Mira's hair still reads dark brown, not black.",
+    note: "Pre-generated for the demo. Panel 26 fixed to match the character sheets: Hana's sweater repainted cream, Mira's hair recoloured black.",
   },
 ];
 
