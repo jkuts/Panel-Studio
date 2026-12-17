@@ -12,7 +12,7 @@ const G = "out/gfx", C = "out/cut";
 fs.mkdirSync(G, { recursive: true }); fs.mkdirSync(C, { recursive: true });
 
 // Crops of the 1920x1080 screen takes (w:h:x:y): taskbar, window edges and empty canvas out.
-const CROP = { "4b": "1494:840:380:90", "5b": "1600:900:240:100", "6a": "1300:731:580:90", term: "1280:720:0:30" };
+const CROP = { "4b": "1494:840:426:90", "5b": "1600:900:240:100", "6a": "1300:731:580:90", term: "1280:720:0:30" };
 
 // A segment: src, from/to in source seconds, speed, crop, run = [start, end] of the real run (timer), gpu = csv.
 const SHOTS = [
@@ -21,9 +21,9 @@ const SHOTS = [
   { id: "03", cap: "Each character is approved once, and that sheet guides every panel they're in.", segs: [{ src: "out/shots/03-characters.mp4", from: 0.8, speed: 1.15 }] },
   { id: "04a", cap: "Panel 3 starts from its line in the script and two approved references.", segs: [{ src: "out/shots/04a-render-inputs.mp4", from: 0.6 }] },
   { id: "04b", cap: "The same inputs go into ComfyUI. GPT Image draws the panel in the cloud, paid per image.", segs: [
-    { src: "out/comfy/4b-render-m03.mp4", from: 2.5, to: 17, speed: 1.4, crop: CROP["4b"] },
-    { src: "out/comfy/4b-render-m03.mp4", from: 17, to: 37.5, speed: 3, crop: CROP["4b"], run: [17, 37.5] },
-    { src: "out/comfy/4b-render-m03.mp4", from: 37.5, to: 42.5, crop: CROP["4b"], run: [17, 37.5] },
+    { src: "out/comfy/4b-render-m03.mp4", from: 2.5, to: 15, speed: 1.4, crop: CROP["4b"] },
+    { src: "out/comfy/4b-render-m03.mp4", from: 15, to: 37.5, speed: 3, crop: CROP["4b"], run: [15, 37.5] },
+    { src: "out/comfy/4b-render-m03.mp4", from: 37.5, to: 43, crop: CROP["4b"], run: [15, 37.5] },
   ] },
   { id: "04c", cap: "It comes back as a new version. Nothing you approved is replaced unless you pick it.", segs: [
     { src: "out/comfy/4c-import.mp4", from: 4, to: 12.5, crop: CROP.term },
