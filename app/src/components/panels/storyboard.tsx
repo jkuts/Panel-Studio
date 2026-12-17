@@ -176,7 +176,7 @@ export function Storyboard({ data, panel, tabs, list, next }: StageProps) {
   );
 }
 
-function ToolButton({
+export function ToolButton({
   active,
   onClick,
   icon,

@@ -225,3 +225,9 @@ Grey text #65717E → #5A6572, blue text on light blue #0D75D9 → #0964BD, gree
 - **Decided by:** user ("Add them as they are")
 - **Update (same day):** at the user's request, Hana's sweater on Look B panel 26 was repainted cream with panel_repaint on the manhwa checkpoint (mask = the red sweater pixels, denoise 0.85; everything outside the mask unchanged). The first try came out pale grey-blue; weighting `cream` / `beige` and adding grey and blue to the negatives fixed it. Mira's hair in that panel read dark brown instead of black; also fixed at the user's request (below). Settings: `comfy/out/look-fix/` (not tracked).
 - **Hair (same day):** a masked repaint of Mira's hair (denoise 0.7, `(black hair:1.4)`) came out black but with a blurry halo and glossy blue spots: her head is ~90 px tall, too small for the model. Since the Flat look paints hair as flat colour, the hair pixels inside a hand-traced outline were instead shifted to near-black by luminance, keeping the original line work; no AI in that step. The card now says both fixes were made.
+
+## 2026-12-17: Fix one area gets marking tools
+- **Decision:** The repaint mask in Panels › Inspector › Fix one area is now editable. A toolbar above the panel has Brush, Box and Eraser, a brush size slider, Undo, Clear, and Reset to the flagged area. The mask still starts as the area the quality check flagged; Repaint is disabled while nothing is marked.
+- **Why:** The creator decides what changes (principle 2). A fixed box from the quality check made the AI pick the area; now it's a starting point the creator adjusts.
+- **Demo limit:** Repaint still replays the fix recorded for the pilot whatever is marked, and the page says so. The live version sends the mask to `panel_repaint` (transparent pixels = mask).
+- **Decided by:** user ("users should be able to draw or mark areas"); tool set proposed by Claude.

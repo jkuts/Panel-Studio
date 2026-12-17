@@ -1,12 +1,23 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { ChevronRight, Loader2, Sparkles } from "lucide-react";
+import { useEffect, useImperativeHandle, useRef, useState } from "react";
+import {
+  Brush,
+  ChevronRight,
+  Eraser,
+  Loader2,
+  RotateCcw,
+  Sparkles,
+  Square,
+  Trash2,
+  Undo2,
+} from "lucide-react";
 import type { PanelVersion } from "@/lib/episode";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Slider } from "@/components/ui/slider";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -15,6 +26,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Bar, Fact, type StageProps } from "./panels-stage";
+import { ToolButton } from "./storyboard";
 import { versionOf, type PanelItem } from "./types";
 
 const STRIP_W = 300;
@@ -306,7 +318,7 @@ function Quality({ qc }: { qc: NonNullable<PanelItem["qc"]> }) {
   );
 }
 
-// 05.04 Fix one area: the mask is the issue's box; Repaint replays the fix attempts made for the pilot.
+// 05.04 Fix one area: the mask starts as the issue's box and the creator can brush, box or erase it; Repaint replays the fix attempts made for the pilot.
 function FixArea({
   panel,
   edits,
@@ -330,6 +342,12 @@ function FixArea({
     step === "done" && side === "after" ? picked.image : original.image;
   const fit = Math.min(1, 470 / panel.size.height, 520 / panel.size.width);
   const box = issue?.location;
+  const w = panel.size.width * fit;
+  const h = panel.size.height * fit;
+  const [tool, setTool] = useState<MaskTool>("brush");
+  const [size, setSize] = useState(28);
+  const [marked, setMarked] = useState(!!box);
+  const pad = useRef<MaskHandle>(null);
 
   useEffect(() => {
     if (step !== "repainting") return;
@@ -383,13 +401,67 @@ function FixArea({
           aria-label="Fix one area"
           className="flex min-w-0 flex-1 flex-col items-center gap-3 overflow-y-auto bg-muted/40 p-5"
         >
-          <div
-            className="relative"
-            style={{
-              width: panel.size.width * fit,
-              height: panel.size.height * fit,
-            }}
-          >
+          {step !== "done" && (
+            <div
+              role="toolbar"
+              aria-label="Mark the area to repaint"
+              className="flex items-center gap-1 rounded-sm border border-border bg-card p-1 shadow-card"
+            >
+              <ToolButton
+                active={tool === "brush"}
+                onClick={() => setTool("brush")}
+                icon={<Brush />}
+              >
+                Brush
+              </ToolButton>
+              <ToolButton
+                active={tool === "box"}
+                onClick={() => setTool("box")}
+                icon={<Square />}
+              >
+                Box
+              </ToolButton>
+              <ToolButton
+                active={tool === "eraser"}
+                onClick={() => setTool("eraser")}
+                icon={<Eraser />}
+              >
+                Eraser
+              </ToolButton>
+              <span aria-hidden className="mx-1 h-5 w-px bg-border" />
+              <span className="flex items-center gap-2 px-1 text-xs text-muted-foreground">
+                Size
+                <Slider
+                  aria-label="Brush size"
+                  className="w-24"
+                  min={6}
+                  max={80}
+                  value={[size]}
+                  onValueChange={([v]) => setSize(v)}
+                  disabled={tool === "box"}
+                />
+              </span>
+              <span aria-hidden className="mx-1 h-5 w-px bg-border" />
+              <IconTool label="Undo" onClick={() => pad.current?.undo()}>
+                <Undo2 />
+              </IconTool>
+              <IconTool
+                label="Clear the mask"
+                onClick={() => pad.current?.clear()}
+              >
+                <Trash2 />
+              </IconTool>
+              {box && (
+                <IconTool
+                  label="Reset to the area the quality check flagged"
+                  onClick={() => pad.current?.reset()}
+                >
+                  <RotateCcw />
+                </IconTool>
+              )}
+            </div>
+          )}
+          <div className="relative" style={{ width: w, height: h }}>
             <Image
               src={image}
               alt={`Panel ${panel.number}, ${step === "done" && side === "after" ? picked.label.toLowerCase() : "original"}`}
@@ -397,16 +469,16 @@ function FixArea({
               sizes="520px"
               className="rounded-xs object-cover"
             />
-            {box && step !== "done" && (
-              <span
-                aria-hidden
-                className="absolute rounded-sm border-2 border-dashed border-white bg-[oklch(0.6_0.15_300/0.35)]"
-                style={{
-                  left: `${box.x * 100}%`,
-                  top: `${box.y * 100}%`,
-                  width: `${box.width * 100}%`,
-                  height: `${box.height * 100}%`,
-                }}
+            {step !== "done" && (
+              <MaskPad
+                ref={pad}
+                width={w}
+                height={h}
+                box={box}
+                tool={tool}
+                size={size}
+                locked={step !== "mask"}
+                onChange={setMarked}
               />
             )}
             {step === "repainting" && (
@@ -433,13 +505,18 @@ function FixArea({
               className="min-h-0 flex-1 resize-none bg-muted text-[13px]"
               rows={2}
             />
-            <Button type="submit" variant="ai" disabled={step !== "mask"}>
+            <Button
+              type="submit"
+              variant="ai"
+              disabled={step !== "mask" || !marked}
+            >
               <Sparkles /> Repaint area
             </Button>
           </form>
           <p className="text-[11px] text-muted-foreground">
-            Only the marked area changes. The rest of the panel stays exactly as
-            it is. The mask is the area the quality check flagged.
+            {marked
+              ? "Only the marked area changes; the rest of the panel stays exactly as it is. In the demo, Repaint replays the fix made for the pilot."
+              : "Mark an area to repaint with the brush or the box."}
           </p>
         </section>
         <aside
@@ -531,5 +608,183 @@ function FixArea({
         </aside>
       </div>
     </>
+  );
+}
+
+type MaskTool = "brush" | "box" | "eraser";
+type MaskHandle = { undo: () => void; clear: () => void; reset: () => void };
+type Box = { x: number; y: number; width: number; height: number };
+const MASK = "#7c3aed";
+
+function IconTool({
+  label,
+  onClick,
+  children,
+}: {
+  label: string;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={label}
+          onClick={onClick}
+        >
+          {children}
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
+  );
+}
+
+// The repaint mask: painted opaque and shown at 45%, so overlapping strokes don't stack.
+function MaskPad({
+  ref,
+  width,
+  height,
+  box,
+  tool,
+  size,
+  locked,
+  onChange,
+}: {
+  ref: React.Ref<MaskHandle>;
+  width: number;
+  height: number;
+  box?: Box | null;
+  tool: MaskTool;
+  size: number;
+  locked: boolean;
+  onChange: (marked: boolean) => void;
+}) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const history = useRef<ImageData[]>([]);
+  const start = useRef<{ x: number; y: number; before: ImageData } | null>(
+    null,
+  );
+  const ctx = () => canvas.current!.getContext("2d")!;
+  const snapshot = () =>
+    ctx().getImageData(0, 0, canvas.current!.width, canvas.current!.height);
+  const report = () =>
+    onChange(snapshot().data.some((v, i) => i % 4 === 3 && v > 0));
+  const push = () => {
+    history.current = [...history.current.slice(-19), snapshot()];
+  };
+  const fillBox = () => {
+    if (!box) return;
+    const c = ctx();
+    c.globalCompositeOperation = "source-over";
+    c.fillStyle = MASK;
+    c.fillRect(
+      box.x * width,
+      box.y * height,
+      box.width * width,
+      box.height * height,
+    );
+  };
+
+  useEffect(() => {
+    const c = canvas.current!;
+    const dpr = window.devicePixelRatio || 1;
+    c.width = width * dpr;
+    c.height = height * dpr;
+    const x = c.getContext("2d")!;
+    x.scale(dpr, dpr);
+    if (box) {
+      // start from the area the quality check flagged
+      x.fillStyle = MASK;
+      x.fillRect(
+        box.x * width,
+        box.y * height,
+        box.width * width,
+        box.height * height,
+      );
+    }
+  }, [width, height, box]);
+
+  useImperativeHandle(ref, () => ({
+    undo: () => {
+      const prev = history.current.pop();
+      if (prev) ctx().putImageData(prev, 0, 0);
+      report();
+    },
+    clear: () => {
+      push();
+      ctx().clearRect(0, 0, width, height);
+      report();
+    },
+    reset: () => {
+      push();
+      ctx().clearRect(0, 0, width, height);
+      fillBox();
+      report();
+    },
+  }));
+
+  const point = (e: React.PointerEvent) => {
+    const r = canvas.current!.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+
+  return (
+    <canvas
+      ref={canvas}
+      aria-label="Repaint mask. Draw with a pointer to mark the area to change."
+      className={cn(
+        "absolute inset-0 size-full touch-none opacity-45",
+        locked
+          ? "pointer-events-none"
+          : tool === "eraser"
+            ? "cursor-cell"
+            : "cursor-crosshair",
+      )}
+      onPointerDown={(e) => {
+        push();
+        const p = point(e);
+        canvas.current!.setPointerCapture(e.pointerId);
+        start.current = { ...p, before: snapshot() };
+        if (tool === "box") return;
+        const c = ctx();
+        c.globalCompositeOperation =
+          tool === "eraser" ? "destination-out" : "source-over";
+        c.strokeStyle = MASK;
+        c.lineWidth = size;
+        c.lineCap = c.lineJoin = "round";
+        c.beginPath();
+        c.moveTo(p.x, p.y);
+        c.lineTo(p.x, p.y); // a tap leaves a dot
+        c.stroke();
+      }}
+      onPointerMove={(e) => {
+        const s = start.current;
+        if (!s) return;
+        const p = point(e);
+        const c = ctx();
+        if (tool === "box") {
+          c.putImageData(s.before, 0, 0);
+          c.globalCompositeOperation = "source-over";
+          c.fillStyle = MASK;
+          c.fillRect(
+            Math.min(s.x, p.x),
+            Math.min(s.y, p.y),
+            Math.abs(p.x - s.x),
+            Math.abs(p.y - s.y),
+          );
+        } else {
+          c.lineTo(p.x, p.y);
+          c.stroke();
+        }
+      }}
+      onPointerUp={() => {
+        if (!start.current) return;
+        start.current = null;
+        report();
+      }}
+    />
   );
 }
