@@ -97,7 +97,7 @@ export function TestStage({
                 <Button variant="outline" size="lg" aria-disabled className="self-start text-muted-foreground">Sync results</Button>
               </TooltipTrigger>
               <TooltipContent className="max-w-[280px]">
-                In this demo, syncing runs outside the app: read the test page&apos;s responses, then run npm run import:results with them.
+                In this demo, results are synced on the creator&apos;s PC from the test page. This page shows the last sync.
               </TooltipContent>
             </Tooltip>
           </li>

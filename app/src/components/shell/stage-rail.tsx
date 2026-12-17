@@ -41,11 +41,11 @@ function Rail({ episodeId, doneStages, current }: Props & { current: string | nu
       <Tooltip>
         <TooltipTrigger asChild>
           {/* shortcut: the mockups never show what More opens; no menu until that is decided */}
-          <button type="button" aria-label="More options" className="flex size-[38px] items-center justify-center rounded-2xl border border-border bg-background text-muted-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring">
+          <button type="button" aria-label="More options" aria-disabled className="flex size-[38px] items-center justify-center rounded-2xl border border-border bg-background text-muted-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring">
             <Ellipsis className="size-4" />
           </button>
         </TooltipTrigger>
-        <TooltipContent side="right">More options</TooltipContent>
+        <TooltipContent side="right" className="max-w-[240px]">More options come with the live version.</TooltipContent>
       </Tooltip>
     </div>
   )

@@ -66,9 +66,14 @@ function Bar({ pathname, pilots }: { pathname: string; pilots: PilotSummary[] })
 
       <TourButton />
 
-      <button type="button" aria-label="Account" className="absolute right-[76px] flex size-7 items-center justify-center rounded-full border border-border bg-muted text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring">
-        <UserRound className="size-3.5" />
-      </button>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <button type="button" aria-label="Account" aria-disabled className="absolute right-[76px] flex size-7 items-center justify-center rounded-full border border-border bg-muted text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <UserRound className="size-3.5" />
+          </button>
+        </TooltipTrigger>
+        <TooltipContent side="bottom" className="max-w-[240px]">No accounts in the demo. Your edits are saved in this browser.</TooltipContent>
+      </Tooltip>
     </header>
   )
 }
