@@ -281,14 +281,15 @@ function Role({ label, ai, children }: { label: string; ai?: boolean; children: 
 function Highlight({ layout }: { layout: Layout }) {
   const { w, h } = layout.view
   const holes = layout.targets.map((b) => ({ x: b.x - PAD, y: b.y - PAD, w: b.w + PAD * 2, h: b.h + PAD * 2 }))
-  const r = 10
-  const hole = (b: Box) =>
+  // Small round targets (the rail icon) get a circle; everything else a rounded box.
+  const radius = (b: Box) => (b.w < 50 && b.h < 50 ? b.w / 2 : 10)
+  const hole = (b: Box, r = radius(b)) =>
     `M${b.x + r} ${b.y}H${b.x + b.w - r}A${r} ${r} 0 0 1 ${b.x + b.w} ${b.y + r}V${b.y + b.h - r}A${r} ${r} 0 0 1 ${b.x + b.w - r} ${b.y + b.h}H${b.x + r}A${r} ${r} 0 0 1 ${b.x} ${b.y + b.h - r}V${b.y + r}A${r} ${r} 0 0 1 ${b.x + r} ${b.y}Z`
   return (
     <svg aria-hidden className="pointer-events-none fixed inset-0 z-40" width={w} height={h}>
       <path d={`M0 0H${w}V${h}H0Z${holes.map(hole).join("")}`} fillRule="evenodd" fill="rgb(36 42 49 / 0.58)" />
       {holes.map((b, i) => (
-        <rect key={i} x={b.x} y={b.y} width={b.w} height={b.h} rx={r} fill="none" stroke="var(--primary)" strokeWidth={2} />
+        <rect key={i} x={b.x} y={b.y} width={b.w} height={b.h} rx={radius(b)} fill="none" stroke="var(--primary)" strokeWidth={2} />
       ))}
     </svg>
   )

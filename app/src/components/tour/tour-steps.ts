@@ -8,7 +8,7 @@ export const NO_AI = "No AI in this step."
 
 export type TourStep = {
   href: string
-  /** data-tour values; every match of each one is joined into one highlight. */
+  /** data-tour values; every match of each one is joined into one highlight. "rail" is the current stage in the stage rail. */
   targets: string[]
   /** The target the popover sits beside, and on which side. */
   anchor: string
@@ -32,7 +32,7 @@ export const TOUR_STEPS: TourStep[] = [
   },
   {
     href: EP,
-    targets: ["stages"],
+    targets: ["stages", "rail"],
     anchor: "stages",
     side: "right",
     title: "Six stages, from story to decision",
@@ -42,7 +42,7 @@ export const TOUR_STEPS: TourStep[] = [
   },
   {
     href: `${EP}/story`,
-    targets: ["story-source", "story-panels"],
+    targets: ["story-source", "story-panels", "rail"],
     anchor: "story-panels",
     side: "below",
     title: "The story becomes a panel script",
@@ -52,7 +52,7 @@ export const TOUR_STEPS: TourStep[] = [
   },
   {
     href: `${EP}/characters`,
-    targets: ["character-sheet"],
+    targets: ["character-sheet", "rail"],
     anchor: "character-sheet",
     side: "left",
     title: "Approve each character once",
@@ -62,7 +62,7 @@ export const TOUR_STEPS: TourStep[] = [
   },
   {
     href: `${EP}/places`,
-    targets: ["place-reference"],
+    targets: ["place-reference", "rail"],
     anchor: "place-reference",
     side: "right",
     title: "Keep every place consistent",
@@ -72,7 +72,7 @@ export const TOUR_STEPS: TourStep[] = [
   },
   {
     href: `${EP}/panels?view=render`,
-    targets: ["render", "made-from"],
+    targets: ["render", "made-from", "rail"],
     anchor: "render",
     side: "left",
     title: "Render each panel, and see what made it",
@@ -82,7 +82,7 @@ export const TOUR_STEPS: TourStep[] = [
   },
   {
     href: `${EP}/lettering`,
-    targets: ["text-layer", "phone-preview"],
+    targets: ["text-layer", "phone-preview", "rail"],
     anchor: "text-layer",
     side: "left",
     title: "Text stays on its own layer",
@@ -92,7 +92,7 @@ export const TOUR_STEPS: TourStep[] = [
   },
   {
     href: `${EP}/test`,
-    targets: ["share-test", "reader-view"],
+    targets: ["share-test", "reader-view", "rail"],
     anchor: "share-test",
     side: "below",
     title: "Test it with real readers",
@@ -102,7 +102,7 @@ export const TOUR_STEPS: TourStep[] = [
   },
   {
     href: `${EP}/decide`,
-    targets: ["drop-off", "your-call"],
+    targets: ["drop-off", "your-call", "rail"],
     anchor: "drop-off",
     side: "below",
     title: "Decide with evidence",
@@ -112,7 +112,7 @@ export const TOUR_STEPS: TourStep[] = [
   },
   {
     href: `${EP}/decide`,
-    targets: ["handoff"],
+    targets: ["handoff", "rail"],
     anchor: "handoff",
     side: "left",
     title: "Hand it to the artists",

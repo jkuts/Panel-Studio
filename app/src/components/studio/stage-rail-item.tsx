@@ -36,7 +36,7 @@ export function StageRailItem({
     <Tooltip>
       <TooltipTrigger asChild>
         {href ? (
-          <Link href={href} aria-label={label} aria-current={active ? "page" : undefined} className={itemClass}>
+          <Link href={href} aria-label={label} aria-current={active ? "page" : undefined} data-tour={active ? "rail" : undefined} className={itemClass}>
             {content}
           </Link>
         ) : (
