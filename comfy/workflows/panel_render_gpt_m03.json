@@ -166,7 +166,6 @@
         "medium",
         "high",
         42,
-        "randomize",
         "fixed"
       ],
       "widgets_values_named": {
@@ -179,7 +178,7 @@
         "model.quality": "medium",
         "model.complexity": "high",
         "model.seed": 42,
-        "control_after_generate#1": "randomize",
+        "control_after_generate#1": "fixed",
         "control_after_generate": "fixed"
       },
       "color": "#432",
