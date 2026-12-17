@@ -24,10 +24,10 @@ $setups = @(
   @{ id = 'A_pony';         ckpt = 'prefect_pony_v6.fp16.safetensors'; lora = 0.0
      pos = "score_9, score_8_up, score_7_up, source_anime, $sheet, $mara, clean lineart, flat colors"
      neg = "score_6, score_5, score_4, source_pony, source_furry, source_cartoon, 3d, realistic, $negCommon" }
-  @{ id = 'B_manhwa';       ckpt = 'ManhwaStyleSDXLillusrious_NSFW+_v2.safetensors'; lora = 0.0
+  @{ id = 'B_manhwa';       ckpt = 'ManhwaStyleSDXLIllustrious_v2.safetensors'; lora = 0.0
      pos = "masterpiece, best quality, webtoon, $sheet, $mara, clean lineart, flat colors"
      neg = "worst quality, low quality, 3d, realistic, $negCommon" }
-  @{ id = 'C_manhwa_lora';  ckpt = 'ManhwaStyleSDXLillusrious_NSFW+_v2.safetensors'; lora = 0.8
+  @{ id = 'C_manhwa_lora';  ckpt = 'ManhwaStyleSDXLIllustrious_v2.safetensors'; lora = 0.8
      pos = "masterpiece, best quality, manhwa_style, webtoon, $sheet, $mara, clean lineart, flat colors"
      neg = "worst quality, low quality, 3d, realistic, $negCommon" }
 )

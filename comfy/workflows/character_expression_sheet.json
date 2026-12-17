@@ -56,7 +56,7 @@
                                          "Node name for S\u0026R":  "CheckpointLoaderSimple"
                                      },
                       "widgets_values":  [
-                                             "ManhwaStyleSDXLillusrious_NSFW+_v2.safetensors"
+                                             "ManhwaStyleSDXLIllustrious_v2.safetensors"
                                          ],
                       "title":  "Model (art style)"
                   },

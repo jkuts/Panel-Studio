@@ -21,7 +21,7 @@ A pony-sized, low-slung stone beast that has slept for years over the old drain 
 ## Approved design (2026-12-02)
 - **Sheet:** `refs/creature_sheet.png` (standing side · front · crouched side), seed **7101**
 - **Workflow:** `comfy/workflows/creature_sheet_from_concept_api.json` (the ChatGPT concept as a guide drawing → line art → ControlNet lineart 0.7 / end 0.8 → manhwa model)
-- **Model:** `ManhwaStyleSDXLillusrious_NSFW+_v2`
+- **Model:** `ManhwaStyleSDXLIllustrious_v2`
 
 ### Locked description
 ```

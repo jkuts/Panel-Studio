@@ -13,7 +13,7 @@
 ## Approved design (step 2b, 2026-12-02)
 - **Turnaround:** `refs/turnaround.png` (rendered by the user in Comfy Desktop)
 - **Workflow:** `Panel Studio - character_turnaround_manhwa` (`comfy/workflows/character_turnaround_manhwa_api.json`)
-- **Model:** `ManhwaStyleSDXLillusrious_NSFW+_v2`, no LoRA · **seed 5101**
+- **Model:** `ManhwaStyleSDXLIllustrious_v2`, no LoRA · **seed 5101**
 
 ### Locked visual prompt
 ```

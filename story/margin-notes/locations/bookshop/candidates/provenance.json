@@ -1,6 +1,6 @@
 {
   "workflow": "comfy/workflows/place_background_api.json",
-  "model": "ManhwaStyleSDXLillusrious_NSFW+_v2.safetensors",
+  "model": "ManhwaStyleSDXLIllustrious_v2.safetensors",
   "controlnet": "controlnetxlCNXL_xinsirCnUnionPromax.safetensors (scribble, 0.6, end 0.6) - sketch runs only",
   "palette_reference": "ms_cafe.png (story/margin-notes/locations/cafe_reference.png), reinhard_lab 0.5",
   "seed": 9101,

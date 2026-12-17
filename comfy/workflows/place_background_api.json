@@ -32,7 +32,7 @@
   "4": {
     "class_type": "CheckpointLoaderSimple",
     "inputs": {
-      "ckpt_name": "ManhwaStyleSDXLillusrious_NSFW+_v2.safetensors"
+      "ckpt_name": "ManhwaStyleSDXLIllustrious_v2.safetensors"
     }
   },
   "5": {

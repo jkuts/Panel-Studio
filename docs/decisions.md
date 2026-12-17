@@ -53,7 +53,7 @@ Newest first. One entry per decision: what, why, who decided.
 - **Who:** User chose all four (recommended options).
 
 ## 2026-12-02: Dungeon Delivery Service uses the Manhwa Style Illustrious look
-- **Decision:** The pilot renders with `ManhwaStyleSDXLillusrious_NSFW+_v2` (style B in the bake-off), **without** the manhwa-style LoRA. Mara's approved design: bake-off B, seed 5101. Prefect Pony stays installed for other work.
+- **Decision:** The pilot renders with `ManhwaStyleSDXLIllustrious_v2` (style B in the bake-off), **without** the manhwa-style LoRA. Mara's approved design: bake-off B, seed 5101. Prefect Pony stays installed for other work.
 - **Why:** B gave the most grounded, consistent design (a hip-length rain cape rather than a heroic cape) and suits the story's everyday tone. The LoRA changed almost nothing. The user looked at a Pony-color version (same design, brighter colors) and chose to stay with B.
 - **Open:** the action-panel test (ep 1 panel 9) still has to confirm B holds up in motion.
 - **Decided by:** user

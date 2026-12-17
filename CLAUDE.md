@@ -68,5 +68,5 @@ People commit months of art, or a studio team for 100+ episodes, **before knowin
 - Windows 11, PowerShell. RTX 2070 (8 GB VRAM), 16 GB RAM.
 - ComfyUI Desktop at `http://127.0.0.1:8188`, Manager enabled.
 - ComfyUI models, input and output live on the Samsung T7 (`T:\ComfyUI_Storage`). The T7 must be connected (plug it in before opening Comfy Desktop). Setup, troubleshooting and rollback: `COMFYUI_STORAGE_SETUP.md`.
-- Models (on T7): Prefect Pony (current default), **ManhwaStyleSDXLillusrious_NSFW+_v2** (Illustrious manhwa merge, to bake off for action), LoRA **manhwa-style** (trigger `manhwa_style`, trained on ~10 images). The manhwa checkpoint is NSFW-capable: always add `nsfw, nude` to negatives.
+- Models (on T7): Prefect Pony (current default), **ManhwaStyleSDXLIllustrious_v2** (Illustrious manhwa merge, to bake off for action), LoRA **manhwa-style** (trigger `manhwa_style`, trained on ~10 images). The manhwa checkpoint is NSFW-capable: always add `nsfw, nude` to negatives.
 - Node.js 26 and git 2.56 are installed (checked 2026-12-08). Python is not (only the Microsoft Store stub).
