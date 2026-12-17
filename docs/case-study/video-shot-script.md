@@ -8,7 +8,39 @@
 
 Every caption must match what the app says. The storyboard sketches in the demo are synthetic stand-ins that were not used for the renders, so the video never claims a sketch drove a panel.
 
-## Shots
+## Cut 2: story structure (proposed 2026-12-17, awaiting approval)
+
+Feedback on cut 1: it doesn't flow, there's no story, it looks all over the place. Causes: no opening question, no chapters, unexplained jumps between the app, ComfyUI and the terminal, and captions that list features instead of following someone's work.
+
+**The story:** a studio has to decide whether a story works as a webtoon. The video follows one pilot, and one character (Mira), from plain text to a decision, then returns to that question at the end.
+
+**One beat per chapter:** the writer asks in the app → it runs in ComfyUI → it comes back as a proposal → the writer decides. Repeating this beat gives the video a rhythm.
+
+| Ch. | Shots | Caption idea | Length |
+|---|---|---|---|
+| Open | Card: the question | *Studios commit to 100+ episodes before knowing if a story works as a webtoon.* | 0:04 |
+| | Finished episode scrolling | *This is a test pilot instead: Margin Notes, episode 1. 27 panels, made in an afternoon.* | 0:07 |
+| | Card | *Here's how it was made, following Mira from text to page.* | 0:03 |
+| 1 · The story | Story stage (shot 2) | *It starts as plain text. Claude suggests a panel script, and the writer edits and approves it.* | 0:18 |
+| 2 · The cast (new) | App: Mira's facts | *Mira is described once, in words.* | 0:08 |
+| | ComfyUI, local: turnaround (sped up, real-time counter, GPU) | *Her turnaround is drawn on the writer's own PC: front, side and back.* | 0:12 |
+| | ComfyUI, GPT Image: redraw in the series style | *GPT Image redraws it in the series style.* | 0:10 |
+| | ComfyUI, GPT Image: expressions from that sheet | *Then her expressions, from the same sheet.* | 0:10 |
+| | Terminal import → app: sheet and expressions as an AI proposal → "Use this" | *They arrive as a proposal. Nothing becomes a reference until the writer approves it.* | 0:15 |
+| 3 · A panel | 4a, 4b, 4c | *Panel 3 uses Mira's approved sheet…* (then as now, in plain words) | 0:45 |
+| 4 · A fix | 5a, 5b, 5c | as now | 0:40 |
+| 5 · A look | 6a, 6b | as now | 0:30 |
+| 6 · Letter, test, decide | 7, 8 | as now | 0:25 |
+| Close | Card, then the end card | *Now the studio decides with a pilot in hand, not a synopsis.* | 0:08 |
+
+About 4:15 in total.
+
+**Visual system** (the same everywhere):
+- A 1.5 s chapter card (number, title, one line) on the app's canvas colour, plus a small chapter chip that stays in the top right during the chapter.
+- A location chip under it: *Panel Studio*, *ComfyUI · your PC*, *ComfyUI · GPT Image (cloud)*, *Terminal*, so every jump is explained.
+- 0.3 s crossfades between shots instead of hard cuts. One caption per shot, about the writer's work, not the feature.
+
+## Shots (cut 1)
 
 | # | Shot | Screen | Caption (on screen) | Length |
 |---|---|---|---|---|
