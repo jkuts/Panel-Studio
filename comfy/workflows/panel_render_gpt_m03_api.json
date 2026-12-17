@@ -21,7 +21,7 @@
     },
     "class_type": "OpenAIGPTImageNodeV3",
     "_meta": {
-      "title": "OpenAI GPT Image 2.6"
+      "title": "Render panel 3 (GPT Image, cloud, costs credits)"
     }
   },
   "2": {
@@ -30,11 +30,8 @@
     },
     "class_type": "LoadImage",
     "_meta": {
-      "title": "Load Image"
-    },
-    "is_changed": [
-      "7a43761771bcc7802e47210d4806573a269293bc6918f0836e9dba9bc6231f13"
-    ]
+      "title": "Image 1: Juniper Park (style and place)"
+    }
   },
   "3": {
     "inputs": {
@@ -42,11 +39,8 @@
     },
     "class_type": "LoadImage",
     "_meta": {
-      "title": "Load Image"
-    },
-    "is_changed": [
-      "650a9a9425cc141004b527bea06ede57b4963b6c6a71f61e499699957a90d0bb"
-    ]
+      "title": "Image 2: Mira (approved sheet)"
+    }
   },
   "4": {
     "inputs": {
@@ -58,7 +52,7 @@
     },
     "class_type": "SaveImage",
     "_meta": {
-      "title": "Save Image"
+      "title": "Save the new take of panel 3"
     }
   }
 }
