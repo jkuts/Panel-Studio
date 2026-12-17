@@ -74,7 +74,7 @@ export function DecideStage(props: {
           <StatCard label="Median time" value={clock(s.medianSeconds)} note="panels on screen" />
         </div>
 
-        <section aria-labelledby="reach-h" className={card}>
+        <section data-tour="drop-off" aria-labelledby="reach-h" className={card}>
           <div className="flex items-center justify-between">
             <h2 id="reach-h" className="text-[13px]">Readers who reached each panel</h2>
             {dropTo && (
@@ -138,7 +138,7 @@ export function DecideStage(props: {
 
       <aside className="flex w-[340px] shrink-0 flex-col gap-4">
         <YourCall episodeId={episodeId} onExample={!!exampleLabel} />
-        <section aria-labelledby="made-h" className={card}>
+        <section data-tour="handoff" aria-labelledby="made-h" className={card}>
           <h2 id="made-h" className="text-[13px]">How the pilot was made</h2>
           <ul className="mt-2 flex flex-col gap-1.5 text-xs text-muted-foreground">
             <li>{made.panels} panels, AI-rendered from approved sheets</li>
@@ -147,7 +147,7 @@ export function DecideStage(props: {
             <li>{made.scenes} scenes in the creator-approved script</li>
           </ul>
         </section>
-        <Button variant="outline" className="self-start" onClick={() => setExportOpen(true)}>
+        <Button data-tour="handoff" variant="outline" className="self-start" onClick={() => setExportOpen(true)}>
           Export summary for the meeting
         </Button>
       </aside>
@@ -173,7 +173,7 @@ function YourCall({ episodeId, onExample }: { episodeId: string; onExample: bool
   const changed = verdict !== (saved?.verdict ?? "") || note !== (saved?.note ?? "")
 
   return (
-    <section aria-labelledby="call-h" className="flex flex-col gap-3 rounded-xl border border-foreground bg-card p-4">
+    <section data-tour="your-call" aria-labelledby="call-h" className="flex flex-col gap-3 rounded-xl border border-foreground bg-card p-4">
       <h2 id="call-h" className="text-lg">Your call</h2>
       <RadioGroup value={verdict} onValueChange={(v) => setDraft({ verdict: v as Verdict, note })} aria-labelledby="call-h" className="gap-2">
         {VERDICTS.map((v) => (

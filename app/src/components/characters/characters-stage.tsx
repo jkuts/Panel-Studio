@@ -288,7 +288,7 @@ function Bible({ member, notice, onEdit, onSheet }: { member: CastMember; notice
       </header>
       {notice && <p role="status" className="-mt-2 text-xs text-muted-foreground">{notice}</p>}
 
-      <div className="flex gap-4">
+      <div data-tour="character-sheet" className="flex gap-4">
         <figure className="flex w-[420px] shrink-0 flex-col gap-1.5">
           <Image
             src={member.turnaround.src}
@@ -319,7 +319,7 @@ function Bible({ member, notice, onEdit, onSheet }: { member: CastMember; notice
         </div>
       </div>
 
-      <div className="flex flex-col gap-2.5">
+      <div data-tour="character-sheet" className="flex flex-col gap-2.5">
         <h3 className="text-[13px]">Expressions</h3>
         <ul className="flex flex-wrap gap-2.5">
           {member.expressions.map((e) => (

@@ -61,7 +61,7 @@ export function TestStage({
         </header>
 
         <ol className="flex flex-col gap-4">
-          <li className={card}>
+          <li data-tour="share-test" className={card}>
             <Step n={1} />
             <div className="flex min-w-0 flex-1 flex-col gap-2">
               <h2 className="text-[15px]">Share the test page</h2>
@@ -113,7 +113,7 @@ export function TestStage({
 
       <aside aria-labelledby="readers-see" className="flex w-[240px] shrink-0 flex-col items-center gap-3">
         <h2 id="readers-see" className="text-xs text-muted-foreground">What readers see</h2>
-        <div className="flex w-full flex-col gap-2 rounded-[28px] border-2 border-foreground bg-card p-3">
+        <div data-tour="reader-view" className="flex w-full flex-col gap-2 rounded-[28px] border-2 border-foreground bg-card p-3">
           <p className="rounded-sm border border-dashed border-border px-2 py-1 text-[10px] text-muted-foreground">Reader test notice · opt-out</p>
           <ul className="flex flex-col gap-3 bg-[#fffdf8] p-2">
             {preview.map((p, i) => (

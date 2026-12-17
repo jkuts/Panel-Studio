@@ -168,7 +168,7 @@ export function LetteringStage({ episodeId, panels, phoneOrigin }: { episodeId: 
         </section>
 
         <section aria-label={`Panel ${panel.number} with its text layer`} className="flex min-w-0 flex-1 items-center justify-center overflow-auto bg-muted/40 p-5" onPointerDown={() => setSelectedId(null)}>
-          <div className="relative shrink-0 border border-border bg-card" style={{ width: panel.size.width * fit, height: panel.size.height * fit, ...SIZE_CONTAINER }}>
+          <div data-tour="text-layer" className="relative shrink-0 border border-border bg-card" style={{ width: panel.size.width * fit, height: panel.size.height * fit, ...SIZE_CONTAINER }}>
             <Image src={imageOf(panel)} alt={`Panel ${panel.number}`} fill sizes="580px" className="object-cover" />
             {textOn && <TextLayer items={items} size={panel.size} editable selectedId={selectedId} onSelect={setSelectedId} onMove={move} />}
           </div>
@@ -176,7 +176,7 @@ export function LetteringStage({ episodeId, panels, phoneOrigin }: { episodeId: 
 
         <aside aria-label="Phone preview" className="flex w-[300px] shrink-0 flex-col items-center gap-3 border-l border-border bg-card p-4">
           <h2 className="text-[13px] text-muted-foreground">Phone preview · scaled from 360 px</h2>
-          <div className="flex h-[420px] w-[200px] flex-col items-center gap-4 overflow-hidden rounded-[28px] border-2 border-border p-3">
+          <div data-tour="phone-preview" className="flex h-[420px] w-[200px] flex-col items-center gap-4 overflow-hidden rounded-[28px] border-2 border-border p-3">
             {panels.slice(Math.max(0, index - 1), index + 2).map((p) => (
               <button
                 key={p.id}

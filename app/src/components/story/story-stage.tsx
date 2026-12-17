@@ -141,7 +141,7 @@ export function StoryStage({ data }: { data: StoryData }) {
                   const from = data.sentences.filter((s) => s.panels.includes(id)).length
                   return (
                     // The last row follows the card's rounded bottom, so a highlighted row's ring isn't clipped at the corners.
-                    <li key={id} className="last:*:rounded-b-[calc(var(--radius-xl)-1px)]">
+                    <li key={id} data-tour={p.number <= 2 ? "story-panels" : undefined} className="last:*:rounded-b-[calc(var(--radius-xl)-1px)]">
                       <PanelRow
                         number={p.number}
                         script={p.script}
@@ -196,7 +196,7 @@ function SourcePanel({
   const matches = draft === original.text
 
   return (
-    <section aria-labelledby="source-title" className={cn(card, "flex w-[340px] flex-col gap-2.5 p-4")}>
+    <section data-tour="story-source" aria-labelledby="source-title" className={cn(card, "flex w-[340px] flex-col gap-2.5 p-4")}>
       <div className="flex h-7 items-center justify-between">
         <h2 id="source-title" className="text-sm">Source text</h2>
         <div className="flex gap-1.5">

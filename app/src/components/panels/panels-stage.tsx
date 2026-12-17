@@ -38,8 +38,16 @@ export function PanelsStage({ data }: { data: PanelsData }) {
     `ps-panels:${data.episodeId}`,
     NO_EDITS,
   );
-  const [view, setView] = useState<View>("storyboard");
   const query = useSearchParams();
+  // ?view=render opens a view directly (the guided tour links to it).
+  const asked = query.get("view");
+  const askedView = asked === "render" || asked === "inspector" ? asked : null;
+  const [view, setView] = useState<View>(askedView ?? "storyboard");
+  const [seenAsk, setSeenAsk] = useState(askedView);
+  if (askedView !== seenAsk) {
+    setSeenAsk(askedView);
+    if (askedView) setView(askedView);
+  }
   const placeId = query.get("place");
   const panelId = query.get("panel");
   const router = useRouter();

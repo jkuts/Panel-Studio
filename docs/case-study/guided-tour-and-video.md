@@ -1,6 +1,6 @@
 # Guided tour and walkthrough video: plan (2026-12-17)
 
-Status: **plan agreed in outline by the user**; open details are marked ❓. Nothing is built yet.
+Status: **Part 1 built (2026-12-17)**, from the design the user approved on the "Guided tour (flow)" page of Panel Studio X.pen. Code: `app/src/components/tour/` (steps in `tour-steps.ts`, anchors are `data-tour` attributes on the real screens). The end card says "Video coming soon" until Part 2 is recorded. Open details are marked ❓.
 
 ## Decision (user, 2026-12-17)
 - **No live version.** The hosted app stays a demo on the Margin Notes data. No cloud ComfyUI, no live rendering for visitors.

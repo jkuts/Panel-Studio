@@ -85,7 +85,7 @@ async function Overview({ params }: { params: Promise<{ id: string }> }) {
           </Button>
         </section>
 
-        <ol aria-label="Stages" className="rounded-xl border border-border bg-card shadow-card">
+        <ol data-tour="stages" aria-label="Stages" className="rounded-xl border border-border bg-card shadow-card">
           {stages.map((s, i) => {
             const isDone = done.includes(s.slug)
             return (

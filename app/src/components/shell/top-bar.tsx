@@ -4,11 +4,12 @@ import Link from "next/link"
 import { Suspense } from "react"
 import { usePathname } from "next/navigation"
 import { motion } from "motion/react"
-import { House, Plus, UserRound } from "lucide-react"
+import { House, Map as MapIcon, Plus, UserRound } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { PilotSummary } from "@/lib/pilot"
 import { usePilotName } from "@/lib/pilot-name"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { useTour } from "@/components/tour/tour"
 
 // Top bar measured on the Classic mockups: 60 px, studio mark left, document tabs centred.
 export function TopBar({ pilots }: { pilots: PilotSummary[] }) {
@@ -61,6 +62,8 @@ function Bar({ pathname, pilots }: { pathname: string; pilots: PilotSummary[] })
         </Tooltip>
       </nav>
 
+      <TourButton />
+
       <button type="button" aria-label="Account" className="absolute right-[76px] flex size-7 items-center justify-center rounded-full border border-border bg-muted text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring">
         <UserRound className="size-3.5" />
       </button>
@@ -102,4 +105,23 @@ function StudioGlyph({ className }: { className?: string }) {
 function EpisodeLabel({ pilot }: { pilot: PilotSummary }) {
   const [name] = usePilotName(pilot.id, pilot.series)
   return <>{name} · Episode {pilot.episodeNumber}</>
+}
+
+function TourButton() {
+  const [, setTour] = useTour()
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <button
+          type="button"
+          onClick={() => setTour({ at: "welcome", step: 0 })}
+          className="absolute right-[124px] flex h-7 items-center gap-1.5 rounded-full border border-border bg-card px-2.5 text-xs font-semibold outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <MapIcon className="size-3.5 text-muted-foreground" />
+          Tour
+        </button>
+      </TooltipTrigger>
+      <TooltipContent side="bottom">Restart the guided tour</TooltipContent>
+    </Tooltip>
+  )
 }

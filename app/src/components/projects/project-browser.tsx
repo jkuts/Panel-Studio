@@ -108,7 +108,7 @@ function ProjectCardItem({ card: c, onDelete }: { card: ProjectCard; onDelete: (
   }
 
   return (
-    <article className="group relative h-[262px] w-[280px] overflow-hidden rounded-lg border border-border bg-card transition-colors focus-within:border-primary hover:border-primary">
+    <article data-tour="project-card" className="group relative h-[262px] w-[280px] overflow-hidden rounded-lg border border-border bg-card transition-colors focus-within:border-primary hover:border-primary">
       <Image
         src={c.cover.src}
         alt=""

@@ -5,6 +5,8 @@ import { letteringFontVars } from "@/fonts/lettering";
 import { cn } from "@/lib/utils";
 import { Providers } from "@/components/shell/providers";
 import { TopBar } from "@/components/shell/top-bar";
+import { Tour } from "@/components/tour/tour";
+import { Suspense } from "react";
 import { pilotSummaries } from "@/lib/pilot";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -23,6 +25,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Providers>
           <TopBar pilots={pilotSummaries()} />
           {children}
+          <Suspense>
+            <Tour />
+          </Suspense>
         </Providers>
       </body>
     </html>

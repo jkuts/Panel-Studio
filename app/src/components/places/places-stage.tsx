@@ -446,6 +446,7 @@ function Reference({
           <img
             src={src}
             alt={`${item.name} reference`}
+            data-tour="place-reference"
             className="aspect-[3/2] w-[512px] shrink-0 rounded-xs border border-border object-cover"
           />
           <div className="flex flex-col gap-1.5">

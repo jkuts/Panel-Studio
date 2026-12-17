@@ -94,7 +94,7 @@ export function RenderView(props: StageProps) {
                   : "Composition source: the script"}
               </figcaption>
             </figure>
-            <figure className="flex flex-col gap-1.5">
+            <figure data-tour="render" className="flex flex-col gap-1.5">
               <Image
                 src={v.image}
                 alt={`Panel ${panel.number}, ${v.label.toLowerCase()}`}
@@ -125,6 +125,7 @@ export function RenderView(props: StageProps) {
           </div>
         </section>
         <aside
+          data-tour="made-from"
           aria-label="Made from"
           className="flex w-[260px] shrink-0 flex-col gap-5 overflow-y-auto border-l border-border bg-card p-5"
         >
