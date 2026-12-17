@@ -64,16 +64,6 @@ function Welcome({ open, onStart, onClose }: { open: boolean; onStart: (step: nu
           <Point icon={<Cpu />}>Every AI result here was made earlier, on a PC running ComfyUI. Nothing renders live.</Point>
           <Point icon={<MapIcon />}>Leave any time. Tour in the top bar restarts it or jumps to one stage.</Point>
         </ul>
-        <nav aria-label="Jump to a stage" className="flex flex-col gap-2">
-          <p className="text-xs text-muted-foreground">Or jump straight to a stage:</p>
-          <ul className="flex flex-wrap gap-1.5">
-            {TOUR_STEPS.map((s, i) => (
-              <li key={s.name}>
-                <Button variant="outline" size="sm" onClick={() => onStart(i)}>{s.name}</Button>
-              </li>
-            ))}
-          </ul>
-        </nav>
         <div className="flex items-center justify-between gap-3 pt-2">
           <p className="text-xs text-muted-foreground">← → to move · Esc to close</p>
           <div className="flex gap-2">
