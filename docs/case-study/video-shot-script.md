@@ -38,7 +38,7 @@ Total about 2:50. Renders are sped up but the timer stays visible, with a small 
 For Claude, one step at a time:
 1. ✅ **`panel_render_gpt_m03`** (2026-12-17): panel 3's own graph, read from the PNG it made (same model, prompt, seed 42 and references); only node titles and the output name (`margin-notes/panels/m03_take2`) changed.
 2. ✅ **`panel_fix_gpt_m06`** (2026-12-17): panel 6's own fix graph, read from the fixed PNG: panel + hard mask → GPT Image 2 edit (seed 6001, high) → pasted back through the soft mask. Outputs `margin-notes/qc/m06_take2` and `_raw`. The node is marked deprecated in ComfyUI but still offered; about 42–170 credits per run.
-3. **Save `look_restyle_manhwa`:** the one-off restyle script as a real workflow pair (manhwa checkpoint, AnimeLineArtPreprocessor, ControlNet lineart 0.75, denoise 1, seed 5100), and publish it to the desktop app.
+3. ✅ **`look_restyle_manhwa`** (2026-12-17): the ink look's own graph, read from `comfy/out/mockup-looks/m15-ink.png`: panel 15's accepted render → AnimeLineArtPreprocessor → ControlNet Union line art 0.75 (end 0.85) → manhwa model, seed 5100, 28 steps, cfg 6, denoise 1. Only the model's new name, one duplicate image loader removed, and the output (`margin-notes/looks/m15-ink_take2`) changed. Runs locally, no sign-in. Its auto layout is one long row: arrange it into readable groups before recording.
 4. **Import script:** pick up `panels/originals/mNN_take2.png` as a **Re-render** version. Fixes already come in through the quality report's attempt log.
 5. **A dry run of every ComfyUI shot**, to check timings and that the outputs land where the import expects them.
 
