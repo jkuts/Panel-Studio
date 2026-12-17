@@ -85,6 +85,30 @@ const SHOTS = {
       await h.moveTo(470, 380, 900); await h.wait(1500); await h.moveTo(900, 380, 900); await h.wait(2500);
     },
   },
+  // Cast chapter: Mira's facts (the words her sheet is drawn from), then her new sheet back in the app.
+  "02a-cast-facts": {
+    setup: async (p) => { await p.goto(EP + "/characters", { waitUntil: "networkidle" }); await p.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("ps-cast")).forEach((k) => localStorage.removeItem(k))); await p.reload({ waitUntil: "networkidle" }); await p.getByRole("button", { name: "Edit facts" }).click(); await p.waitForTimeout(800) },
+    act: async (p, h) => {
+      await h.wait(1200);
+      await h.hover(p.locator("#fact-hair"), 900); await h.wait(1500);
+      await h.hover(p.locator("#fact-outfit"), 700); await h.wait(1500);
+      await h.hover(p.getByText("Lines in the script"), 900); await h.wait(2000);
+    },
+  },
+  "02e-cast-back": {
+    setup: async (p) => { await p.goto(EP + "/characters", { waitUntil: "networkidle" }); await p.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("ps-cast")).forEach((k) => localStorage.removeItem(k))); await p.reload({ waitUntil: "networkidle" }); await p.waitForTimeout(1200) },
+    act: async (p, h) => {
+      await h.wait(1200);
+      await h.hover(p.getByText("AI proposal", { exact: true }).first(), 900); await h.wait(1200);
+      await h.hover(p.getByAltText(/turnaround, version 3/i), 800); await h.wait(1500);
+      await h.hover(p.getByAltText(/neutral, proposed/i), 700); await h.wait(500);
+      await h.hover(p.getByAltText(/laughing, proposed/i), 700); await h.wait(500);
+      await h.hover(p.getByAltText(/embarrassed, proposed/i), 700); await h.wait(1200);
+      await h.click(p.getByRole("button", { name: "Use this sheet" }), 800); await h.wait(2000);
+      await h.hover(p.getByText(/^Using version 3/), 800); await h.wait(1500);
+      await h.moveTo(820, 560, 800); await h.scroll(330, 1200, [820, 500]); await h.wait(2500);
+    },
+  },
   "04a-render-inputs": {
     setup: async (p) => { await p.goto(EP + "/panels", { waitUntil: "networkidle" }); await p.getByRole("tab", { name: "Render" }).click(); await p.getByText("Panel 3", { exact: true }).first().click(); await p.waitForTimeout(800) },
     act: async (p, h) => {
