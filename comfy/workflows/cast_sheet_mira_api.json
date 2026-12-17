@@ -199,7 +199,7 @@
     "class_type": "OpenAIGPTImageNodeV3",
     "inputs": {
       "model": "gpt-image-2.6-flare",
-      "model.prompt": "Redraw the character turnaround in image 1 in the series style. Soft modern Korean slice-of-life webtoon style, clean line art, soft cel shading, warm colours, matching the art style of image 2 (the same series). Absolutely no text, letters, numbers or labels anywhere.\n\nKeep exactly the same three views (front, side, back), the same standing poses, layout and proportions, full body, on a plain white background. Mira: young woman, jet black chin-length bob with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim black trousers, brown loafers.",
+      "model.prompt": "Redraw the character turnaround in image 1 in the series style. Soft modern Korean slice-of-life webtoon style, clean line art, soft cel shading, warm colours, matching the art style of image 2 (the same series). Absolutely no text, letters, numbers or labels anywhere.\n\nKeep the same three views (front, side, back), the same standing poses, layout and proportions, full body, on a plain white background. Replace the leggings with slim straight-leg black trousers. Mira: young woman, jet black chin-length bob (the hair ends at her chin) with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim black trousers, brown loafers.",
       "model.size": "1536x1024",
       "model.custom_width": 1024,
       "model.custom_height": 1024,
@@ -246,7 +246,7 @@
     "class_type": "OpenAIGPTImageNodeV3",
     "inputs": {
       "model": "gpt-image-2.6-flare",
-      "model.prompt": "Expression sheet for the character in image 1, drawn in exactly the same style, colours and character design. Mira: young woman, jet black chin-length bob with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim black trousers, brown loafers. Absolutely no text, letters, numbers or labels anywhere.\n\nEight head-and-shoulders portraits of the same character in a neat grid of 2 rows and 4 columns, each the same size, facing the viewer, on a plain white background with even spacing. Top row: neutral, happy, laughing, sad. Bottom row: angry, surprised, embarrassed, determined.",
+      "model.prompt": "Expression sheet for the character in image 1, drawn in exactly the same style, colours and character design. Mira: young woman, jet black chin-length bob (the hair ends at her chin) with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim black trousers, brown loafers. Absolutely no text, letters, numbers or labels anywhere.\n\nEight head-and-shoulders portraits of the same character in a neat grid of 2 rows and 4 columns, each the same size, facing the viewer, on a plain white background with even spacing. Top row: neutral, happy, laughing, sad. Bottom row: angry, surprised, embarrassed, determined.",
       "model.size": "1536x1024",
       "model.custom_width": 1024,
       "model.custom_height": 1024,
