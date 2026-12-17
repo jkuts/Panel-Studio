@@ -282,13 +282,13 @@
           "links": null
         }
       ],
-      "title": "Image 2: Mira (approved sheet)",
+      "title": "Image 2: Mira (approved sheet, version 3)",
       "widgets_values": [
-        "mira_turnaround_v2.png",
+        "mira_turnaround_v3.png",
         "image"
       ],
       "widgets_values_named": {
-        "image": "mira_turnaround_v2.png",
+        "image": "mira_turnaround_v3.png",
         "upload": "image"
       }
     },

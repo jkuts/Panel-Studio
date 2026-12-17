@@ -207,6 +207,12 @@
       "image": "/episodes/margin-notes/refs/ref-mira.jpg"
     },
     {
+      "id": "ref-mira-v3",
+      "kind": "character",
+      "name": "Mira turnaround, version 3",
+      "image": "/episodes/margin-notes/refs/ref-mira-v3.jpg"
+    },
+    {
       "id": "ref-hana",
       "kind": "character",
       "name": "Hana turnaround",
@@ -448,14 +454,14 @@
           "origin": "ai",
           "status": "proposal",
           "image": "/episodes/margin-notes/panels/m03-v-take2.jpg",
-          "createdAt": "2026-12-17T09:38:17.843Z",
+          "createdAt": "2026-12-17T11:08:47.368Z",
           "provenance": {
             "engine": "GPT Image via ComfyUI (panel_render_gpt)",
             "model": "gpt-image-2.6-flare",
             "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nMedium shot in Juniper Park (image 1). Mira (image 2): young woman, jet black chin-length bob with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim black trousers, brown loafers. She crouches beside the wooden crate of secondhand paperbacks next to the bench, running one finger along the book spines, browsing.",
             "referenceIds": [
               "ref-park",
-              "ref-mira"
+              "ref-mira-v3"
             ],
             "seed": 42,
             "mask": null,
@@ -2502,5 +2508,5 @@
       "gapBefore": false
     }
   ],
-  "importedAt": "2026-12-17T10:13:07.708Z"
+  "importedAt": "2026-12-17T11:08:50.923Z"
 }

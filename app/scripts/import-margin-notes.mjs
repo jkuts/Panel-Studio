@@ -22,6 +22,7 @@ const sha = (f) => createHash("sha256").update(fs.readFileSync(f)).digest("hex")
 // ---------- references (the exact files the renders were conditioned on) ----------
 const references = [
   { id: "ref-mira", kind: "character", name: "Mira turnaround", file: "mira_turnaround_v2.png", src: path.join(COMFY_INPUT, "mira_turnaround_v2.png") },
+  { id: "ref-mira-v3", kind: "character", name: "Mira turnaround, version 3", file: "mira_turnaround_v3.png", src: path.join(COMFY_INPUT, "mira_turnaround_v3.png") },
   { id: "ref-hana", kind: "character", name: "Hana turnaround", file: "hana_turnaround_v2.png", src: path.join(COMFY_INPUT, "hana_turnaround_v2.png") },
   { id: "ref-park", kind: "location", name: "Juniper Park", file: "ms_park.png", src: path.join(COMFY_INPUT, "ms_park.png") },
   { id: "ref-cafe", kind: "location", name: "The café", file: "ms_cafe.png", src: path.join(COMFY_INPUT, "ms_cafe.png") },
