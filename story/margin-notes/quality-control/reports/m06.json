@@ -30,6 +30,17 @@
       "outside_mask_changed": "0 of 148,154 sampled pixels",
       "verdict": "Improved. Left-page lines are now neat, evenly spaced and follow the page curve. Leftovers (low): a faint blurry line fragment where the mask stops at the thumb; one stray short dash at the bottom of the page; the new lines are more regular than the right page's (no paragraph breaks). No regressions found.",
       "comparison": "quality-control/comparisons/m06_attempt1_before_after.png"
+    },
+    {
+      "attempt": 2,
+      "date": "2026-12-17",
+      "fixes": "issue_001",
+      "proposal": true,
+      "engine": "OpenAI GPT Image 2 (OpenAIGPTImageNodeV2), quality medium, 1024x1536, seed 6001",
+      "mask": "quality-control/masks/m06_issue_001_hard.png (edit), m06_issue_001_soft.png (composite back into the original)",
+      "result": "panels/candidates/m06_attempt2.png (raw editor output: m06_attempt2_raw.png)",
+      "outside_mask_changed": "0 of 1,330,590 pixels",
+      "verdict": "Re-run of fix 1 for the walkthrough video, at medium quality (high runs past the 60 s limit of ComfyUI's cloud service). The left page comes back as neat, even lines, close to fix 1. An AI proposal: fix 1 stays in the episode unless the creator uses this one."
     }
   ],
   "requires_correction": true,
@@ -40,7 +51,12 @@
       "severity": "medium",
       "confidence": 0.85,
       "object": "printed text on the left page",
-      "location": { "x": 0.12, "y": 0.15, "width": 0.40, "height": 0.50 },
+      "location": {
+        "x": 0.12,
+        "y": 0.15,
+        "width": 0.4,
+        "height": 0.5
+      },
       "description": "The grey stand-in text lines on the left page are smeared and doubled: rows overlap and wobble, worst beside the thumb. The right page's lines are clean, so the two pages don't match.",
       "correction_instruction": "Redraw the left page's stand-in text as neat, evenly spaced, non-legible grey printed lines that follow the page's curve, matching the right page. Keep the thumb, page shape, paper colour and leaf shadows."
     },
@@ -50,7 +66,12 @@
       "severity": "medium",
       "confidence": 0.6,
       "object": "open book page heights",
-      "location": { "x": 0.14, "y": 0.07, "width": 0.42, "height": 0.14 },
+      "location": {
+        "x": 0.14,
+        "y": 0.07,
+        "width": 0.42,
+        "height": 0.14
+      },
       "description": "The left page's top edge rises about 150 px above the right page's top edge, so the left half of the book looks much bigger than the right. It can read as the left page curling up toward the viewer, which is plausible for a held paperback, so this may be intended style.",
       "correction_instruction": "Not recommended as a masked edit: evening out the page heights would reshape a large area and risk the hands and composition. Leave as is unless the director wants a re-render."
     },
@@ -60,7 +81,12 @@
       "severity": "low",
       "confidence": 0.5,
       "object": "coffee ring on the right page",
-      "location": { "x": 0.85, "y": 0.18, "width": 0.11, "height": 0.1 },
+      "location": {
+        "x": 0.85,
+        "y": 0.18,
+        "width": 0.11,
+        "height": 0.1
+      },
       "description": "A coffee ring sits at the top-right of the right page. Panel 17 also shows a ring, in a different place. Different pages of the same book can each have one, so this is a note, not a defect.",
       "correction_instruction": "None."
     }
@@ -72,9 +98,17 @@
     "No unrequested legible text, watermarks, signatures or speech bubbles",
     "Lighting and leaf-shadow dapples consistent across book, hands and ground"
   ],
-  "preserve": ["hands and thumbs", "book shape and blue cover", "camera angle", "background path and flowers", "lighting and leaf shadows", "colour palette", "right page including the coffee ring"],
+  "preserve": [
+    "hands and thumbs",
+    "book shape and blue cover",
+    "camera angle",
+    "background path and flowers",
+    "lighting and leaf shadows",
+    "colour palette",
+    "right page including the coffee ring"
+  ],
   "recommendation": "One targeted correction for issue_001 only (masked edit of the left page's text area). Leave issue_002 for the director to decide; it would need a re-render, not a fix.",
   "correction_prompt": "Using the supplied manhwa panel as the primary reference, correct only the masked area: the left page of the open book. Detected defects: the grey stand-in text lines are smeared, doubled and wobbling. Required correction: neat, evenly spaced, non-legible grey printed lines that follow the curve of the page, matching the clean lines on the right page. Preserve exactly: the thumb, the page shape and edges, the paper colour, the leaf-shadow dapples. Maintain the original illustration style, lighting and colour palette. Do not add readable text, bubbles, watermarks or new objects. Integrate the corrected area seamlessly.",
-  "attempts": 1,
+  "attempts": 2,
   "max_attempts": 3
 }

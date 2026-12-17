@@ -393,6 +393,29 @@
             "note": null
           },
           "verdict": null
+        },
+        {
+          "id": "v-take2",
+          "label": "Re-render",
+          "kind": "render",
+          "origin": "ai",
+          "status": "proposal",
+          "image": "/episodes/margin-notes/panels/m03-v-take2.jpg",
+          "createdAt": "2026-12-17T08:00:20.336Z",
+          "provenance": {
+            "engine": "GPT Image via ComfyUI (panel_render_gpt)",
+            "model": "gpt-image-2.6-flare",
+            "prompt": "Full-colour panel from a Korean slice-of-life webtoon: soft modern manhwa style, clean line art, soft cel shading, warm sunlit colours. Match the art style, colours and lighting of image 1 exactly: it is the same series. Absolutely no text, letters, numbers, titles or speech bubbles anywhere; books, pages and signs are blank.\n\nMedium shot in Juniper Park (image 1). Mira (image 2): young woman, jet black chin-length bob with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim black trousers, brown loafers. She crouches beside the wooden crate of secondhand paperbacks next to the bench, running one finger along the book spines, browsing.",
+            "referenceIds": [
+              "ref-park",
+              "ref-mira"
+            ],
+            "seed": 42,
+            "mask": null,
+            "manual": false,
+            "note": null
+          },
+          "verdict": null
         }
       ],
       "qc": null,
@@ -594,6 +617,28 @@
             "note": "Pixels changed outside the mask: 0 of 148,154 sampled pixels"
           },
           "verdict": "Improved. Left-page lines are now neat, evenly spaced and follow the page curve. Leftovers (low): a faint blurry line fragment where the mask stops at the thumb; one stray short dash at the bottom of the page; the new lines are more regular than the right page's (no paragraph breaks). No regressions found."
+        },
+        {
+          "id": "v-fix2",
+          "label": "Fix 2",
+          "kind": "fix",
+          "origin": "ai",
+          "status": "proposal",
+          "image": "/episodes/margin-notes/panels/m06-v-fix2.jpg",
+          "createdAt": "2026-12-17",
+          "provenance": {
+            "engine": "GPT Image 2 masked edit via ComfyUI",
+            "model": "gpt-image-2",
+            "prompt": "OpenAI GPT Image 2 (OpenAIGPTImageNodeV2), quality medium, 1024x1536, seed 6001",
+            "referenceIds": [
+              "ref-blue-book"
+            ],
+            "seed": 6001,
+            "mask": "quality-control/masks/m06_issue_001_hard.png (edit), m06_issue_001_soft.png (composite back into the original)",
+            "manual": false,
+            "note": "Pixels changed outside the mask: 0 of 1,330,590 pixels"
+          },
+          "verdict": "Re-run of fix 1 for the walkthrough video, at medium quality (high runs past the 60 s limit of ComfyUI's cloud service). The left page comes back as neat, even lines, close to fix 1. An AI proposal: fix 1 stays in the episode unless the creator uses this one."
         }
       ],
       "qc": {
@@ -2410,5 +2455,5 @@
       "gapBefore": false
     }
   ],
-  "importedAt": "2026-12-09T05:12:56.022Z"
+  "importedAt": "2026-12-17T08:00:23.745Z"
 }

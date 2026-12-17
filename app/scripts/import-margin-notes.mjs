@@ -185,6 +185,7 @@ for (let n = 1; n <= 27; n++) {
         note: a.outside_mask_changed ? `Pixels changed outside the mask: ${a.outside_mask_changed}` : null,
       },
       verdict: a.verdict ?? null,
+      proposal: a.proposal === true,
     });
   }
 
