@@ -4,7 +4,7 @@ Status: **plan agreed in outline by the user**; open details are marked ❓. Not
 
 ## Decision (user, 2026-12-17)
 - **No live version.** The hosted app stays a demo on the Margin Notes data. No cloud ComfyUI, no live rendering for visitors.
-- **Show the real thing on video instead:** a test run on the user's PC (app + local ComfyUI), recorded as a walkthrough.
+- **Show the real thing on video instead:** a recorded run on the user's PC with ComfyUI and the app side by side, showing what passes between them. No live mode, not even on the PC.
 - **A guided tour of the current build**, so a visitor knows exactly what the app does.
 
 Why: live mode needed cloud GPUs (about 15 GB of models plus custom nodes), a budget cap, access control and image-safety checks. That is a lot of cost and risk for a portfolio, when a video can prove the AI parts are real.
@@ -45,30 +45,31 @@ Mostly a hiring manager, designer or PD at a webtoon company with 2–5 minutes.
 
 ## Part 2 · Walkthrough video of a real run on the PC
 
-**Goal:** prove the pipeline really works: story → script → characters → sketch → ComfyUI render → repaint → lettering → phone preview. About **2–3 minutes**, sped up where rendering is slow, with on-screen captions instead of a voiceover (❓ or a voiceover, your call).
+**Goal:** show what really happens between the front end and ComfyUI, from story to finished episode. About **2–3 minutes**, with slow renders sped up.
+
+**Format: ComfyUI and the app side by side** (decided by the user, 2026-12-17). The app is not wired to ComfyUI and there is no live mode, not even on the PC. The video shows the real pipeline instead: what goes from the app into ComfyUI, the workflow running on the GPU, and the result coming back into the app with its provenance. This is honest about how the prototype works today, and it shows the AI layer that a hosted demo hides.
 
 ### Shot list (draft)
-1. A cold open of the finished episode scrolling on a phone (5 s)
-2. Story: paste the chapter, then the panel breakdown appears (Claude), then one edit
-3. Characters: an approved turnaround and expressions
-4. Panels: a sketch goes into ComfyUI, with the ComfyUI queue visible for a moment, then the render comes back. Shown sped up, with a real timer in the corner.
-5. Repaint: select an area, then a new version, with the rest unchanged
-6. Lettering: add a bubble, then the phone preview
-7. Test and Decide: the share link, then results
-8. End card: "Panel Studio: prototype a webtoon before you commit" + the demo link
+Captions name each handoff ("Script → ComfyUI", "Render → app").
+1. **Cold open:** the finished episode scrolling on a phone (5 s).
+2. **Story → script:** the source chapter in the app, then the LLM step (Claude proposes the panel breakdown), then the script in the Story stage, linked sentence by sentence.
+3. **Characters:** the character bible in the app, then `character_turnaround_manhwa` and `character_expression_manhwa` running in ComfyUI, then the approved sheet back in Characters.
+4. **Panels, the core shot:** one panel's script, sketch and bubble zones in the app, then the same inputs loaded into `panel_render_manhwa` in ComfyUI (prompt, ControlNet sketch, IP-Adapter character, models). The queue runs on the RTX 2070, sped up with a real timer. Then the import script, and the new version in Panels with provenance ("AI render from script · ComfyUI · manhwa model").
+5. **Repaint:** a mask over one area, then `panel_fix_manhwa` in ComfyUI. The new version comes back with the rest of the panel unchanged.
+6. **Lettering:** the text layer over the art (never baked in), then the phone preview.
+7. **Test and Decide:** the share link, then the reader results, then the handoff ZIP.
+8. **End card:** "Panel Studio: prototype a webtoon before you commit" + the demo link.
 
 ### What has to be ready first
-- On the PC, the app's stages have to call local ComfyUI (and Claude for the script). **Today every stage runs on ready-made data**, so the video needs a local-only "live on this PC" path for at least: sketch → render, repaint, and story → script. ❓ This is the biggest piece of work; see the options below.
-- The T7 drive connected, ComfyUI Desktop running, and a rehearsed take.
+- **No app changes for the video.** The import scripts (`import-margin-notes`, `import-results`) already bring ComfyUI output into the app.
+- Choose 1–2 panels to re-render on camera (a new version of an existing panel, so the episode stays consistent).
+- The T7 drive connected, ComfyUI Desktop running with the workflows loaded, and a rehearsed take.
+- A 1920 × 1080 screen layout, with the app and ComfyUI side by side or cut between.
 - Recording: OBS or the Windows Snipping Tool at 1080p; edit in Clipchamp (on Windows by default) or similar.
-
-❓ **How "real" does the run need to be?**
-- (a) **Wire the app to local ComfyUI** for the three actions above, used only on your PC and switched off on the hosted site. The most convincing: the video shows the real product working. Medium work.
-- (b) **Film ComfyUI and the app side by side:** run the workflows in ComfyUI, then bring the results into the app with the import script. Little work, but it shows two tools, not one product.
-- Recommendation: **(a)**, done one action at a time. Sketch → render goes first, because it's the core promise.
+- ❓ Captions only, or a voiceover?
 
 ### Where the video goes
-- The end of the tour ("Watch it run for real") and the Projects page, plus the portfolio case study.
+- The end of the tour ("See what happens behind it": the video) and the Projects page, plus the portfolio case study.
 - Host it as an unlisted YouTube or Vimeo video (nothing to store, good on phones), or as an MP4 in the app if it's under ~20 MB. ❓ Your choice.
 
 ---
@@ -77,15 +78,14 @@ Mostly a hiring manager, designer or PD at a webtoon company with 2–5 minutes.
 | Step | What |
 |---|---|
 | 1 | Guided tour: component, 10 steps, small-screen layout, accessibility pass |
-| 2 | Local live path on the PC, sketch → render first (if option a) |
-| 3 | Add repaint, then story → script, to the local path |
-| 4 | Rehearse and record the walkthrough; edit and caption |
-| 5 | Put the video at the end of the tour and on Projects |
-| 6 | Case study |
+| 2 | Video prep: pick the panels, load the workflows, lay out the screen, write the captions |
+| 3 | Rehearse and record (you); edit and caption |
+| 4 | Put the video at the end of the tour and on Projects |
+| 5 | Case study |
 
 The tour (step 1) can ship on its own straight away.
 
 ## Dropped
-- Live mode for visitors, cloud ComfyUI (RunComfy / RunPod / Comfy API), access codes and a budget cap.
-- The downloadable starter kit. Without live mode, visitors would have nothing to run it in. It can come back if live mode ever does.
+- Live mode of any kind: for visitors, in the cloud (RunComfy / RunPod / Comfy API), and on the PC (decided 2026-12-17). The app stays a demo on ready-made results; the video shows the real ComfyUI runs.
+- The downloadable starter kit. Without live mode, visitors would have nothing to run it in.
 - The reader test recorded in the app (option B) is unaffected and still open; it is separate from this plan.

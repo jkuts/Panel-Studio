@@ -210,4 +210,5 @@ Grey text #65717E → #5A6572, blue text on light blue #0D75D9 → #0964BD, gree
 - **Decision:** The hosted app stays a demo on Margin Notes data. Visitors get an in-app guided tour of the current build. A recorded walkthrough of a real run on the user's PC (app + local ComfyUI) shows the AI parts working.
 - **Why:** Live mode would need cloud GPUs for ~15 GB of models and custom nodes, a budget cap, access control and image-safety checks, which is a lot of cost and risk for a portfolio. A video proves the pipeline runs.
 - **Dropped:** cloud ComfyUI, live mode for visitors, the downloadable starter kit.
-- **Plan:** `docs/case-study/guided-tour-and-video.md`. Open: the tour wording, the video's voiceover or captions, how real the recorded run is (app wired to local ComfyUI, recommended, vs ComfyUI filmed beside the app), and where the video is hosted.
+- **Plan:** `docs/case-study/guided-tour-and-video.md`. Open: the tour wording, captions or a voiceover for the video, and where the video is hosted.
+- **Updated later on 2026-12-17 (user):** no live mode on the PC either. The video films ComfyUI and the app side by side, showing what passes between them; the app is not wired to ComfyUI.
