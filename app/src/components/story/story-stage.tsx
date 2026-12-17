@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useRef, useState } from "react"
-import { Check, FileText, RotateCcw, Sparkles, Trash2, Upload } from "lucide-react"
+import { ArrowLeft, Check, FileText, RotateCcw, Sparkles, Trash2, Upload } from "lucide-react"
 import type { PanelScript } from "@/lib/episode"
 import { useStored } from "@/lib/stored"
 import { cn } from "@/lib/utils"
@@ -63,7 +63,7 @@ export function StoryStage({ data }: { data: StoryData }) {
   }
 
   const left = reviewing ? (
-    <ReviewPanel data={data} edits={edits} setEdits={setEdits} focus={focus} onShow={(f) => { setView("script"); show(f) }} />
+    <ReviewPanel data={data} edits={edits} setEdits={setEdits} focus={focus} onShow={(f) => { setView("script"); show(f) }} onBack={() => setReviewing(false)} />
   ) : view === "matching" ? (
     <MatchingPanel data={data} focus={focus} onShow={show} />
   ) : (
@@ -85,11 +85,6 @@ export function StoryStage({ data }: { data: StoryData }) {
     <main className="flex h-[calc(100vh-60px)] gap-6 overflow-hidden p-6 pl-[76px]">
       <div className="flex shrink-0 flex-col">
         {left}
-        {reviewing && (
-          <Button variant="ghost" size="sm" className="mt-2 self-start" onClick={() => setReviewing(false)}>
-            ← Back to source text
-          </Button>
-        )}
       </div>
 
       <section aria-labelledby="script-title" className="flex min-w-0 flex-1 flex-col gap-3">
@@ -259,12 +254,14 @@ function ReviewPanel({
   setEdits,
   focus,
   onShow,
+  onBack,
 }: {
   data: StoryData
   edits: StoryEdits
   setEdits: (fn: (e: StoryEdits) => StoryEdits) => void
   focus: Focus
   onShow: (f: Focus) => void
+  onBack: () => void
 }) {
   const [running, setRunning] = useState(false)
   const [showDismissed, setShowDismissed] = useState(false)
@@ -288,6 +285,9 @@ function ReviewPanel({
       <div className="flex items-center gap-2">
         <h2 id="review-title" className="text-sm">AI script review</h2>
         <Badge variant="ai">Suggestions</Badge>
+        <Button variant="outline" size="sm" className="ml-auto" onClick={onBack}>
+          <ArrowLeft /> Source text
+        </Button>
       </div>
       <p className="text-[11px] text-muted-foreground">Notes only. Your script changes only when you edit it.</p>
       <div aria-busy={running} className="flex flex-col gap-3 overflow-y-auto [&>*]:shrink-0">
