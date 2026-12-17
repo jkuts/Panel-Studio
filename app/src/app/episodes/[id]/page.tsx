@@ -120,7 +120,7 @@ async function Overview({ params }: { params: Promise<{ id: string }> }) {
         <h2 className="text-xs font-medium text-muted-foreground">Recent activity</h2>
         <ul className="flex flex-col gap-3">
           {studio.activity.map((a) => (
-            <li key={a.at + a.text} className="flex flex-col gap-0.5 rounded-sm border border-border bg-card p-3">
+            <li key={a.at + a.text} className="flex flex-col gap-1 rounded-sm border border-border bg-card p-3">
               <span className="text-xs">{a.text}</span>
               <time dateTime={a.at} className="text-[11px] text-muted-foreground">{day.format(new Date(a.at))}</time>
             </li>

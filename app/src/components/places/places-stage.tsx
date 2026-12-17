@@ -190,7 +190,7 @@ export function PlacesStage({
                       <MapPin className="size-4 text-muted-foreground/60" />
                     )}
                   </span>
-                  <span className="flex min-w-0 flex-col">
+                  <span className="flex min-w-0 flex-col gap-0.5">
                     <span className="text-[13px]">{p.name}</span>
                     <span className="text-[11px] text-muted-foreground">
                       {p.kind === "place" ? "Place" : "Prop"} ·{" "}

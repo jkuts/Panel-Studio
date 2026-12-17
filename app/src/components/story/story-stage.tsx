@@ -89,7 +89,7 @@ export function StoryStage({ data }: { data: StoryData }) {
 
       <section aria-labelledby="script-title" className="flex min-w-0 flex-1 flex-col gap-3">
         <header className="flex items-center justify-between gap-4">
-          <div className="flex flex-col gap-0.5">
+          <div className="flex flex-col gap-1">
             <h1 id="script-title" className="text-2xl font-semibold tracking-[-0.45px]">Panel script</h1>
             <p className="text-xs text-muted-foreground">
               {data.scenes.length} scenes · {data.panels.length} panels

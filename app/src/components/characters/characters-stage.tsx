@@ -117,7 +117,7 @@ export function CharactersStage({ data }: { data: CastData }) {
           {open.map((s) => (
             <li key={s.id} className="flex items-center gap-2.5 rounded-sm border border-dashed border-border bg-card p-2">
               <span className="size-[30px] shrink-0 rounded-xs bg-muted" aria-hidden />
-              <span className="flex min-w-0 flex-1 flex-col">
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className="text-[13px]">{s.name}</span>
                 <span className="text-[11px] text-muted-foreground">
                   {s.panels.length} {s.panels.length === 1 ? "panel" : "panels"} · from script
@@ -220,7 +220,7 @@ function CastCard({
       <span className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xs border border-border bg-card">
         {avatar ? <Image src={avatar} alt="" width={56} height={56} className="size-full object-cover" /> : <UserRound className="size-5 text-muted-foreground/60" />}
       </span>
-      <button type="button" onClick={onSelect} aria-current={selected || undefined} className="flex min-w-0 flex-1 flex-col text-left outline-none after:absolute after:inset-0 after:rounded-sm focus-visible:after:ring-2 focus-visible:after:ring-ring">
+      <button type="button" onClick={onSelect} aria-current={selected || undefined} className="flex min-w-0 flex-1 flex-col gap-0.5 text-left outline-none after:absolute after:inset-0 after:rounded-sm focus-visible:after:ring-2 focus-visible:after:ring-ring">
         <span className="text-[13px]">{name}</span>
         <span className="text-[11px] text-muted-foreground">{sub}</span>
       </button>

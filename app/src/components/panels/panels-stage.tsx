@@ -134,7 +134,7 @@ export function PanelsStage({ data }: { data: PanelsData }) {
         <span className="flex size-8 shrink-0 items-center justify-center rounded-xs bg-muted text-[11px] text-muted-foreground">
           {p.number}
         </span>
-        <span className="flex flex-col">
+        <span className="flex flex-col gap-0.5">
           <span className="text-[13px]">Panel {p.number}</span>
           <span className="text-[11px] text-muted-foreground">{sub(p)}</span>
         </span>

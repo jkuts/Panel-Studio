@@ -54,7 +54,7 @@ export function DecideStage(props: {
   return (
     <main className="flex gap-6 px-[84px] py-6">
       <div className="flex min-w-0 flex-1 flex-col gap-4">
-        <header>
+        <header className="flex flex-col gap-1">
           <h1 className="text-2xl font-semibold tracking-[-0.45px]">Should {title} become a series?</h1>
           <p className="text-xs text-muted-foreground">
             Reader test since {day(testStarted)} · synced {time(syncedAt)}
