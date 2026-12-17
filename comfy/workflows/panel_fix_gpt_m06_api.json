@@ -1,0 +1,114 @@
+{
+  "1": {
+    "inputs": {
+      "image": "mn_m06_src.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    },
+    "is_changed": [
+      "72551513be205189eb49ca1220742010532dc50f8964cfabdfe523ea46fa8da9"
+    ]
+  },
+  "2": {
+    "inputs": {
+      "image": "mn_m06_issue001_hard_v2.png",
+      "channel": "red"
+    },
+    "class_type": "LoadImageMask",
+    "_meta": {
+      "title": "Load Image (as Mask)"
+    },
+    "is_changed": [
+      "a358d92a31e259b7d63f095805ab509e96ab64110fac30c7961708a7b2d0bd4c"
+    ]
+  },
+  "3": {
+    "inputs": {
+      "image": "mn_m06_issue001_soft_v2.png",
+      "channel": "red"
+    },
+    "class_type": "LoadImageMask",
+    "_meta": {
+      "title": "Load Image (as Mask)"
+    },
+    "is_changed": [
+      "1a3a1f121b26ab1fecb21d6b2711e63f47219db3c9cd99ca3b14c7dedd1df1df"
+    ]
+  },
+  "4": {
+    "inputs": {
+      "prompt": "Using the supplied manhwa panel as the primary reference, correct only the masked area: the left page of the open book.\nDetected defects: the grey stand-in text lines on the left page are smeared, doubled, overlapping and wobbling.\nRequired correction: neat, evenly spaced, non-legible grey printed lines (like blurred lines of small type) that follow the gentle curve of the page, matching the clean grey lines on the right page in thickness, spacing and tone.\nPreserve exactly: the page shape and edges, the cream paper colour, the dappled leaf shadows falling across the page, the thumb, the blue cover edge.\nMaintain the original illustration style, lighting and colour palette. Do not add readable text, letters, numbers, bubbles, watermarks or new objects. Integrate the corrected area seamlessly.",
+      "seed": 6001,
+      "quality": "high",
+      "background": "opaque",
+      "size": "1024x1536",
+      "n": 1,
+      "model": "gpt-image-2",
+      "custom_width": 1024,
+      "custom_height": 1024,
+      "image": [
+        "1",
+        0
+      ],
+      "mask": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "OpenAIGPTImage1",
+    "_meta": {
+      "title": "OpenAI GPT Image 2"
+    }
+  },
+  "5": {
+    "inputs": {
+      "filename_prefix": "margin-notes/qc/m06_take2_raw",
+      "images": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "6": {
+    "inputs": {
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "destination": [
+        "1",
+        0
+      ],
+      "source": [
+        "4",
+        0
+      ],
+      "mask": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "ImageCompositeMasked",
+    "_meta": {
+      "title": "Image Composite Masked"
+    }
+  },
+  "7": {
+    "inputs": {
+      "filename_prefix": "margin-notes/qc/m06_take2",
+      "images": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  }
+}

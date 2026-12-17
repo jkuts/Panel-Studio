@@ -16,10 +16,10 @@ Every caption must match what the app says. The storyboard sketches in the demo 
 | 2 | **Story → script.** Story stage: the source text, then the panel script; click a sentence to show its panels. | App | *Claude drafts the panel breakdown from the story. The writer edits and approves every row.* | 0:20 |
 | 3 | **Characters.** Mira's sheet, then its version history (v1 local, v2 redraw). | App | *Each character is approved once. The sheet becomes the reference for every panel.* | 0:15 |
 | 4a | **Panel render: the inputs.** Panels → Render, panel 3, "Made from": the prompt and the two references (Juniper Park, Mira). | App | *Panel 3: the script beat plus two approved references.* | 0:10 |
-| 4b | **Panel render: the run.** `panel_render_gpt` in ComfyUI with the same prompt and the same two images. Queue it; keep the real timer on screen (sped up). | ComfyUI | *Same inputs in ComfyUI. GPT Image renders the panel (cloud, paid per image).* | 0:20 |
+| 4b | **Panel render: the run.** `panel_render_gpt_m03` in ComfyUI with the same prompt and the same two images. Queue it; keep the real timer on screen (sped up). | ComfyUI | *Same inputs in ComfyUI. GPT Image renders the panel (cloud, paid per image).* | 0:20 |
 | 4c | **Panel render: back in the app.** Terminal: `npm run import:margin-notes`. Then panel 3 with the new **Re-render** next to the accepted version; compare; keep the accepted one or use the new one. | Terminal → App | *Back in the app as a new version. Nothing replaces accepted work until the creator says so.* | 0:15 |
-| 5a | **Fix one area: the problem.** Inspector, panel 6: the quality check flags the book's page lines; mark the area with the brush. | App | *A quality check flags one area. The creator marks what should change.* | 0:10 |
-| 5b | **Fix one area: the run.** `panel_fix_gpt` in ComfyUI: the panel, the mask and the instruction; run it; show the composite and the pixel check. | ComfyUI | *Only the masked area is redrawn. Everything outside it stays pixel for pixel.* | 0:20 |
+| 5a | **Fix one area: the problem.** Inspector, panel 6: the quality check flags the book's page lines; Fix one area opens with that area marked (touch it up with the brush, then Reset to the flagged area). ComfyUI uses this same flagged mask. | App | *A quality check flags one area. The creator can adjust what gets repainted.* | 0:10 |
+| 5b | **Fix one area: the run.** `panel_fix_gpt_m06` in ComfyUI: the panel, the mask and the instruction; run it; show the composite and the pixel check. | ComfyUI | *Only the masked area is redrawn. Everything outside it stays pixel for pixel.* | 0:20 |
 | 5c | **Fix one area: back in the app.** The new fix version with Before / After and its score. | App | *The fix comes back as a proposal, with its quality score.* | 0:10 |
 | 6a | **Style options: the run.** `look_restyle_manhwa` in ComfyUI on panel 15: line art from the panel, the ink-style prompt, seed 5100. Task Manager's GPU graph in a corner, real timer (sped up). | ComfyUI | *Style options run locally on the creator's PC: an RTX 2070 and an open manhwa model.* | 0:20 |
 | 6b | **Style options: in the app.** Compare: current look, Look A · Ink, Look B · Flat. | App | *Same panels, three looks. Readers can help choose.* | 0:10 |
@@ -36,8 +36,8 @@ Total about 2:50. Renders are sped up but the timer stays visible, with a small 
 
 ## Prep before recording
 For Claude, one step at a time:
-1. **Save `panel_render_gpt` for Margin Notes:** a copy of the workflow loaded with panel 3's prompt, `ms_park.png` and `mira_turnaround_v2.png` (no sketch input), saving to `margin-notes/panels/m03_take2`.
-2. **Save `panel_fix_gpt`:** the GPT Image masked-edit workflow used for the quality fixes (panel, hard mask, instruction → edit → composite back with the soft mask). Today it exists only as one-off runs.
+1. ✅ **`panel_render_gpt_m03`** (2026-12-17): panel 3's own graph, read from the PNG it made (same model, prompt, seed 42 and references); only node titles and the output name (`margin-notes/panels/m03_take2`) changed.
+2. ✅ **`panel_fix_gpt_m06`** (2026-12-17): panel 6's own fix graph, read from the fixed PNG: panel + hard mask → GPT Image 2 edit (seed 6001, high) → pasted back through the soft mask. Outputs `margin-notes/qc/m06_take2` and `_raw`. The node is marked deprecated in ComfyUI but still offered; about 42–170 credits per run.
 3. **Save `look_restyle_manhwa`:** the one-off restyle script as a real workflow pair (manhwa checkpoint, AnimeLineArtPreprocessor, ControlNet lineart 0.75, denoise 1, seed 5100), and publish it to the desktop app.
 4. **Import script:** pick up `panels/originals/mNN_take2.png` as a **Re-render** version. Fixes already come in through the quality report's attempt log.
 5. **A dry run of every ComfyUI shot**, to check timings and that the outputs land where the import expects them.

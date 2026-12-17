@@ -1,0 +1,399 @@
+{
+  "id": "70479f72-ccb9-4c3f-b037-db7f393e6610",
+  "revision": 0,
+  "last_node_id": 7,
+  "last_link_id": 7,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        282.798828125,
+        102
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1,
+            4
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "mn_m06_src.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "mn_m06_src.png",
+        "upload": "image"
+      },
+      "title": "1. Panel 6 as rendered"
+    },
+    {
+      "id": 2,
+      "type": "LoadImageMask",
+      "pos": [
+        0,
+        380
+      ],
+      "size": [
+        282.798828125,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImageMask"
+      },
+      "widgets_values": [
+        "mn_m06_issue001_hard_v2.png",
+        "red",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "mn_m06_issue001_hard_v2.png",
+        "channel": "red",
+        "upload": "image"
+      },
+      "title": "2. Area to fix (mask for the edit)"
+    },
+    {
+      "id": 3,
+      "type": "LoadImageMask",
+      "pos": [
+        0,
+        640
+      ],
+      "size": [
+        282.798828125,
+        106
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImageMask"
+      },
+      "widgets_values": [
+        "mn_m06_issue001_soft_v2.png",
+        "red",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "mn_m06_issue001_soft_v2.png",
+        "channel": "red",
+        "upload": "image"
+      },
+      "title": "3. Soft edge (mask for blending back)"
+    },
+    {
+      "id": 4,
+      "type": "OpenAIGPTImage1",
+      "pos": [
+        400,
+        0
+      ],
+      "size": [
+        400,
+        324
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 1
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3,
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "OpenAIGPTImage1"
+      },
+      "widgets_values": [
+        "Using the supplied manhwa panel as the primary reference, correct only the masked area: the left page of the open book.\nDetected defects: the grey stand-in text lines on the left page are smeared, doubled, overlapping and wobbling.\nRequired correction: neat, evenly spaced, non-legible grey printed lines (like blurred lines of small type) that follow the gentle curve of the page, matching the clean grey lines on the right page in thickness, spacing and tone.\nPreserve exactly: the page shape and edges, the cream paper colour, the dappled leaf shadows falling across the page, the thumb, the blue cover edge.\nMaintain the original illustration style, lighting and colour palette. Do not add readable text, letters, numbers, bubbles, watermarks or new objects. Integrate the corrected area seamlessly.",
+        6001,
+        "fixed",
+        "high",
+        "opaque",
+        "1024x1536",
+        1,
+        "gpt-image-2",
+        1024,
+        1024
+      ],
+      "widgets_values_named": {
+        "prompt": "Using the supplied manhwa panel as the primary reference, correct only the masked area: the left page of the open book.\nDetected defects: the grey stand-in text lines on the left page are smeared, doubled, overlapping and wobbling.\nRequired correction: neat, evenly spaced, non-legible grey printed lines (like blurred lines of small type) that follow the gentle curve of the page, matching the clean grey lines on the right page in thickness, spacing and tone.\nPreserve exactly: the page shape and edges, the cream paper colour, the dappled leaf shadows falling across the page, the thumb, the blue cover edge.\nMaintain the original illustration style, lighting and colour palette. Do not add readable text, letters, numbers, bubbles, watermarks or new objects. Integrate the corrected area seamlessly.",
+        "seed": 6001,
+        "control_after_generate": "fixed",
+        "quality": "high",
+        "background": "opaque",
+        "size": "1024x1536",
+        "n": 1,
+        "model": "gpt-image-2",
+        "custom_width": 1024,
+        "custom_height": 1024
+      },
+      "color": "#432",
+      "bgcolor": "#653",
+      "title": "4. Fix the marked area (GPT Image 2, cloud, costs credits)"
+    },
+    {
+      "id": 5,
+      "type": "SaveImage",
+      "pos": [
+        800,
+        0
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        "margin-notes/qc/m06_take2_raw"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "margin-notes/qc/m06_take2_raw"
+      },
+      "title": "Raw edit (before blending)"
+    },
+    {
+      "id": 6,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        800,
+        380
+      ],
+      "size": [
+        271.64609375,
+        146
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 4
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 5
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "resize_source": false
+      },
+      "title": "5. Paste the fix back through the soft mask"
+    },
+    {
+      "id": 7,
+      "type": "SaveImage",
+      "pos": [
+        1200,
+        380
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        "margin-notes/qc/m06_take2"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "margin-notes/qc/m06_take2"
+      },
+      "title": "6. Save the fixed panel"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      2,
+      0,
+      4,
+      1,
+      "MASK"
+    ],
+    [
+      3,
+      4,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      1,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      5,
+      4,
+      0,
+      6,
+      1,
+      "IMAGE"
+    ],
+    [
+      6,
+      3,
+      0,
+      6,
+      2,
+      "MASK"
+    ],
+    [
+      7,
+      6,
+      0,
+      7,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9,
+      "offset": [
+        416,
+        110
+      ]
+    },
+    "frontendVersion": "1.59.15"
+  },
+  "version": 0.4
+}
