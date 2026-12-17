@@ -14,6 +14,7 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { selectableVariants } from "@/components/studio/selectable"
+import { ProposalFrame } from "@/components/studio/proposal-frame"
 import type { CastData, CastEdits, CastMember, Draft, Facts } from "./types"
 
 const NO_EDITS: CastEdits = {}
@@ -31,7 +32,7 @@ export function CharactersStage({ data }: { data: CastData }) {
   const [notice, setNotice] = useState("")
 
   const removed = new Set(edits.removed ?? [])
-  const cast = data.cast.filter((c) => !removed.has(c.id)).map((c) => ({ ...c, facts: { ...c.facts, ...edits.facts?.[c.id] } }))
+  const cast = data.cast.filter((c) => !removed.has(c.id)).map((c) => withSheet({ ...c, facts: { ...c.facts, ...edits.facts?.[c.id] } }, edits.sheets?.[c.id]))
   const drafts = edits.drafts ?? []
   const open = data.suggestions.filter((s) => !edits.suggestions?.[s.id])
   const member = cast.find((c) => c.id === selected)
@@ -159,7 +160,21 @@ export function CharactersStage({ data }: { data: CastData }) {
           ) : view === "sheet" ? (
             <SheetHistory member={member} onBack={() => setView("bible")} />
           ) : (
-            <Bible member={member} notice={notice} onEdit={() => setView("edit")} onSheet={() => setView("sheet")} />
+            <Bible
+              member={member}
+              notice={notice}
+              choice={edits.sheets?.[member.id]}
+              onChoose={(choice) => {
+                setEdits((e) => ({ ...e, sheets: { ...e.sheets, [member.id]: choice } }))
+                setNotice("")
+              }}
+              onReset={() => {
+                setEdits((e) => ({ ...e, sheets: Object.fromEntries(Object.entries(e.sheets ?? {}).filter(([k]) => k !== member.id)) }))
+                setNotice("")
+              }}
+              onEdit={() => setView("edit")}
+              onSheet={() => setView("sheet")}
+            />
           )
         ) : draft ? (
           <DraftView
@@ -194,6 +209,23 @@ export function CharactersStage({ data }: { data: CastData }) {
       />
     </main>
   )
+}
+
+/** Applies a used sheet proposal: it becomes the current turnaround, with its expressions. */
+function withSheet(c: CastMember, choice: "used" | "kept" | undefined): CastMember {
+  const p = c.proposal
+  if (!p || choice !== "used") return c
+  return {
+    ...c,
+    avatar: p.expressions.find((e) => e.name === "Neutral")?.image ?? c.avatar,
+    turnaround: { src: p.sheet.image, width: 900, height: 600 },
+    expressions: p.expressions,
+    expressionsNote: p.expressionsNote,
+    sheet: [
+      ...c.sheet.map((v) => (v.status === "current" ? { ...v, status: "superseded" as const, note: `Replaced by ${p.sheet.label.toLowerCase()} in this browser.` } : v)),
+      { ...p.sheet, status: "current" as const, note: "Approved in this browser. Current reference." },
+    ],
+  }
 }
 
 const fromSuggestion = (s: CastData["suggestions"][number]): Draft => ({ id: s.id, name: s.name, role: "", brief: s.why, from: "script", panels: s.panels })
@@ -266,7 +298,23 @@ function Swatches({ palette }: { palette: CastMember["palette"] }) {
 }
 
 // 03.07 Characters · View approved character bible
-function Bible({ member, notice, onEdit, onSheet }: { member: CastMember; notice: string; onEdit: () => void; onSheet: () => void }) {
+function Bible({
+  member,
+  notice,
+  choice,
+  onChoose,
+  onReset,
+  onEdit,
+  onSheet,
+}: {
+  member: CastMember
+  notice: string
+  choice: "used" | "kept" | undefined
+  onChoose: (choice: "used" | "kept") => void
+  onReset: () => void
+  onEdit: () => void
+  onSheet: () => void
+}) {
   const f = member.facts
   const rows: [string, string | null][] = [["Role", f.role], ["Age", f.age], ["Voice", f.voice], ["Hair", f.hair], ["Outfit", f.outfit]]
   return (
@@ -287,6 +335,13 @@ function Bible({ member, notice, onEdit, onSheet }: { member: CastMember; notice
         </div>
       </header>
       {notice && <p role="status" className="-mt-2 text-xs text-muted-foreground">{notice}</p>}
+      {member.proposal && !choice && <SheetProposal name={member.name} proposal={member.proposal} onChoose={onChoose} />}
+      {member.proposal && choice && (
+        <p className="-mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
+          {choice === "used" ? `Using ${member.proposal.sheet.label.toLowerCase()}, the AI proposal you approved. Panels already drawn keep their art. Saved in this browser.` : `You kept the current sheet. The ${member.proposal.sheet.label.toLowerCase()} proposal is set aside.`}
+          <Button variant="link" size="xs" className="h-auto p-0" onClick={onReset}>{choice === "used" ? "Undo" : "Review it again"}</Button>
+        </p>
+      )}
 
       <div data-tour="character-sheet" className="flex gap-4">
         <figure className="flex w-[420px] shrink-0 flex-col gap-1.5">
@@ -337,6 +392,41 @@ function Bible({ member, notice, onEdit, onSheet }: { member: CastMember; notice
         <ul className="flex flex-wrap gap-1.5">
           {member.panels.map((n) => (
             <li key={n} className="flex size-12 items-center justify-center rounded-xs border border-border bg-muted text-xs text-muted-foreground">{n}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+// A new sheet and expressions from ComfyUI. Proposal until the creator uses it.
+function SheetProposal({ name, proposal, onChoose }: { name: string; proposal: NonNullable<CastMember["proposal"]>; onChoose: (choice: "used" | "kept") => void }) {
+  return (
+    <section aria-labelledby="proposal-title" data-tour="sheet-proposal" className="flex flex-col gap-3 rounded-sm border border-dashed border-border-strong p-4">
+      <header className="flex items-start justify-between gap-4">
+        <div className="flex flex-col gap-1">
+          <h3 id="proposal-title" className="flex items-center gap-2 text-[15px] font-semibold">
+            New sheet for {name} <Badge variant="ai">AI proposal</Badge>
+          </h3>
+          <p className="max-w-[560px] text-[11px] text-muted-foreground">{proposal.sheet.made}. {`It isn't ${name}'s reference until you use it.`}</p>
+        </div>
+        <div className="flex shrink-0 gap-2">
+          <Button variant="outline" size="lg" onClick={() => onChoose("kept")}>Keep current</Button>
+          <Button size="lg" onClick={() => onChoose("used")}>Use this sheet</Button>
+        </div>
+      </header>
+      <div className="flex gap-4">
+        <ProposalFrame className="w-[420px] shrink-0 bg-white">
+          <Image src={proposal.sheet.image} alt={`${name} turnaround, ${proposal.sheet.label.toLowerCase()}: front, side and back`} width={900} height={600} sizes="420px" />
+        </ProposalFrame>
+        <ul className="grid grid-cols-4 content-start gap-2">
+          {proposal.expressions.map((e) => (
+            <li key={e.name} className="flex flex-col items-center gap-1">
+              <ProposalFrame className="size-[72px] bg-white">
+                <Image src={e.image} alt={`${name}, ${e.name.toLowerCase()}, proposed`} width={72} height={72} className="size-full object-cover" />
+              </ProposalFrame>
+              <span className="text-[11px] text-muted-foreground">{e.name}</span>
+            </li>
           ))}
         </ul>
       </div>

@@ -12,9 +12,12 @@ foreach ($job in (Get-Content -Raw -Encoding UTF8 $List | ConvertFrom-Json)) {
         $i = [Drawing.Image]::FromFile($job.dest); "$($job.dest)|$($i.Width)|$($i.Height)"; $i.Dispose(); continue
     }
     $s = [Drawing.Bitmap]::new($job.src)
-    $w = [int]$job.width; $h = [int][Math]::Round($s.Height * $w / $s.Width)
+    # Optional crop: { x, y, w, h } in source pixels (cuts one cell out of a sheet).
+    $r = if ($job.crop) { New-Object Drawing.Rectangle $job.crop.x, $job.crop.y, $job.crop.w, $job.crop.h } else { New-Object Drawing.Rectangle 0, 0, $s.Width, $s.Height }
+    $w = [int]$job.width; $h = [int][Math]::Round($r.Height * $w / $r.Width)
     $b = New-Object Drawing.Bitmap $w, $h
-    $g = [Drawing.Graphics]::FromImage($b); $g.InterpolationMode = 'HighQualityBicubic'; $g.DrawImage($s, 0, 0, $w, $h)
+    $g = [Drawing.Graphics]::FromImage($b); $g.InterpolationMode = 'HighQualityBicubic'
+    $g.DrawImage($s, (New-Object Drawing.Rectangle 0, 0, $w, $h), $r, [Drawing.GraphicsUnit]::Pixel)
     $b.Save($job.dest, $enc, $p); $g.Dispose(); $b.Dispose(); $s.Dispose()
     "$($job.dest)|$w|$h"
 }

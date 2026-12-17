@@ -81,6 +81,52 @@
         }
       ],
       "expressionsNote": "Early expression set in the first art style (Prefect Pony), made before the manhwa redesign. The turnaround is the current reference.",
+      "proposal": {
+        "sheet": {
+          "id": "mira-v3",
+          "label": "Version 3",
+          "image": "/episodes/margin-notes/chars/mira-turnaround-v3.jpg",
+          "made": "Drawn on this PC from her facts (Pony, seed 3101), redrawn in the series style by GPT Image, then her expressions from that sheet (GPT Image)",
+          "date": "2026-12-17",
+          "status": "proposal",
+          "note": "AI proposal: not in the bible until you use it."
+        },
+        "expressions": [
+          {
+            "name": "Neutral",
+            "image": "/episodes/margin-notes/chars/mira-v3-neutral.jpg"
+          },
+          {
+            "name": "Happy",
+            "image": "/episodes/margin-notes/chars/mira-v3-happy.jpg"
+          },
+          {
+            "name": "Laughing",
+            "image": "/episodes/margin-notes/chars/mira-v3-laughing.jpg"
+          },
+          {
+            "name": "Sad",
+            "image": "/episodes/margin-notes/chars/mira-v3-sad.jpg"
+          },
+          {
+            "name": "Angry",
+            "image": "/episodes/margin-notes/chars/mira-v3-angry.jpg"
+          },
+          {
+            "name": "Surprised",
+            "image": "/episodes/margin-notes/chars/mira-v3-surprised.jpg"
+          },
+          {
+            "name": "Embarrassed",
+            "image": "/episodes/margin-notes/chars/mira-v3-embarrassed.jpg"
+          },
+          {
+            "name": "Determined",
+            "image": "/episodes/margin-notes/chars/mira-v3-determined.jpg"
+          }
+        ],
+        "expressionsNote": "Expressions drawn from the version 3 sheet, in the series style (GPT Image)."
+      },
       "bibleFile": "story/characters/test-mira/bible.md"
     },
     {
@@ -131,6 +177,7 @@
         }
       ],
       "expressionsNote": "Early expression set in the first art style (Prefect Pony), made before the manhwa redesign. The turnaround is the current reference.",
+      "proposal": null,
       "bibleFile": "story/characters/hana/bible.md"
     }
   ],
@@ -2455,5 +2502,5 @@
       "gapBefore": false
     }
   ],
-  "importedAt": "2026-12-17T09:38:20.488Z"
+  "importedAt": "2026-12-17T10:13:07.708Z"
 }

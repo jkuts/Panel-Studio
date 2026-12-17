@@ -1,4 +1,5 @@
 import type { CharacterFacts, SheetVersion } from "@/lib/pilot"
+import type { CharacterProposal } from "@/lib/episode"
 
 export type Facts = Pick<CharacterFacts, "role" | "age" | "hair" | "outfit"> & { voice: string }
 
@@ -16,6 +17,7 @@ export type CastMember = {
   panels: number[]
   lines: { text: string; panel: number }[]
   sheet: SheetVersion[]
+  proposal: CharacterProposal | null
 }
 
 export type Suggestion = { id: string; name: string; panels: number[]; why: string }
@@ -29,6 +31,8 @@ export type CastEdits = {
   removed?: string[]
   suggestions?: Record<string, "added" | "declined">
   drafts?: Draft[]
+  /** The creator's answer to a new sheet proposal, by character id. */
+  sheets?: Record<string, "used" | "kept">
 }
 
 export type CastData = { episodeId: string; cast: CastMember[]; suggestions: Suggestion[] }

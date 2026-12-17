@@ -125,9 +125,9 @@ function toQc(r) {
 
 // ---------- panels ----------
 const jobs = [];
-const job = (src, name, width = 900) => {
+const job = (src, name, width = 900, crop) => {
   const dest = path.join(OUT, name);
-  jobs.push({ src, dest, width });
+  jobs.push({ src, dest, width, ...(crop && { crop }) });
   return `${WEB}/${name.replaceAll("\\", "/")}`;
 };
 for (const r of references) r.image = job(r.src, `refs/${r.id}.jpg`);
@@ -257,7 +257,32 @@ function readBible(name) {
     palette,
     expressions,
     expressionsNote: "Early expression set in the first art style (Prefect Pony), made before the manhwa redesign. The turnaround is the current reference.",
+    proposal: readProposal(name, path.join(dir, "refs", "proposals")),
     bibleFile: rel(path.join(dir, "bible.md")),
+  };
+}
+// A new sheet from the cast_sheet workflow, not yet approved: refs/proposals/turnaround_v3.png plus a 2 x 4 expression grid.
+function readProposal(name, dir) {
+  const sheet = path.join(dir, "turnaround_v3.png"), grid = path.join(dir, "expressions_v3.png");
+  if (!fs.existsSync(sheet) || !fs.existsSync(grid)) return null;
+  const id = name.toLowerCase();
+  // shortcut: the grid is cut into fixed cells (1536 x 1024, 4 x 2, square crop from the top of each cell); read the cell size from the image if the workflow's size changes
+  const expressions = EXPRESSION_ORDER.map((e, i) => ({
+    name: cap(e),
+    image: job(grid, `chars/${id}-v3-${e}.jpg`, 400, { x: (i % 4) * 384, y: Math.floor(i / 4) * 512 + 40, w: 384, h: 384 }),
+  }));
+  return {
+    sheet: {
+      id: `${id}-v3`,
+      label: "Version 3",
+      image: job(sheet, `chars/${id}-turnaround-v3.jpg`),
+      made: "Drawn on this PC from her facts (Pony, seed 3101), redrawn in the series style by GPT Image, then her expressions from that sheet (GPT Image)",
+      date: "2026-12-17",
+      status: "proposal",
+      note: "AI proposal: not in the bible until you use it.",
+    },
+    expressions,
+    expressionsNote: "Expressions drawn from the version 3 sheet, in the series style (GPT Image).",
   };
 }
 const bibles = { Mira: readBible("Mira"), Hana: readBible("Hana") };
@@ -338,5 +363,6 @@ fs.writeFileSync(path.join(OUT, "episode.json"), JSON.stringify(episode, null, 2
 const nVersions = panels.reduce((a, p) => a + p.versions.length, 0);
 console.log(
   `Imported ${episode.title}: ${scenes.length} scenes, ${panels.length} panels, ${nVersions} versions, ` +
-    `${panels.filter((p) => p.qc).length} QC reports, ${panels.reduce((a, p) => a + p.lettering.length, 0)} lettering items, ${references.length} references.`,
+    `${panels.filter((p) => p.qc).length} QC reports, ${panels.reduce((a, p) => a + p.lettering.length, 0)} lettering items, ${references.length} references.` +
+    cast.filter((c) => c.proposal).map((c) => `\nNew for ${c.name}: turnaround ${c.proposal.sheet.label.toLowerCase()} and ${c.proposal.expressions.length} expressions, as an AI proposal.`).join(""),
 );

@@ -50,7 +50,15 @@ export interface Character {
   expressions: { name: string; image: string }[];
   /** Caveat shown with the expression set. */
   expressionsNote: string;
+  /** A new sheet and expressions from ComfyUI, not yet approved (null when there is none). */
+  proposal: CharacterProposal | null;
   bibleFile: string;
+}
+
+export interface CharacterProposal {
+  sheet: { id: string; label: string; image: string; made: string; date: string; status: "proposal"; note: string };
+  expressions: { name: string; image: string }[];
+  expressionsNote: string;
 }
 
 export interface Location {

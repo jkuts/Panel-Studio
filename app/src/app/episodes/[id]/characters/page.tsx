@@ -61,6 +61,7 @@ function castData({ episode, studio }: Pilot): CastData {
         panels,
         lines: linesOf(c.name, episode.panels, panels),
         sheet: facts.sheet,
+        proposal: c.proposal ?? null,
       }
     }),
     suggestions: studio.characterSuggestions.map((s) => ({ ...s, panels: s.panels.map(number) })),
