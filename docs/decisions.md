@@ -231,3 +231,4 @@ Grey text #65717E → #5A6572, blue text on light blue #0D75D9 → #0964BD, gree
 - **Why:** The creator decides what changes (principle 2). A fixed box from the quality check made the AI pick the area; now it's a starting point the creator adjusts.
 - **Demo limit:** Repaint still replays the fix recorded for the pilot whatever is marked, and the page says so. The live version sends the mask to `panel_repaint` (transparent pixels = mask).
 - **Decided by:** user ("users should be able to draw or mark areas"); tool set proposed by Claude.
+- **Follow-up (same day):** Fix one area now opens on every panel, not only the seven with recorded fixes (the user clicked it on another panel and nothing happened). Those panels start with an empty mask; Repaint stays disabled there, and the page says the demo has no recorded fix for that panel.

@@ -48,7 +48,6 @@ export function Inspector(props: StageProps) {
   const strip = useRef<HTMLDivElement>(null);
   const shown = versionOf(panel, edits);
   const preview = panel.versions.find((v) => v.id === previewId) ?? shown;
-  const canFix = !!panel.qc && panel.versions.some((v) => v.kind === "fix");
   const changed = Object.keys(edits.current ?? {}).length;
 
   // A new panel resets the preview and scrolls the strip to it.
@@ -83,27 +82,9 @@ export function Inspector(props: StageProps) {
         tabs={tabs}
         end={
           <>
-            {canFix ? (
-              <Button variant="outline" onClick={() => setFixing(true)}>
-                Fix one area
-              </Button>
-            ) : (
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    variant="outline"
-                    aria-disabled
-                    className="text-muted-foreground"
-                  >
-                    Fix one area
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent className="max-w-[260px]">
-                  The demo replays the pilot&apos;s real fixes (panels 6, 7, 8,
-                  12, 18, 22, 26). New repaints need the live version.
-                </TooltipContent>
-              </Tooltip>
-            )}
+            <Button variant="outline" onClick={() => setFixing(true)}>
+              Fix one area
+            </Button>
             <Button
               variant="outline"
               disabled={!changed}
@@ -326,14 +307,14 @@ function FixArea({
   onDone,
   onUse,
 }: StageProps & { onDone: () => void; onUse: (v: PanelVersion) => void }) {
-  const qc = panel.qc!;
-  const issue = qc.issues[0];
+  const qc = panel.qc;
+  const issue = qc?.issues[0];
   const original = panel.versions[0];
   const fixes = panel.versions.filter((v) => v.kind === "fix");
   const shown = versionOf(panel, edits);
   const [step, setStep] = useState<"mask" | "repainting" | "done">("mask");
   const [pickedId, setPickedId] = useState(
-    fixes.find((f) => f.status === "accepted")?.id ?? fixes[0].id,
+    fixes.find((f) => f.status === "accepted")?.id ?? fixes[0]?.id ?? "",
   );
   const [side, setSide] = useState<"before" | "after">("after");
   const [prompt, setPrompt] = useState(issue?.fix ?? "");
@@ -342,6 +323,8 @@ function FixArea({
     step === "done" && side === "after" ? picked.image : original.image;
   const fit = Math.min(1, 470 / panel.size.height, 520 / panel.size.width);
   const box = issue?.location;
+  // shortcut: the demo can only replay recorded fixes; other panels open for marking, the live version repaints them
+  const recorded = fixes.length > 0;
   const w = panel.size.width * fit;
   const h = panel.size.height * fit;
   const [tool, setTool] = useState<MaskTool>("brush");
@@ -502,21 +485,24 @@ function FixArea({
               aria-label="What to change in the marked area"
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
+              placeholder="Describe what should change in the marked area"
               className="min-h-0 flex-1 resize-none bg-muted text-[13px]"
               rows={2}
             />
             <Button
               type="submit"
               variant="ai"
-              disabled={step !== "mask" || !marked}
+              disabled={step !== "mask" || !marked || !recorded}
             >
               <Sparkles /> Repaint area
             </Button>
           </form>
           <p className="text-[11px] text-muted-foreground">
-            {marked
-              ? "Only the marked area changes; the rest of the panel stays exactly as it is. In the demo, Repaint replays the fix made for the pilot."
-              : "Mark an area to repaint with the brush or the box."}
+            {!recorded
+              ? "Mark the area and describe the change. This panel has no recorded fix, so the demo can't repaint it; the live version sends your mask to ComfyUI."
+              : marked
+                ? "Only the marked area changes; the rest of the panel stays exactly as it is. In the demo, Repaint replays the fix made for the pilot."
+                : "Mark an area to repaint with the brush or the box."}
           </p>
         </section>
         <aside
@@ -602,7 +588,9 @@ function FixArea({
           )}
           <div className="mt-auto">
             <Fact label="Quality check">
-              {qc.originalScore ?? "?"} → {qc.score} after fix
+              {qc
+                ? `${qc.originalScore ?? "?"} → ${qc.score} after fix`
+                : "Not inspected"}
             </Fact>
           </div>
         </aside>
