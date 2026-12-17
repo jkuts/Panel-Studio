@@ -16,7 +16,7 @@ const XFADE = 0.35;
 // Crops of the 1920x1080 screen takes (w:h:x:y). The terminal keeps a dark band on top for the chips.
 const CROP = {
   "2wide": "1500:844:210:80", "2local": "960:540:200:290", "2redraw": "960:540:590:290", "2expr": "960:540:960:290",
-  "4b": "1494:840:426:90", "5b": "1600:900:240:100", "6a": "1300:731:580:90",
+  "4b": "1600:900:300:60", "5b": "1600:900:240:100", "6a": "1300:731:580:90",
   term: "1120:540:0:30,pad=1120:630:0:90:color=0x0C0C0C",
 };
 const LOC = {
@@ -28,7 +28,7 @@ const LOC = {
 const CHAPTERS = {
   1: ["The story", "From plain text to a panel script."],
   2: ["The cast", "Mira, from a few words to an approved character sheet."],
-  3: ["A panel", "Panel 3, drawn from its script line and two references."],
+  3: ["A panel", "Panel 3, drawn from the script and Mira's new sheet."],
   4: ["A fix", "One flagged area repainted. Everything else untouched."],
   5: ["A look", "The same panel in other styles, made on the writer's PC."],
   6: ["Letter, test, decide", "Add the words, show readers, make the call."],
@@ -64,11 +64,10 @@ const SHOTS = [
   { id: "2f", ch: 2, cap: "It arrives as a proposal. Nothing becomes Mira's reference until the writer approves it.", segs: [{ src: "out/shots/02e-cast-back.mp4", from: 1, speed: 1.25, loc: "app" }] },
 
   { id: "ch3", card: 3, dur: 2.2 },
-  { id: "04a", ch: 3, cap: "Panel 3 starts from its script line and two references: the park and Mira's sheet.", segs: [{ src: "out/shots/04a-render-inputs.mp4", from: 0.6, loc: "app" }] },
-  { id: "04b", ch: 3, cap: "The same inputs go into ComfyUI. GPT Image draws the panel in the cloud, paid per image.", segs: [
-    { src: "out/comfy/4b-render-m03.mp4", from: 2.5, to: 15, speed: 1.4, crop: CROP["4b"], loc: "cloud" },
-    { src: "out/comfy/4b-render-m03.mp4", from: 15, to: 37.5, speed: 3, crop: CROP["4b"], loc: "cloud", run: [15, 37.5] },
-    { src: "out/comfy/4b-render-m03.mp4", from: 37.5, to: 43, crop: CROP["4b"], loc: "cloud", run: [15, 37.5] },
+  { id: "04b", ch: 3, cap: "Panel 3 goes to GPT Image with two references: the park and Mira's new sheet.", segs: [
+    { src: "out/comfy/4b-render-m03.mp4", from: 2.5, to: 16.3, speed: 1.4, crop: CROP["4b"], loc: "cloud" },
+    { src: "out/comfy/4b-render-m03.mp4", from: 16.3, to: 35.2, speed: 3, crop: CROP["4b"], loc: "cloud", run: [16.3, 35.2] },
+    { src: "out/comfy/4b-render-m03.mp4", from: 35.2, to: 41.5, crop: CROP["4b"], loc: "cloud", run: [16.3, 35.2] },
   ] },
   { id: "04c", ch: 3, cap: "It comes back as a new version. Nothing approved is replaced until the writer picks it.", segs: [
     { src: "out/comfy/4c-import.mp4", from: 4, to: 11.5, crop: CROP.term, loc: "term" },
