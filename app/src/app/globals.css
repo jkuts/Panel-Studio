@@ -4,6 +4,14 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Size utilities carry their own line height: keep them on the same 1.5 rhythm, titles at 1.25. */
+@theme {
+    --text-xs--line-height: 1.5;
+    --text-sm--line-height: 1.5;
+    --text-base--line-height: 1.5;
+    --text-2xl--line-height: 1.25;
+}
+
 @theme inline {
     --color-canvas: var(--canvas);
     --color-ai: var(--ai);
@@ -122,14 +130,14 @@
     @apply border-border outline-ring/50;
     }
   body {
-    /* the mockups set every text at the font's normal line height */
-    @apply bg-canvas text-foreground leading-[normal];
+    /* 1.5 for running text, so multi-line notes and script rows breathe (was the font's normal, ~1.2, too tight with Pretendard) */
+    @apply bg-canvas text-foreground leading-[1.5];
     }
   html {
     @apply font-sans;
     }
 }
-/* Type scale (Pretendard): 24/600 page title · 16/600 section · 14/500 card title · 13 body · 12 meta · 11 label.
+/* Type scale (Pretendard), line height 1.5 (titles 1.25): 24/600 page title · 16/600 section · 14/500 card title · 13 body · 12 meta · 11 label.
    Labels (eyebrows, step counts, note kinds) are the same sans in caps. */
 @utility type-label {
   font-size: 11px;
