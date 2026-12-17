@@ -1,0 +1,279 @@
+{
+  "3": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "positive": [
+        "15",
+        0
+      ],
+      "negative": [
+        "15",
+        1
+      ],
+      "latent_image": [
+        "5",
+        0
+      ],
+      "seed": 3101,
+      "steps": 28,
+      "cfg": 6.5,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "denoise": 1
+    },
+    "_meta": {
+      "title": "1. Draw the turnaround on this PC (seed 3101)"
+    }
+  },
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "prefect_pony_v6.fp16.safetensors"
+    },
+    "_meta": {
+      "title": "Pony model (local)"
+    }
+  },
+  "5": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1344,
+      "height": 768,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "Canvas 1344 × 768"
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "21",
+        0
+      ],
+      "text": "score_9, score_8_up, score_7_up, source_anime, reference sheet, character sheet, three views, from front, from side, from behind, full body, standing, 1girl, (black hair:1.3), short hair, bob cut, blunt bangs, amber eyes, fair skin, oversized dark green hoodie, black pants, brown shoes, white background, simple background, clean lineart, flat colors"
+    },
+    "_meta": {
+      "title": "Mira, in words (from her character bible)"
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "21",
+        0
+      ],
+      "text": "score_6, score_5, score_4, source_pony, source_furry, source_cartoon, 3d, realistic, lowres, bad anatomy, bad hands, extra fingers, blurry, jpeg artifacts, text, speech bubble, watermark, signature, logo, scenery, detailed background, shadow, different outfits, extra figures, head only, portrait, upper body, close-up, chibi"
+    },
+    "_meta": {
+      "title": "What to avoid"
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "3",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "Decode"
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "margin-notes/cast/mira_turnaround_take2"
+    },
+    "_meta": {
+      "title": "Save the turnaround (local)"
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "turnaround_3view_pose.png"
+    },
+    "_meta": {
+      "title": "Pose template: front, side, back"
+    }
+  },
+  "11": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "10",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1344,
+      "height": 768,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Fit the pose to the canvas"
+    }
+  },
+  "13": {
+    "class_type": "ControlNetLoader",
+    "inputs": {
+      "control_net_name": "controlnetxlCNXL_xinsirCnUnionPromax.safetensors"
+    },
+    "_meta": {
+      "title": "ControlNet Union"
+    }
+  },
+  "14": {
+    "class_type": "SetUnionControlNetType",
+    "inputs": {
+      "control_net": [
+        "13",
+        0
+      ],
+      "type": "openpose"
+    },
+    "_meta": {
+      "title": "Mode: pose"
+    }
+  },
+  "15": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": [
+        "6",
+        0
+      ],
+      "negative": [
+        "7",
+        0
+      ],
+      "control_net": [
+        "14",
+        0
+      ],
+      "image": [
+        "11",
+        0
+      ],
+      "strength": 0.75,
+      "start_percent": 0,
+      "end_percent": 0.8,
+      "vae": [
+        "4",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "Follow the 3-view pose"
+    }
+  },
+  "21": {
+    "class_type": "CLIPSetLastLayer",
+    "inputs": {
+      "clip": [
+        "4",
+        1
+      ],
+      "stop_at_clip_layer": -2
+    },
+    "_meta": {
+      "title": "Clip skip 2"
+    }
+  },
+  "30": {
+    "class_type": "OpenAIGPTImageNodeV3",
+    "inputs": {
+      "model": "gpt-image-2.6-flare",
+      "model.prompt": "Redraw the character turnaround in image 1 in the series style. Soft modern Korean slice-of-life webtoon style, clean line art, soft cel shading, warm colours, matching the art style of image 2 (the same series). Absolutely no text, letters, numbers or labels anywhere.\n\nKeep exactly the same three views (front, side, back), the same standing poses, layout and proportions, full body, on a plain white background. Mira: young woman, jet black chin-length bob with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim black trousers, brown loafers.",
+      "model.size": "1536x1024",
+      "model.custom_width": 1024,
+      "model.custom_height": 1024,
+      "model.background": "opaque",
+      "model.quality": "medium",
+      "model.complexity": "high",
+      "model.seed": 7101,
+      "model.images.image_1": [
+        "8",
+        0
+      ],
+      "model.images.image_2": [
+        "31",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "2. Redraw it in the series style (GPT Image, cloud, costs credits)"
+    }
+  },
+  "31": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "ms_park.png"
+    },
+    "_meta": {
+      "title": "Series style: Juniper Park (an approved panel background)"
+    }
+  },
+  "32": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "30",
+        0
+      ],
+      "filename_prefix": "margin-notes/cast/mira_turnaround_v2_take2"
+    },
+    "_meta": {
+      "title": "Save the redrawn sheet"
+    }
+  },
+  "40": {
+    "class_type": "OpenAIGPTImageNodeV3",
+    "inputs": {
+      "model": "gpt-image-2.6-flare",
+      "model.prompt": "Expression sheet for the character in image 1, drawn in exactly the same style, colours and character design. Mira: young woman, jet black chin-length bob with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim black trousers, brown loafers. Absolutely no text, letters, numbers or labels anywhere.\n\nEight head-and-shoulders portraits of the same character in a neat grid of 2 rows and 4 columns, each the same size, facing the viewer, on a plain white background with even spacing. Top row: neutral, happy, laughing, sad. Bottom row: angry, surprised, embarrassed, determined.",
+      "model.size": "1536x1024",
+      "model.custom_width": 1024,
+      "model.custom_height": 1024,
+      "model.background": "opaque",
+      "model.quality": "medium",
+      "model.complexity": "high",
+      "model.seed": 7201,
+      "model.images.image_1": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "3. Her expressions from the redrawn sheet (GPT Image, cloud, costs credits)"
+    }
+  },
+  "41": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "40",
+        0
+      ],
+      "filename_prefix": "margin-notes/cast/mira_expressions_take2"
+    },
+    "_meta": {
+      "title": "Save the expressions"
+    }
+  }
+}
