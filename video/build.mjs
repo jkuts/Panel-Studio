@@ -16,34 +16,34 @@ const CROP = { "4b": "1494:840:380:90", "5b": "1600:900:240:100", "6a": "1300:73
 
 // A segment: src, from/to in source seconds, speed, crop, run = [start, end] of the real run (timer), gpu = csv.
 const SHOTS = [
-  { id: "01", cap: "Margin Notes, episode 1. A 27-panel pilot made in an afternoon.", segs: [{ src: "out/shots/01-cold-open.mp4" }] },
-  { id: "02", cap: "Claude drafts the panel breakdown from the story. The writer edits and approves every row.", segs: [{ src: "out/shots/02-story.mp4", from: 0.6, speed: 1.15 }] },
-  { id: "03", cap: "Each character is approved once. The sheet becomes the reference for every panel.", segs: [{ src: "out/shots/03-characters.mp4", from: 0.8, speed: 1.15 }] },
-  { id: "04a", cap: "Panel 3: the script beat plus two approved references.", segs: [{ src: "out/shots/04a-render-inputs.mp4", from: 0.6 }] },
-  { id: "04b", cap: "Same inputs in ComfyUI. GPT Image renders the panel (cloud, paid per image).", segs: [
+  { id: "01", cap: "This is Margin Notes: a 27-panel pilot episode, made in one afternoon.", segs: [{ src: "out/shots/01-cold-open.mp4" }] },
+  { id: "02", cap: "Paste in the story and Claude suggests a panel script. The writer edits and approves it.", segs: [{ src: "out/shots/02-story.mp4", from: 0.6, speed: 1.15 }] },
+  { id: "03", cap: "Each character is approved once, and that sheet guides every panel they're in.", segs: [{ src: "out/shots/03-characters.mp4", from: 0.8, speed: 1.15 }] },
+  { id: "04a", cap: "Panel 3 starts from its line in the script and two approved references.", segs: [{ src: "out/shots/04a-render-inputs.mp4", from: 0.6 }] },
+  { id: "04b", cap: "The same inputs go into ComfyUI. GPT Image draws the panel in the cloud, paid per image.", segs: [
     { src: "out/comfy/4b-render-m03.mp4", from: 2.5, to: 17, speed: 1.4, crop: CROP["4b"] },
     { src: "out/comfy/4b-render-m03.mp4", from: 17, to: 37.5, speed: 3, crop: CROP["4b"], run: [17, 37.5] },
     { src: "out/comfy/4b-render-m03.mp4", from: 37.5, to: 42.5, crop: CROP["4b"], run: [17, 37.5] },
   ] },
-  { id: "04c", cap: "Back in the app as a new version. Nothing replaces accepted work until the creator says so.", segs: [
+  { id: "04c", cap: "It comes back as a new version. Nothing you approved is replaced unless you pick it.", segs: [
     { src: "out/comfy/4c-import.mp4", from: 4, to: 12.5, crop: CROP.term },
     { src: "out/shots/04c-render-back.mp4", from: 0.6, speed: 1.1 },
   ] },
-  { id: "05a", cap: "A quality check flags one area. The creator can adjust what gets repainted.", segs: [{ src: "out/shots/05a-fix-problem.mp4", from: 0.5, speed: 1.2 }] },
-  { id: "05b", cap: "Only the masked area is redrawn. Everything outside it stays pixel for pixel.", segs: [
+  { id: "05a", cap: "A quality check spots a problem. You can adjust exactly what gets repainted.", segs: [{ src: "out/shots/05a-fix-problem.mp4", from: 0.5, speed: 1.2 }] },
+  { id: "05b", cap: "Only the marked area is redrawn. Every other pixel stays exactly the same.", segs: [
     { src: "out/comfy/5b-fix-m06.mp4", from: 2, to: 11, speed: 1.3, crop: CROP["5b"] },
     { src: "out/comfy/5b-fix-m06.mp4", from: 11, to: 46, speed: 5, crop: CROP["5b"], run: [11, 46] },
     { src: "out/comfy/5b-fix-m06.mp4", from: 46, to: 53, crop: CROP["5b"], run: [11, 46], note: "Pixels changed outside the mask: 0 of 1,330,590" },
   ] },
-  { id: "05c", cap: "The fix comes back as a proposal, with its quality score.", segs: [{ src: "out/shots/05c-fix-back.mp4", from: 0.5, speed: 1.15 }] },
-  { id: "06a", cap: "Style options run locally on the creator's PC: an RTX 2070 and an open manhwa model.", segs: [
+  { id: "05c", cap: "The fix comes back as a suggestion, with its quality score. You decide.", segs: [{ src: "out/shots/05c-fix-back.mp4", from: 0.5, speed: 1.15 }] },
+  { id: "06a", cap: "Style tests can also run free on your own PC: here, an RTX 2070 and an open manhwa model.", segs: [
     { src: "out/comfy/6a-look-m15.mp4", from: 2, to: 11.5, speed: 1.3, crop: CROP["6a"] },
     { src: "out/comfy/6a-look-m15.mp4", from: 11.5, to: 87, speed: 10, crop: CROP["6a"], run: [11.5, 87], gpu: "out/comfy/6a-look-m15-gpu.csv" },
     { src: "out/comfy/6a-look-m15.mp4", from: 87, to: 93, crop: CROP["6a"], run: [11.5, 87] },
   ] },
-  { id: "06b", cap: "Same panels, three looks. Readers can help choose.", segs: [{ src: "out/shots/06b-looks.mp4", from: 0.5 }] },
-  { id: "07", cap: "Text lives on its own layer, never in the art. Edit or translate it without touching a panel.", segs: [{ src: "out/shots/07-lettering.mp4", from: 0.8, speed: 1.1 }] },
-  { id: "08", cap: "Share it, see where readers stop, decide, then hand it to the artists.", segs: [{ src: "out/shots/08-test-decide.mp4", from: 0.6, speed: 1.15 }] },
+  { id: "06b", cap: "The same panel in three styles. Readers can help pick one.", segs: [{ src: "out/shots/06b-looks.mp4", from: 0.5 }] },
+  { id: "07", cap: "Text sits on its own layer, apart from the art, so you can edit or translate it anytime.", segs: [{ src: "out/shots/07-lettering.mp4", from: 0.8, speed: 1.1 }] },
+  { id: "08", cap: "Share a link, see where readers stop, make the call, then hand it off to artists.", segs: [{ src: "out/shots/08-test-decide.mp4", from: 0.6, speed: 1.15 }] },
   { id: "09", card: true },
 ];
 
