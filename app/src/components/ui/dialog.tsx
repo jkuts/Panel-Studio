@@ -130,7 +130,7 @@ function DialogTitle({
     <DialogPrimitive.Title
       data-slot="dialog-title"
       className={cn(
-        "text-lg leading-normal font-normal",
+        "text-base font-semibold",
         className
       )}
       {...props}
