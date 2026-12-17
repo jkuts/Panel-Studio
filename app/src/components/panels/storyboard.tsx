@@ -73,7 +73,7 @@ export function Storyboard({ data, panel, tabs, list, next }: StageProps) {
           aria-label={`Panel ${panel.number} storyboard`}
           className="flex min-w-0 flex-1 flex-col items-center gap-4 overflow-y-auto bg-muted/40 p-5"
         >
-          <div className="w-[560px] rounded-sm border border-border bg-card px-2.5 py-2">
+          <div className="flex w-[560px] flex-col gap-1.5 rounded-sm border border-border bg-card px-3 py-2.5">
             <p className="type-label text-muted-foreground">
               Panel {panel.number} · from the script
             </p>
