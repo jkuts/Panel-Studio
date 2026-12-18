@@ -246,5 +246,5 @@ Grey text #65717E → #5A6572, blue text on light blue #0D75D9 → #0964BD, gree
 - **Decided by:** user (option A, the story structure); structure and UI proposed by Claude.
 
 ## 2026-12-18: Video gets a guided intro by a manga guide character
-- **Decision:** Replace the cold open with a ~55 s guided intro (script in docs/case-study/video-intro-script.md), presented by a manga version of the director. AI voice; the character is drawn locally (Pony + IPAdapter) so the photo never leaves the PC; the guide has no name. The unverified "100+ episodes" claim card was dropped.
+- **Decision:** Replace the cold open with a ~55 s guided intro (script in docs/case-study/video-intro-script.md), presented by a guide character with an AI voice. **Changed the same day:** the guide is Mira, the pilot's lead, not a manga version of the director (a local Pony version of the director's photo was tried and dropped). The unverified "100+ episodes" claim card was dropped.
 - **Why:** The director found the opening unprofessional and wanted a hand-holding, story-led introduction. Publishers stay the main audience in the script.
