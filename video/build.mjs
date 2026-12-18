@@ -1,6 +1,8 @@
 // Edits the walkthrough (cut 2) from the raw takes: a story in chapters, with title cards, chapter and
 // location chips, captions, crops, speed-ups with a real-time timer, and crossfades between shots.
 // Usage: node build.mjs [shot ids...]  -> out/cut/<shot>.mp4 per shot and out/panel-studio-walkthrough.mp4
+// CLEAN=1 node build.mjs -> out/clean/<shot>.mp4 for Resolve: no captions, chips, notes or cards (titles are done
+// there), only the facts an editor can't recreate (speed tag, real-time timer, GPU readout), plus out/clean/shots.md.
 import { chromium } from "playwright";
 import ffmpeg from "ffmpeg-static";
 import { execFileSync, spawnSync } from "node:child_process";
@@ -9,7 +11,8 @@ import path from "node:path";
 
 const FONTS = "../app/node_modules/pretendard/dist/public/static/alternative";
 const FONT_BOLD = `${FONTS}/Pretendard-SemiBold.ttf`;
-const G = "out/gfx", C = "out/cut";
+const CLEAN = process.env.CLEAN === "1";
+const G = "out/gfx", C = CLEAN ? "out/clean" : "out/cut";
 fs.mkdirSync(G, { recursive: true }); fs.mkdirSync(C, { recursive: true });
 const XFADE = 0.35;
 const MUSIC = "music/CrazyTunes_Tutorial-Video_main-01.wav"; // not in git: licence not recorded here
@@ -129,13 +132,13 @@ const need = (kind, v) => { const k = key(kind, v); if (!want.has(k)) want.set(k
 
 // Top-left stack: chips, then speed tag, timer, GPU, note, each on its own row.
 function layout(s, g) {
-  const sp = g.speed ?? 1; let y = 104; const next = () => (y += 70) - 70;
+  const sp = g.speed ?? 1; let y = CLEAN ? 40 : 104; const next = () => (y += 70) - 70;
   return {
-    chips: s.ch || g.loc ? need("chips", [s.ch ?? null, g.loc ?? null]) : null,
+    chips: !CLEAN && (s.ch || g.loc) ? need("chips", [s.ch ?? null, g.loc ?? null]) : null,
     tag: sp >= 2 ? need("tag", [`Sped up ×${sp}`, next()]) : null,
     timerY: g.run ? next() : null,
     gpuY: g.gpu ? next() : null,
-    note: g.note ? need("note", [g.note, next()]) : null,
+    note: !CLEAN && g.note ? need("note", [g.note, next()]) : null,
   };
 }
 
@@ -176,7 +179,7 @@ function segment(s, g, i) {
       vf.push(text(`RTX 2070 GPU ${rows[k]}%`, L.gpuY, "0x2D7040@0.95", ":expansion=none") + `:enable='between(${src}\\,${k}\\,${k + 1})'`);
   }
   vf.push(`setpts=(PTS-STARTPTS)/${speed}`, "fps=30");
-  const overlays = [need("caption", s.cap), L.chips, L.tag, L.note].filter(Boolean);
+  const overlays = [CLEAN ? null : need("caption", s.cap), L.chips, L.tag, L.note].filter(Boolean);
   const fc = [`[0:v]${vf.join(",")}[v0]`, ...overlays.map((o, k) => `[v${k}][${k + 1}:v]overlay=0:0[v${k + 1}]`)].join(";");
   execFileSync(ffmpeg, ["-y", "-loglevel", "error", ...inputs, ...overlays.flatMap((o) => ["-i", o]), "-filter_complex", fc, "-map", `[v${overlays.length}]`, ...enc, out]);
   return out;
@@ -195,13 +198,17 @@ const duration = (f) => {
 await renderGfx();
 const only = process.argv.slice(2);
 for (const s of SHOTS) {
-  if (only.length && !only.includes(s.id)) continue;
+  if ((only.length && !only.includes(s.id)) || (CLEAN && s.card)) continue;
   const out = `${C}/${s.id}.mp4`;
   if (s.card) execFileSync(ffmpeg, ["-y", "-loglevel", "error", "-loop", "1", "-t", String(s.dur), "-i", need("card", s.card), "-vf", "fps=30,format=yuv420p", ...enc, out]);
   else { const parts = s.segs.map((g, i) => segment(s, g, i)); concat(parts, out); parts.forEach((p) => fs.rmSync(p)) }
   console.log("shot", s.id, duration(out).toFixed(1) + " s");
 }
-if (!only.length) {
+if (CLEAN) {
+  const rows = SHOTS.filter((s) => !s.card).map((s) => `| ${s.id} | ${s.ch ? `${s.ch} · ${CHAPTERS[s.ch][0]}` : "Opening"} | ${[...new Set(s.segs.map((g) => g.loc).filter(Boolean))].map((l) => LOC[l][0]).join(", ")} | ${duration(`${C}/${s.id}.mp4`).toFixed(1)} s | ${s.cap}${s.segs.some((g) => g.note) ? ` Note: ${s.segs.find((g) => g.note).note}.` : ""} |`);
+  fs.writeFileSync(`${C}/shots.md`, `# Clean shots for Resolve\n\nIn edit order. Chapter titles: ${Object.entries(CHAPTERS).map(([k, v]) => `${k} ${v[0]} (${v[1]})`).join("; ")}.\n\n| Shot | Chapter | Where it runs | Length | Caption (from cut 2) |\n|---|---|---|---|---|\n${rows.join("\n")}\n`);
+  console.log("wrote", `${C}/shots.md`);
+} else if (!only.length) {
   // Crossfade every shot into the next: each offset is the running length minus one fade.
   const files = SHOTS.map((s) => `${C}/${s.id}.mp4`), durs = files.map(duration);
   const fc = files.map((_, k) => `[${k}:v]settb=AVTB,fps=30,format=yuv420p[p${k}]`);
