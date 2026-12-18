@@ -2,7 +2,7 @@
 
 Choices (director, 2026-12-18): the guide is **Mira**, the lead of the Margin Notes pilot (changed from a manga version of the director); **AI voice**.
 
-The director wants a guided, story-led intro before the app demo, presented by a guide character with a voiceover. Mira tells it: she's a character from a webtoon that isn't a series yet, and the pilot she lives in was made with Panel Studio. This replaces the cold open and the "Here's how it was made" card. The chapters that follow stay as they are, and they follow her.
+The director wants a guided, story-led intro before the app demo, presented by a guide character with a voiceover. Mira is on screen and speaks the lines. This replaces the cold open and the "Here's how it was made" card. The chapters that follow stay as they are.
 
 Length: about 55 s, ~140 words, spoken at a calm pace.
 
