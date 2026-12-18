@@ -1,0 +1,83 @@
+1
+00:00:00,030 --> 00:00:02,180
+Hi! Let me show you something.
+
+2
+00:00:02,820 --> 00:00:06,250
+Say there's a web novel you'd
+love to see as a webtoon.
+
+3
+00:00:06,910 --> 00:00:11,935
+Before anyone commits artists to a whole
+series, you want a pilot chapter:
+
+4
+00:00:12,105 --> 00:00:15,720
+one episode that shows whether
+the story works on the page.
+
+5
+00:00:16,180 --> 00:00:19,278
+Drawing that pilot by hand takes weeks.
+
+6
+00:00:19,502 --> 00:00:23,520
+Panel Studio helps you build
+it in a fraction of the time, with AI.
+
+7
+00:00:24,110 --> 00:00:25,564
+You stay the author.
+
+8
+00:00:25,654 --> 00:00:29,193
+You approve the script,
+the characters and every panel.
+
+9
+00:00:29,437 --> 00:00:31,930
+The AI proposes, you decide.
+
+10
+00:00:32,330 --> 00:00:36,694
+It runs on ComfyUI, so a lot
+of the drawing happens on your own PC
+
+11
+00:00:36,744 --> 00:00:39,920
+and you spend less
+on cloud AI and credits.
+
+12
+00:00:40,280 --> 00:00:43,641
+And you can train a small
+model on your own art style,
+
+13
+00:00:43,691 --> 00:00:45,510
+so the pilot looks like yours.
+
+14
+00:00:45,890 --> 00:00:47,586
+It's a proof of concept:
+
+15
+00:00:47,660 --> 00:00:51,429
+a quick way to test a webtoon
+before it becomes a full series.
+
+16
+00:00:51,669 --> 00:00:55,044
+Creators can pitch with it,
+studios can try a look,
+
+17
+00:00:55,126 --> 00:00:58,010
+and publishers can decide
+which stories to greenlight.
+
+18
+00:00:58,500 --> 00:01:03,900
+Let me show you how it works,
+following me, Mira, from text to page.
