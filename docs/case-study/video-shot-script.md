@@ -1,6 +1,6 @@
 # Walkthrough video: shot script (option C)
 
-**Goal:** show what really happens between the app and ComfyUI when a pilot is made. About **2:50**, captions only (no voiceover), 1920 × 1080, hosted as an unlisted YouTube video.
+**Goal:** show what really happens between the app and ComfyUI when a pilot is made. 1920 × 1080, hosted as an unlisted YouTube video. **Current version: cut 3** (below): Mira introduces the app in her own voice, then the chapters, about **5:20**. Cut 1 was 2:50 with captions only; cut 2 added the chapter story.
 
 **Option C** (decided by the user, 2026-12-17): film the pipeline that really made *Margin Notes*.
 - Panels and fixes: **GPT Image through ComfyUI's API nodes** (cloud, costs Comfy credits). This is what the app's "Made from" panel names.
@@ -8,7 +8,55 @@
 
 Every caption must match what the app says. The storyboard sketches in the demo are synthetic stand-ins that were not used for the renders, so the video never claims a sketch drove a panel.
 
-## Cut 2: story structure (approved and built 2026-12-17, 4:28; final captions in `video/build.mjs`)
+## Cut 3: Mira's guided intro, then the chapters (current, 2026-12-18; edited in DaVinci Resolve)
+
+Feedback on cut 2: the intro didn't feel professional. The director asked for a hold-your-hand, story-led intro with a guide character speaking. **Mira**, the lead of the pilot, introduces the app in her own (AI) voice, then hands over to the chapters. Her intro replaces cut 2's question card, cold open and "Here's how it was made" card. The edit moves to Resolve with eight Envato templates, ink style rather than pop-art (`docs/decisions.md`, 2026-12-18). How to put it together: `video-resolve-guide.md`. Lines and choices behind them: `video-intro-script.md`.
+
+### Part 1: Mira's intro (0:00–1:04)
+
+Mira stands on the left third (she points to the right). Behind her, the Cinematic Ink Slideshow reveals one picture per beat on the right. Captions run at the bottom (`video/intro-captions.srt`). Music sits low under her voice.
+
+| # | Time | Mira says (director's lines) | Mira's clip and pose | On screen |
+|---|---|---|---|---|
+| 1 | 0:00–0:02 | "Hi! Let me show you something." | `mira-01-wave`: waves | Speed lines once as she appears; title **Panel Studio** |
+| 2 | 0:03–0:06 | "Say there's a web novel you'd love to see as a webtoon." | `mira-02-book`: holds the blue book | A page of the story's source text |
+| 3 | 0:07–0:15 | "Before anyone commits artists to a whole series, you want a pilot chapter: one episode that shows whether the story works on the page." | `mira-03-book` | The Margin Notes strip scrolling, then panel 3 |
+| 4 | 0:16–0:23 | "Drawing that pilot by hand takes weeks. Panel Studio helps you build it in a fraction of the time, with AI." | `mira-04-point`: points at the screen | The app's episode overview |
+| 5 | 0:24–0:32 | "You stay the author. You approve the script, the characters and every panel. The AI proposes, you decide." | `mira-05-present`: open hands | An AI proposal with "Use this version" |
+| 6 | 0:32–0:40 | "It runs on ComfyUI, so a lot of the drawing happens on your own PC and you spend less on cloud AI and credits." | `mira-06-point` | The ComfyUI graph running locally, GPU readout |
+| 7 | 0:40–0:45 | "And you can train a small model on your own art style, so the pilot looks like yours." | `mira-07-present` | A style sample (Look A / Look B) |
+| 8 | 0:46–0:58 | "It's a proof of concept: a quick way to test a webtoon before it becomes a full series. Creators can pitch with it, studios can try a look, and publishers can decide which stories to greenlight." | `mira-08-present` | Three cards: Creator · Studio · **Publisher** (highlighted on "publishers") |
+| 9 | 0:58–1:04 | "Let me show you how it works, following me, Mira, from text to page." | `mira-09-wave` | Mira's character sheet (version 3), then cut to Chapter 1 |
+
+**Mira's animation** (`video/mira-clips.mjs` → `video/out/mira/`, one clip per line):
+- Four poses made with GPT Image from her approved version 3 sheet: wave, book, point, present. Each pose has three frames: mouth closed, mouth open, eyes closed. Only the face area differs; the rest of each frame is pixel-identical.
+- **Talking:** her mouth opens and closes with the loudness of her voice, frame by frame (30 fps), held at least 2 frames and closed again after 5, so long vowels still read as speech. It is a mouth flap, not true lip-sync.
+- **Blinks:** 4 frames (0.13 s) every 2.4–4.2 s.
+- **Breathing:** a slow 4 px bob (3.4 s cycle). Her figure is cut at the thigh, and the bob never shows that edge.
+- **Pose changes** on each line's cut; poses are scaled to the same height.
+- Clips are transparent (ProRes 4444) and carry their line of voice, so laid end to end they replay the 63.6 s read in sync.
+- **Voice:** "Serene" (Runway text-to-speech, ElevenLabs v4), chosen by the director from three samples. The end card says the voice is AI-generated and Mira is AI-drawn.
+
+### Part 2: the chapters (1:04–about 5:10)
+
+As in cut 2, from the clean shots in `video/out/clean/` (captions, chips and cards are now done in Resolve; the speed tag, real-time timer and GPU readout stay burned in). Each chapter opens with a Cinematic Titles card; a lower third names where each shot runs; callouts mark the few things the viewer must see. Captions per shot are in `video/out/clean/shots.md`.
+
+| Ch. | Shots | Where they run | Length |
+|---|---|---|---|
+| 1 · The story | 02 | Panel Studio | 0:17 |
+| 2 · The cast | 2a, 2b, 2c, 2d, 2e, 2f | Panel Studio → ComfyUI on the PC → GPT Image → Terminal → Panel Studio | 1:10 |
+| 3 · A panel | 04b, 04c | GPT Image → Terminal → Panel Studio | 0:40 |
+| 4 · A fix | 05a, 05b, 05c | Panel Studio → GPT Image → Panel Studio | 0:48 |
+| 5 · A look | 06a, 06b | ComfyUI on the PC → Panel Studio | 0:31 |
+| 6 · Letter, test, decide | 07, 08 | Panel Studio | 0:25 |
+
+Plus six chapter titles of about 2 s.
+
+### Part 3: close (about 5:10–5:20)
+
+Card: *Now the studio decides with a pilot in hand, not a synopsis.* Then the end card: Panel Studio, "Prototype a webtoon before you commit.", panel-studio-demo.vercel.app, and in small text that the demo replays results, that this is an AI prototype and not final art, and that Mira and her voice are AI-made. Optionally a short product sting (SaaS Product Opener) before the end card.
+
+## Cut 2 (superseded by cut 3 for the opening): story structure (approved and built 2026-12-17, 4:28; final captions in `video/build.mjs`)
 
 Feedback on cut 1: it doesn't flow, there's no story, it looks all over the place. Causes: no opening question, no chapters, unexplained jumps between the app, ComfyUI and the terminal, and captions that list features instead of following someone's work.
 

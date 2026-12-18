@@ -20,10 +20,10 @@ Written 2026-12-18 for the director, who edits in DaVinci Resolve 21 (free). Eve
 ```
 0:00  INTRO      Ink Slideshow background · Mira on the left · captions · music low
 1:04  CHAPTERS   6 × (chapter title → clean shots), lower thirds for where it runs, a few callouts
-~5:10 CLOSE      "Now the studio decides with a pilot in hand, not a synopsis." → end card
+~5:10 CLOSE       "Now the studio decides with a pilot in hand, not a synopsis." → end card
 ```
 
-About 5½ minutes. Build the pieces that come from template projects first (steps 2–3), render them to files, then assemble everything in one main project (steps 4–8). Templates that come as projects (picks 1, 2, 4) can't be nested across Resolve projects, so rendering them out is the simplest way.
+About 5:20. Build the pieces that come from template projects first (steps 2–3), render them to files, then assemble everything in one main project (steps 4–8). Templates that come as projects (picks 1, 2, 4) can't be nested across Resolve projects, so rendering them out is the simplest way.
 
 ## 1. Set up once
 
