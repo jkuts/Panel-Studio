@@ -260,5 +260,5 @@ Grey text #65717E → #5A6572, blue text on light blue #0D75D9 → #0964BD, gree
   7. Transitions: Essential Transitions (Quarz)
   8. Accent overlay: Animated Radial Speed Lines (Graphbia_Studio; ProRes with alpha, 4096x2304, 30 fps), usable in Resolve or with ffmpeg's overlay filter after scaling and matching the frame rate
 - Picks 1–7 are Resolve templates: they render in Resolve, not in ffmpeg. Envato's pages don't say whether they need Resolve Studio; a watermark in the free edition would show it.
-- Nothing has been downloaded or bought yet. Downloads go through the director's Envato account, registered to this project.
+- Downloaded 2026-12-18 through the Envato connector, each licensed to the project "Panel Studio" (project licence; certificates available from Envato). Files are in `video/templates/`, kept out of git. The Resolve versions were picked (Envato also lists After Effects and Premiere versions under the same names). Fonts the templates expect are not included: Lato (pick 1), Inter and Poppins (2, 4), Montserrat (5), Metropolis and Monument Extended (6), and commercial display fonts in pick 3; text will be set in Pretendard to match the app. Only pick 2 states that the free Resolve works (19 and later).
 - **Why:** The director wants the explainer to look professional; the ffmpeg-only edit didn't.
