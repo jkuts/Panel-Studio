@@ -1,0 +1,160 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "mira_turnaround_v3.png"
+    },
+    "_meta": {
+      "title": "Mira: approved sheet, version 3"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "blue_book_cover_m04.png"
+    },
+    "_meta": {
+      "title": "The blue book (story prop)"
+    }
+  },
+  "10": {
+    "class_type": "OpenAIGPTImageNodeV3",
+    "inputs": {
+      "model": "gpt-image-2.6-flare",
+      "model.prompt": "The same character as image 1 (Mira), drawn in exactly the same soft modern Korean webtoon style, line art, colours and character design. Mira: young woman, jet black chin-length bob (the hair ends at her chin) with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim straight-leg black trousers, brown loafers. Absolutely no text, letters, numbers or labels anywhere.\n\nOne single figure, from mid-thigh up, centred, facing the viewer, with a little space around her. Transparent background, no floor, no shadow, no other objects. Closed-mouth smile, eyes open.\n\nPose: waving hello with her right hand raised beside her face, palm open, friendly smile.",
+      "model.size": "1024x1536",
+      "model.custom_width": 1024,
+      "model.custom_height": 1024,
+      "model.background": "transparent",
+      "model.quality": "medium",
+      "model.complexity": "high",
+      "model.seed": 7301,
+      "model.images.image_1": [
+        "1",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Pose: wave (GPT Image, cloud, costs credits)"
+    }
+  },
+  "11": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "10",
+        0
+      ],
+      "filename_prefix": "margin-notes/guide/mira_wave"
+    },
+    "_meta": {
+      "title": "Save: wave"
+    }
+  },
+  "12": {
+    "class_type": "OpenAIGPTImageNodeV3",
+    "inputs": {
+      "model": "gpt-image-2.6-flare",
+      "model.prompt": "The same character as image 1 (Mira), drawn in exactly the same soft modern Korean webtoon style, line art, colours and character design. Mira: young woman, jet black chin-length bob (the hair ends at her chin) with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim straight-leg black trousers, brown loafers. Absolutely no text, letters, numbers or labels anywhere.\n\nOne single figure, from mid-thigh up, centred, facing the viewer, with a little space around her. Transparent background, no floor, no shadow, no other objects. Closed-mouth smile, eyes open.\n\nPose: holding the closed blue hardcover book from image 2 against her chest with both hands, gentle smile.",
+      "model.size": "1024x1536",
+      "model.custom_width": 1024,
+      "model.custom_height": 1024,
+      "model.background": "transparent",
+      "model.quality": "medium",
+      "model.complexity": "high",
+      "model.seed": 7302,
+      "model.images.image_1": [
+        "1",
+        0
+      ],
+      "model.images.image_2": [
+        "2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Pose: book (GPT Image, cloud, costs credits)"
+    }
+  },
+  "13": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "12",
+        0
+      ],
+      "filename_prefix": "margin-notes/guide/mira_book"
+    },
+    "_meta": {
+      "title": "Save: book"
+    }
+  },
+  "14": {
+    "class_type": "OpenAIGPTImageNodeV3",
+    "inputs": {
+      "model": "gpt-image-2.6-flare",
+      "model.prompt": "The same character as image 1 (Mira), drawn in exactly the same soft modern Korean webtoon style, line art, colours and character design. Mira: young woman, jet black chin-length bob (the hair ends at her chin) with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim straight-leg black trousers, brown loafers. Absolutely no text, letters, numbers or labels anywhere.\n\nOne single figure, from mid-thigh up, centred, facing the viewer, with a little space around her. Transparent background, no floor, no shadow, no other objects. Closed-mouth smile, eyes open.\n\nPose: pointing with her right index finger to her left side (the viewer's right), as if showing something beside her, looking at the viewer, encouraging smile.",
+      "model.size": "1024x1536",
+      "model.custom_width": 1024,
+      "model.custom_height": 1024,
+      "model.background": "transparent",
+      "model.quality": "medium",
+      "model.complexity": "high",
+      "model.seed": 7303,
+      "model.images.image_1": [
+        "1",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Pose: point (GPT Image, cloud, costs credits)"
+    }
+  },
+  "15": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "14",
+        0
+      ],
+      "filename_prefix": "margin-notes/guide/mira_point"
+    },
+    "_meta": {
+      "title": "Save: point"
+    }
+  },
+  "16": {
+    "class_type": "OpenAIGPTImageNodeV3",
+    "inputs": {
+      "model": "gpt-image-2.6-flare",
+      "model.prompt": "The same character as image 1 (Mira), drawn in exactly the same soft modern Korean webtoon style, line art, colours and character design. Mira: young woman, jet black chin-length bob (the hair ends at her chin) with straight blunt bangs, amber eyes, fair skin, oversized dark green hoodie, slim straight-leg black trousers, brown loafers. Absolutely no text, letters, numbers or labels anywhere.\n\nOne single figure, from mid-thigh up, centred, facing the viewer, with a little space around her. Transparent background, no floor, no shadow, no other objects. Closed-mouth smile, eyes open.\n\nPose: both hands open with palms up, gesturing outward as if presenting something, confident smile.",
+      "model.size": "1024x1536",
+      "model.custom_width": 1024,
+      "model.custom_height": 1024,
+      "model.background": "transparent",
+      "model.quality": "medium",
+      "model.complexity": "high",
+      "model.seed": 7304,
+      "model.images.image_1": [
+        "1",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Pose: present (GPT Image, cloud, costs credits)"
+    }
+  },
+  "17": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "16",
+        0
+      ],
+      "filename_prefix": "margin-notes/guide/mira_present"
+    },
+    "_meta": {
+      "title": "Save: present"
+    }
+  }
+}

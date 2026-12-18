@@ -18,7 +18,7 @@ Length: about 55 s, ~140 words, spoken at a calm pace.
 | 6 | "It runs on ComfyUI, so a lot of the drawing happens on your own PC and you spend less on cloud AI and credits." | The ComfyUI graph with the "your PC" chip. | 7 s |
 | 7 | "And you can train a small model on your own art style, so the pilot looks like yours." | Style samples side by side. | 5 s |
 | 8 | "It's a proof of concept: a quick way to test a webtoon before it becomes a full series. Creators can pitch with it, studios can try a look, and publishers can decide which stories to greenlight." | Three cards: Creator, Studio, Publisher, with Publisher highlighted. | 10 s |
-| 9 | "Let me show you how it works, following one character, Mira, from text to page." | Mira's character sheet. The video cuts to Chapter 1. | 4 s |
+| 9 | "Let me show you how it works, following me, Mira, from text to page." | Mira's character sheet. The video cuts to Chapter 1. | 4 s |
 
 ## What needs care
 
