@@ -39,8 +39,7 @@ const CHAPTERS = {
 // loc, run = [start, end] of the real run (timer), gpu = csv, note. Cards: { id, card, dur }.
 const C2 = "out/comfy/2b-cast-mira.mp4", C2RUN = [14, 117.5];
 const SHOTS = [
-  { id: "00-question", card: "question", dur: 4.5 },
-  { id: "01", cap: "So this writer made a test pilot first: Margin Notes, 27 panels, made in an afternoon.", segs: [{ src: "out/shots/01-cold-open.mp4" }] },
+  { id: "01", cap: "This writer made a test pilot first: Margin Notes, 27 panels, made in an afternoon.", segs: [{ src: "out/shots/01-cold-open.mp4" }] },
   { id: "01-how", card: "how", dur: 3 },
 
   { id: "ch1", card: 1, dur: 2.2 },
@@ -114,8 +113,7 @@ const html = {
   tag: ([t, y]) => `<div class="pill" style="left:40px;top:${y}px;background:rgba(13,117,217,.95)">${t}</div>`,
   note: ([t, y]) => `<div class="pill" style="left:40px;top:${y}px;border-radius:12px;background:rgba(45,112,64,.95)">${t}</div>`,
   card: (k) =>
-    k === "question" ? `<div class="card"><div style="font-size:64px;font-weight:600;letter-spacing:-1.2px;line-height:1.25;max-width:1400px">Studios commit to 100+ episodes before they know if a story works as a webtoon.</div></div>`
-    : k === "how" ? `<div class="card"><div style="font-size:56px;font-weight:600;letter-spacing:-1px">Here's how it was made,</div><div style="font-size:44px;color:#5A6572">following Mira from text to page.</div></div>`
+    k === "how" ? `<div class="card"><div style="font-size:56px;font-weight:600;letter-spacing:-1px">Here's how it was made,</div><div style="font-size:44px;color:#5A6572">following Mira from text to page.</div></div>`
     : k === "close" ? `<div class="card"><div style="font-size:60px;font-weight:600;letter-spacing:-1.2px;line-height:1.25;max-width:1400px">Now the studio decides with a pilot in hand, not a synopsis.</div></div>`
     : k === "end" ? `<div class="card" style="gap:22px">
     <div style="font-size:96px;font-weight:600;letter-spacing:-2px">Panel Studio</div>
