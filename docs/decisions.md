@@ -244,3 +244,7 @@ Grey text #65717E → #5A6572, blue text on light blue #0D75D9 → #0964BD, gree
 - **Why:** The user found cut 1 "all over the place" with no story, and asked to show character sheets and expressions, which are a core part of the flow. The old expressions were in the first art style and no current-style ones existed, so they are remade rather than faked.
 - **Cost:** 4 GPT images (a dry run and the filmed run). The redraw prompt now says "slim trousers" and "chin-length bob", because the dry run kept the Pony sheet's leggings.
 - **Decided by:** user (option A, the story structure); structure and UI proposed by Claude.
+
+## 2026-12-18: Video gets a guided intro by a manga guide character
+- **Decision:** Replace the cold open with a ~55 s guided intro (script in docs/case-study/video-intro-script.md), presented by a manga version of the director. AI voice; the character is drawn locally (Pony + IPAdapter) so the photo never leaves the PC; the guide has no name. The unverified "100+ episodes" claim card was dropped.
+- **Why:** The director found the opening unprofessional and wanted a hand-holding, story-led introduction. Publishers stay the main audience in the script.
