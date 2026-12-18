@@ -1,0 +1,422 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "mira_pose_wave.png"
+    },
+    "_meta": {
+      "title": "Pose: wave"
+    }
+  },
+  "2": {
+    "class_type": "LoadImageMask",
+    "inputs": {
+      "image": "mira_mask_wave_mouth.png",
+      "channel": "red"
+    },
+    "_meta": {
+      "title": "wave: mouth area"
+    }
+  },
+  "3": {
+    "class_type": "OpenAIGPTImageNodeV2",
+    "inputs": {
+      "prompt": "Edit only the masked area: Mira's mouth. Draw her mouth open as if she is in the middle of saying a word: a relaxed, friendly open mouth with a hint of the upper teeth, the same warm expression. Keep everything outside the masked area exactly the same. Keep her face shape, skin tone, eyebrows, bangs, line weight, soft cel shading and colours exactly as they are, in the same soft modern Korean webtoon style. Do not add text, letters or new objects. Integrate the edit seamlessly.",
+      "model": "gpt-image-2",
+      "model.size": "1024x1536",
+      "model.custom_width": 1024,
+      "model.custom_height": 1024,
+      "model.background": "opaque",
+      "model.quality": "medium",
+      "n": 1,
+      "seed": 8401,
+      "model.images.image_1": [
+        "1",
+        0
+      ],
+      "model.mask": [
+        "2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "wave: mouth open (GPT Image, cloud, costs credits)"
+    }
+  },
+  "4": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "3",
+        0
+      ],
+      "filename_prefix": "margin-notes/guide/sprites/mira_wave_mouth_raw"
+    },
+    "_meta": {
+      "title": "Save wave mouth (raw, blended back on the PC)"
+    }
+  },
+  "5": {
+    "class_type": "LoadImageMask",
+    "inputs": {
+      "image": "mira_mask_wave_eyes.png",
+      "channel": "red"
+    },
+    "_meta": {
+      "title": "wave: eyes area"
+    }
+  },
+  "6": {
+    "class_type": "OpenAIGPTImageNodeV2",
+    "inputs": {
+      "prompt": "Edit only the masked area: Mira's eyes. Draw both eyes gently closed, as in the middle of a blink: soft curved closed eyelid lines with lashes, the same relaxed expression. Keep everything outside the masked area exactly the same. Keep her face shape, skin tone, eyebrows, bangs, line weight, soft cel shading and colours exactly as they are, in the same soft modern Korean webtoon style. Do not add text, letters or new objects. Integrate the edit seamlessly.",
+      "model": "gpt-image-2",
+      "model.size": "1024x1536",
+      "model.custom_width": 1024,
+      "model.custom_height": 1024,
+      "model.background": "opaque",
+      "model.quality": "medium",
+      "n": 1,
+      "seed": 8501,
+      "model.images.image_1": [
+        "1",
+        0
+      ],
+      "model.mask": [
+        "5",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "wave: eyes closed (GPT Image, cloud, costs credits)"
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "6",
+        0
+      ],
+      "filename_prefix": "margin-notes/guide/sprites/mira_wave_eyes_raw"
+    },
+    "_meta": {
+      "title": "Save wave eyes (raw, blended back on the PC)"
+    }
+  },
+  "8": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "mira_pose_book.png"
+    },
+    "_meta": {
+      "title": "Pose: book"
+    }
+  },
+  "9": {
+    "class_type": "LoadImageMask",
+    "inputs": {
+      "image": "mira_mask_book_mouth.png",
+      "channel": "red"
+    },
+    "_meta": {
+      "title": "book: mouth area"
+    }
+  },
+  "10": {
+    "class_type": "OpenAIGPTImageNodeV2",
+    "inputs": {
+      "prompt": "Edit only the masked area: Mira's mouth. Draw her mouth open as if she is in the middle of saying a word: a relaxed, friendly open mouth with a hint of the upper teeth, the same warm expression. Keep everything outside the masked area exactly the same. Keep her face shape, skin tone, eyebrows, bangs, line weight, soft cel shading and colours exactly as they are, in the same soft modern Korean webtoon style. Do not add text, letters or new objects. Integrate the edit seamlessly.",
+      "model": "gpt-image-2",
+      "model.size": "1024x1536",
+      "model.custom_width": 1024,
+      "model.custom_height": 1024,
+      "model.background": "opaque",
+      "model.quality": "medium",
+      "n": 1,
+      "seed": 8402,
+      "model.images.image_1": [
+        "8",
+        0
+      ],
+      "model.mask": [
+        "9",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "book: mouth open (GPT Image, cloud, costs credits)"
+    }
+  },
+  "11": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "10",
+        0
+      ],
+      "filename_prefix": "margin-notes/guide/sprites/mira_book_mouth_raw"
+    },
+    "_meta": {
+      "title": "Save book mouth (raw, blended back on the PC)"
+    }
+  },
+  "12": {
+    "class_type": "LoadImageMask",
+    "inputs": {
+      "image": "mira_mask_book_eyes.png",
+      "channel": "red"
+    },
+    "_meta": {
+      "title": "book: eyes area"
+    }
+  },
+  "13": {
+    "class_type": "OpenAIGPTImageNodeV2",
+    "inputs": {
+      "prompt": "Edit only the masked area: Mira's eyes. Draw both eyes gently closed, as in the middle of a blink: soft curved closed eyelid lines with lashes, the same relaxed expression. Keep everything outside the masked area exactly the same. Keep her face shape, skin tone, eyebrows, bangs, line weight, soft cel shading and colours exactly as they are, in the same soft modern Korean webtoon style. Do not add text, letters or new objects. Integrate the edit seamlessly.",
+      "model": "gpt-image-2",
+      "model.size": "1024x1536",
+      "model.custom_width": 1024,
+      "model.custom_height": 1024,
+      "model.background": "opaque",
+      "model.quality": "medium",
+      "n": 1,
+      "seed": 8502,
+      "model.images.image_1": [
+        "8",
+        0
+      ],
+      "model.mask": [
+        "12",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "book: eyes closed (GPT Image, cloud, costs credits)"
+    }
+  },
+  "14": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "13",
+        0
+      ],
+      "filename_prefix": "margin-notes/guide/sprites/mira_book_eyes_raw"
+    },
+    "_meta": {
+      "title": "Save book eyes (raw, blended back on the PC)"
+    }
+  },
+  "15": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "mira_pose_point.png"
+    },
+    "_meta": {
+      "title": "Pose: point"
+    }
+  },
+  "16": {
+    "class_type": "LoadImageMask",
+    "inputs": {
+      "image": "mira_mask_point_mouth.png",
+      "channel": "red"
+    },
+    "_meta": {
+      "title": "point: mouth area"
+    }
+  },
+  "17": {
+    "class_type": "OpenAIGPTImageNodeV2",
+    "inputs": {
+      "prompt": "Edit only the masked area: Mira's mouth. Draw her mouth open as if she is in the middle of saying a word: a relaxed, friendly open mouth with a hint of the upper teeth, the same warm expression. Keep everything outside the masked area exactly the same. Keep her face shape, skin tone, eyebrows, bangs, line weight, soft cel shading and colours exactly as they are, in the same soft modern Korean webtoon style. Do not add text, letters or new objects. Integrate the edit seamlessly.",
+      "model": "gpt-image-2",
+      "model.size": "1024x1536",
+      "model.custom_width": 1024,
+      "model.custom_height": 1024,
+      "model.background": "opaque",
+      "model.quality": "medium",
+      "n": 1,
+      "seed": 8403,
+      "model.images.image_1": [
+        "15",
+        0
+      ],
+      "model.mask": [
+        "16",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "point: mouth open (GPT Image, cloud, costs credits)"
+    }
+  },
+  "18": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "17",
+        0
+      ],
+      "filename_prefix": "margin-notes/guide/sprites/mira_point_mouth_raw"
+    },
+    "_meta": {
+      "title": "Save point mouth (raw, blended back on the PC)"
+    }
+  },
+  "19": {
+    "class_type": "LoadImageMask",
+    "inputs": {
+      "image": "mira_mask_point_eyes.png",
+      "channel": "red"
+    },
+    "_meta": {
+      "title": "point: eyes area"
+    }
+  },
+  "20": {
+    "class_type": "OpenAIGPTImageNodeV2",
+    "inputs": {
+      "prompt": "Edit only the masked area: Mira's eyes. Draw both eyes gently closed, as in the middle of a blink: soft curved closed eyelid lines with lashes, the same relaxed expression. Keep everything outside the masked area exactly the same. Keep her face shape, skin tone, eyebrows, bangs, line weight, soft cel shading and colours exactly as they are, in the same soft modern Korean webtoon style. Do not add text, letters or new objects. Integrate the edit seamlessly.",
+      "model": "gpt-image-2",
+      "model.size": "1024x1536",
+      "model.custom_width": 1024,
+      "model.custom_height": 1024,
+      "model.background": "opaque",
+      "model.quality": "medium",
+      "n": 1,
+      "seed": 8503,
+      "model.images.image_1": [
+        "15",
+        0
+      ],
+      "model.mask": [
+        "19",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "point: eyes closed (GPT Image, cloud, costs credits)"
+    }
+  },
+  "21": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "20",
+        0
+      ],
+      "filename_prefix": "margin-notes/guide/sprites/mira_point_eyes_raw"
+    },
+    "_meta": {
+      "title": "Save point eyes (raw, blended back on the PC)"
+    }
+  },
+  "22": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "mira_pose_present.png"
+    },
+    "_meta": {
+      "title": "Pose: present"
+    }
+  },
+  "23": {
+    "class_type": "LoadImageMask",
+    "inputs": {
+      "image": "mira_mask_present_mouth.png",
+      "channel": "red"
+    },
+    "_meta": {
+      "title": "present: mouth area"
+    }
+  },
+  "24": {
+    "class_type": "OpenAIGPTImageNodeV2",
+    "inputs": {
+      "prompt": "Edit only the masked area: Mira's mouth. Draw her mouth open as if she is in the middle of saying a word: a relaxed, friendly open mouth with a hint of the upper teeth, the same warm expression. Keep everything outside the masked area exactly the same. Keep her face shape, skin tone, eyebrows, bangs, line weight, soft cel shading and colours exactly as they are, in the same soft modern Korean webtoon style. Do not add text, letters or new objects. Integrate the edit seamlessly.",
+      "model": "gpt-image-2",
+      "model.size": "1024x1536",
+      "model.custom_width": 1024,
+      "model.custom_height": 1024,
+      "model.background": "opaque",
+      "model.quality": "medium",
+      "n": 1,
+      "seed": 8404,
+      "model.images.image_1": [
+        "22",
+        0
+      ],
+      "model.mask": [
+        "23",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "present: mouth open (GPT Image, cloud, costs credits)"
+    }
+  },
+  "25": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "24",
+        0
+      ],
+      "filename_prefix": "margin-notes/guide/sprites/mira_present_mouth_raw"
+    },
+    "_meta": {
+      "title": "Save present mouth (raw, blended back on the PC)"
+    }
+  },
+  "26": {
+    "class_type": "LoadImageMask",
+    "inputs": {
+      "image": "mira_mask_present_eyes.png",
+      "channel": "red"
+    },
+    "_meta": {
+      "title": "present: eyes area"
+    }
+  },
+  "27": {
+    "class_type": "OpenAIGPTImageNodeV2",
+    "inputs": {
+      "prompt": "Edit only the masked area: Mira's eyes. Draw both eyes gently closed, as in the middle of a blink: soft curved closed eyelid lines with lashes, the same relaxed expression. Keep everything outside the masked area exactly the same. Keep her face shape, skin tone, eyebrows, bangs, line weight, soft cel shading and colours exactly as they are, in the same soft modern Korean webtoon style. Do not add text, letters or new objects. Integrate the edit seamlessly.",
+      "model": "gpt-image-2",
+      "model.size": "1024x1536",
+      "model.custom_width": 1024,
+      "model.custom_height": 1024,
+      "model.background": "opaque",
+      "model.quality": "medium",
+      "n": 1,
+      "seed": 8504,
+      "model.images.image_1": [
+        "22",
+        0
+      ],
+      "model.mask": [
+        "26",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "present: eyes closed (GPT Image, cloud, costs credits)"
+    }
+  },
+  "28": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "27",
+        0
+      ],
+      "filename_prefix": "margin-notes/guide/sprites/mira_present_eyes_raw"
+    },
+    "_meta": {
+      "title": "Save present eyes (raw, blended back on the PC)"
+    }
+  }
+}
