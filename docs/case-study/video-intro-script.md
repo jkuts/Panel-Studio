@@ -29,6 +29,6 @@ Length: about 55 s, ~140 words, spoken at a calm pace.
 ## Production
 
 1. **Guide poses:** Mira waving, holding the blue book, pointing, presenting, made from her approved version 3 sheet. Each pose is a separate image, cut out so it sits on top of the scenes.
-2. **Voice:** AI text-to-speech. The director picks the voice from samples; the full read is generated once the script is approved.
+2. **Voice:** AI text-to-speech, voice **Serene** (picked by the director from three samples, 2026-12-18). Full read: 63.6 s, kept out of git in `video/music/voice/`; line timings in `video/intro-timing.json`.
 3. **Motion:** subtle movement only: gentle zooms, pose changes on the beat, captions synced to the voice. No lip-sync by default.
 4. **Music:** the CrazyTunes track ducks under the voice and comes back up for the demo.

@@ -1,0 +1,8 @@
+{
+  "voice": "music/voice/mira-intro-serene.mp3",
+  "note": "Line start/end in seconds, from pauses in the read (silencedetect -35 dB, 0.45 s). Runway task a7ee3a84-322c-4f42-800a-cc6be7ccaf79, voice Serene.",
+  "lines": [
+    [0.03, 1.88], [2.82, 5.95], [6.91, 15.42], [16.18, 23.22], [24.11, 31.63],
+    [32.33, 39.62], [40.28, 45.21], [45.89, 57.71], [58.50, 63.60]
+  ]
+}
