@@ -12,6 +12,7 @@ const FONT_BOLD = `${FONTS}/Pretendard-SemiBold.ttf`;
 const G = "out/gfx", C = "out/cut";
 fs.mkdirSync(G, { recursive: true }); fs.mkdirSync(C, { recursive: true });
 const XFADE = 0.35;
+const MUSIC = "music/CrazyTunes_Tutorial-Video_main-01.wav"; // not in git: licence not recorded here
 
 // Crops of the 1920x1080 screen takes (w:h:x:y). The terminal keeps a dark band on top for the chips.
 const CROP = {
@@ -212,6 +213,9 @@ if (!only.length) {
     fc.push(`[${last}][p${k}]xfade=transition=fade:duration=${XFADE}:offset=${t.toFixed(3)}[x${k}]`); last = `x${k}`;
   }
   fc.push(`[${last}]fade=in:0:12[out]`);
-  execFileSync(ffmpeg, ["-y", "-loglevel", "error", ...files.flatMap((f) => ["-i", f]), "-filter_complex", fc.join(";"), "-map", "[out]", "-an", "-c:v", "libx264", "-crf", "18", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "out/panel-studio-walkthrough.mp4"]);
+  // Music: the track twice with a crossfade at the loop, levelled for YouTube, faded out over the end card.
+  const total = durs.reduce((a, d) => a + d, 0) - XFADE * (files.length - 1), m = files.length;
+  fc.push(`[${m}:a][${m + 1}:a]acrossfade=d=4,atrim=0:${total.toFixed(2)},loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,afade=in:d=1,afade=out:st=${(total - 4).toFixed(2)}:d=4[aout]`);
+  execFileSync(ffmpeg, ["-y", "-loglevel", "error", ...files.flatMap((f) => ["-i", f]), "-i", MUSIC, "-i", MUSIC, "-filter_complex", fc.join(";"), "-map", "[out]", "-map", "[aout]", "-c:a", "aac", "-b:a", "192k", "-c:v", "libx264", "-crf", "18", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "out/panel-studio-walkthrough.mp4"]);
   console.log("built out/panel-studio-walkthrough.mp4", duration("out/panel-studio-walkthrough.mp4").toFixed(1) + " s");
 }
