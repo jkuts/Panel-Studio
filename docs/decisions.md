@@ -248,3 +248,17 @@ Grey text #65717E → #5A6572, blue text on light blue #0D75D9 → #0964BD, gree
 ## 2026-12-18: Video gets a guided intro by a manga guide character
 - **Decision:** Replace the cold open with a ~55 s guided intro (script in docs/case-study/video-intro-script.md), presented by a guide character with an AI voice. **Changed the same day:** the guide is Mira, the pilot's lead, not a manga version of the director (a local Pony version of the director's photo was tried and dropped). The unverified "100+ episodes" claim card was dropped.
 - **Why:** The director found the opening unprofessional and wanted a hand-holding, story-led introduction. Publishers stay the main audience in the script.
+
+## 2026-12-18: The explainer is edited in DaVinci Resolve with Envato Elements templates
+- **Decision:** The final edit moves to DaVinci Resolve (installed: the free edition, 21.2). The look is a polished, professional set of 8 Envato Elements picks; any manga feel stays an ink style, not pop-art comic. Shortlist with links and notes: https://claude.ai/artifact/T8eQPCFZSg3x5bzK6ybJzs
+  1. Intro: Cinematic Ink Slideshow (Proskurovskiy, 4K, 1:00)
+  2. App walkthrough: SaaS Product Opener (Proomok, 4K, 0:33)
+  3. Titles and intro text: Cinematic Titles Vol. 01 (Quarz)
+  4. Alternative walkthrough: Explore SaaS Promo (Promak, 4K, 0:25)
+  5. Lower thirds: Corporate and Minimal Lower Thirds (Qssmotion)
+  6. UI callouts: Call Outs Vol. 01 (Quarz)
+  7. Transitions: Essential Transitions (Quarz)
+  8. Accent overlay: Animated Radial Speed Lines (Graphbia_Studio; ProRes with alpha, 4096x2304, 30 fps), usable in Resolve or with ffmpeg's overlay filter after scaling and matching the frame rate
+- Picks 1–7 are Resolve templates: they render in Resolve, not in ffmpeg. Envato's pages don't say whether they need Resolve Studio; a watermark in the free edition would show it.
+- Nothing has been downloaded or bought yet. Downloads go through the director's Envato account, registered to this project.
+- **Why:** The director wants the explainer to look professional; the ffmpeg-only edit didn't.
