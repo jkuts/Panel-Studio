@@ -8,21 +8,21 @@ Length: about 55 s, ~140 words, spoken at a calm pace.
 
 ## Script and storyboard
 
-| # | Voiceover (Mira) | On screen | Approx. |
+| # | Voiceover (Mira; lines by the director, 2026-12-18) | On screen | Approx. |
 |---|---|---|---|
-| 1 | "Hi, I'm Mira. I live in a webtoon that doesn't exist yet." | Mira waves on the plain studio background. A title appears: Panel Studio. | 4 s |
-| 2 | "My story started as plain text, like a web novel someone would love to see as a webtoon." | A page of text. Mira holds the blue book. | 5 s |
+| 1 | "Hi! Let me show you something." | Mira waves on the plain studio background. A title appears: Panel Studio. | 4 s |
+| 2 | "Say there's a web novel you'd love to see as a webtoon." | A page of text. Mira holds the blue book. | 5 s |
 | 3 | "Before anyone commits artists to a whole series, you want a pilot chapter: one episode that shows whether the story works on the page." | The text turns into a short vertical strip (Margin Notes panels). | 8 s |
-| 4 | "Drawing that pilot by hand takes weeks. My pilot was built in an afternoon, with Panel Studio and AI." | The app's overview screen. Mira points at it. | 6 s |
-| 5 | "The writer stays the author. They approve the script, the characters and every panel. The AI proposes, they decide." | Proposal chips and "Use this version" buttons, highlighted. | 7 s |
-| 6 | "It runs on ComfyUI, so a lot of the drawing can happen on your own PC, and you spend less on cloud AI." | The ComfyUI graph with the "your PC" chip. | 7 s |
+| 4 | "Drawing that pilot by hand takes weeks. Panel Studio helps you build it in a fraction of the time, with AI." | The app's overview screen. Mira points at it. | 6 s |
+| 5 | "You stay the author. You approve the script, the characters and every panel. The AI proposes, you decide." | Proposal chips and "Use this version" buttons, highlighted. | 7 s |
+| 6 | "It runs on ComfyUI, so a lot of the drawing happens on your own PC and you spend less on cloud AI and credits." | The ComfyUI graph with the "your PC" chip. | 7 s |
 | 7 | "And you can train a small model on your own art style, so the pilot looks like yours." | Style samples side by side. | 5 s |
 | 8 | "It's a proof of concept: a quick way to test a webtoon before it becomes a full series. Creators can pitch with it, studios can try a look, and publishers can decide which stories to greenlight." | Three cards: Creator, Studio, Publisher, with Publisher highlighted. | 10 s |
-| 9 | "Let me show you how I was made, from text to page." | Mira's character sheet. The video cuts to Chapter 1. | 4 s |
+| 9 | "Let me show you how it works, following one character, Mira, from text to page." | Mira's character sheet. The video cuts to Chapter 1. | 4 s |
 
 ## What needs care
 
-- **Lines 6 and 7 must stay true.** In Margin Notes, the panels were drawn by GPT Image in the cloud; only the style tests ran on the PC. Line 6 therefore says "a lot of the drawing can happen", not "most". The own-style model is the `manhwa-style` LoRA (trained on ~10 images); the pilot didn't use it. Line 7 says "you can".
+- **Lines 6 and 7 must stay true.** In Margin Notes, the panels were drawn by GPT Image in the cloud; only the style tests ran on the PC. The director's line 6 says "a lot of the drawing happens" on the PC. The own-style model is the `manhwa-style` LoRA (trained on ~10 images); the pilot didn't use it. Line 7 says "you can".
 - **Mira must stay on-model:** v3 sheet (chin-length bob, dark green hoodie, slim black trousers). New poses come from that sheet.
 - The end card says Mira's voice is AI-generated.
 
